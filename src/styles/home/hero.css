@@ -18,12 +18,12 @@
   color: var(--home-text);
   background: linear-gradient(
     145deg,
-    color-mix(in srgb, var(--home-panel-highlight) 38%, var(--home-surface-strong)),
+    color-mix(in srgb, var(--home-panel-highlight) 12%, var(--home-surface-strong)),
     var(--home-surface-strong)
   );
   box-shadow: var(--home-panel-shadow);
-  backdrop-filter: blur(var(--home-panel-blur)) saturate(var(--home-panel-saturation));
   -webkit-backdrop-filter: blur(var(--home-panel-blur)) saturate(var(--home-panel-saturation));
+  backdrop-filter: blur(var(--home-panel-blur)) saturate(var(--home-panel-saturation));
 }
 
 .home-profile {
@@ -327,12 +327,12 @@
   background-clip: padding-box;
   background: linear-gradient(
     145deg,
-    color-mix(in srgb, var(--home-panel-highlight) 30%, var(--home-surface)),
+    color-mix(in srgb, var(--home-panel-highlight) 12%, var(--home-surface)),
     var(--home-surface-strong)
   );
   box-shadow: var(--home-panel-shadow);
-  backdrop-filter: blur(var(--home-panel-blur)) saturate(var(--home-panel-saturation));
   -webkit-backdrop-filter: blur(var(--home-panel-blur)) saturate(var(--home-panel-saturation));
+  backdrop-filter: blur(var(--home-panel-blur)) saturate(var(--home-panel-saturation));
   transition:
     border-color 180ms ease,
     box-shadow 220ms ease;

@@ -1,0 +1,39 @@
+---
+const pathname = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const isArticle = pathname.startsWith('/notes/');
+const isProject = pathname.startsWith('/projects/');
+const isCampus = pathname === '/campus';
+const href = isArticle
+  ? '/notes/'
+  : isProject
+    ? '/projects/'
+    : isCampus
+      ? '/archive/?view=personal#personal-timeline'
+      : '/';
+const label = isArticle
+  ? '返回博客'
+  : isProject
+    ? '返回项目列表'
+    : isCampus
+      ? '返回个人轨迹'
+      : '返回首页';
+---
+
+{
+  (isArticle || isProject || isCampus) && (
+    <nav class="page-return" aria-label="页面返回">
+      <a
+        class="page-return__link"
+        href={href}
+        aria-label={label}
+        title={label}
+        data-page-return
+        data-article-back-link={isArticle ? true : undefined}
+      >
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="m14.5 5-7 7 7 7" />
+        </svg>
+      </a>
+    </nav>
+  )
+}

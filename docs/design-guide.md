@@ -69,6 +69,8 @@ XingHuiSama 站点只作为第二层氛围参考：可以学习背景、遮罩�
 
 ## 键盘与可访问性
 
+文章详情、项目详情与在校经历共用 `PageReturn.astro`：窗口左上方、Header 下方显示无框细线 `‹`，固定在正文卡片外侧，保留 44px 点击区域、语义名称和键盘焦点。文章回 `/notes/`，项目回 `/projects/`，在校经历回个人轨迹；首页、项目列表、博客列表、归档和关于等主页面不显示该入口。使用真实链接，直接打开和无 JavaScript 时仍可返回对应上级。
+
 保留语义标题层级、landmark、skip link、可见的 `:focus-visible`、移动菜单 ARIA 状态和 Escape 关闭行为。关闭的移动菜单不能保留在 Tab 顺序中；键盘打开后焦点进入首项，Escape 关闭后回到菜单按钮。无 JavaScript 的窄屏应隐藏无效菜单按钮，并直接显示静态导航。装饰图片使用空 `alt` 或 `aria-hidden`；传达信息的图片必须有准确 `alt`。修改链接卡片时确认整卡链接与内部交互不会冲突。
 
 主导航通过主题强调色、略高字重和居中短线标识当前栏目，不使用胶囊或大面积按钮背景；同时保留 `aria-current="page"`。项目详情归入“项目”，`/notes/*` 文章详情归入“博客”，首页滚动时仍保持“首页”作为当前页面。
@@ -137,7 +139,7 @@ ClientRouter 会同步目标页的 `<html>` 属性，因此 `main.ts` 必须在�
 - `docs/assets/interior-reference/` 保存 XingHuiSama 项目、时间线、关于页的桌面/移动研究截图和 Galilieo 对照板；它们同样不属于本站 MIT 素材，不得从 `src/` 导入或裁切为正式页面资源。
 - 首页与内页使用 `src/assets/images/home/demo-background-placeholder.webp` 作为低透明度整页氛围层，并分别使用日夜遮罩保证内容可读。它由站点所有者从桌面文件 `【哲风壁纸】二次元-动漫-城市.png` 指定，仓库只保存压缩后的 2560×1440 WebP；人物图用于 Header、首页头像、favicon 与默认分享图，三张场景图用于项目封面和博客 Category 背景。以上素材按站点所有者声明用于个人网站，公开再分发或商业化前仍需重新核对原作者与许可。背景仅作氛围层，不得据此重排页面结构。
 
-首页卡片材质参考 XingHuiSama 的通用背景分层、半透明面板、柔和边缘和模糊景深原则，但由本站使用原生 CSS 和语义 token 独立实现。当前桌面主面板日间使用约 `14px / 112%`、夜间使用约 `18px / 116%` 的模糊与饱和度，并配合低饱和双层阴影和独立透明度；日间遮罩与面板更透，让背景保持可感知。移动端将大面积 `backdrop-filter` 收敛为约 `10px / 108%`，同时使用更实的半透明底色、边框和内高光保证可读性与性能回退。不得复制其 Tailwind 类、组件代码、精确色值、图片或功能；其上游仓库采用 CC BY-NC 4.0。
+首页卡片使用更实的半透明底色、低饱和磨砂和柔和边缘，将背景细节压成色块，避免透出的轮廓干扰文字。材质数值由 `tokens.css` 统一控制，两种主题分别校准；移动端降低模糊成本并提高底色不透明度。不支持 `backdrop-filter` 时保留更实的底色回退。通用分层原则参考 XingHuiSama，本站独立实现，不复制其代码、精确色值、图片或功能；其上游仓库采用 CC BY-NC 4.0。
 
 ## 视觉验证清单
 
@@ -155,3 +157,5 @@ ClientRouter 会同步目标页的 `<html>` 属性，因此 `main.ts` 必须在�
 - 页面切换后是否出现重复监听器、Observer 或 rAF
 
 `.reveal` 在 JavaScript 可用时由 `reveal.ts` 添加 `.is-visible`；`BaseLayout.astro` 会尽早给根元素添加 `.js`，而 `src/styles/home/base.css` 通过 `html:not(.js) .reveal` 保证禁用 JavaScript 时内容直接可见。不要删除这组渐进增强契约，也不要让跳转链接的隐藏与聚焦规则依赖 JavaScript。
+
+构建磨砂兼容性：同一规则中的 `-webkit-backdrop-filter` 必须写在标准 `backdrop-filter` 前面。当前 CSS 压缩器会按声明顺序合并属性，反向书写可能让生产 CSS 丢失标准属性，而开发环境仍然正常。`astro.config.mjs` 的 CSS 浏览器目标保留旧版 Safari 所需前缀，生成站点检查同时核对标准属性与前缀声明。视觉验收必须包含 `pnpm run preview` 的生产产物。

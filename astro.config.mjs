@@ -10,4 +10,10 @@ export default defineConfig({
     format: 'directory',
   },
   integrations: [mdx(), sitemap()],
+  vite: {
+    build: {
+      // Keep standard blur in Chromium and the prefixed fallback in older Safari.
+      cssTarget: ['chrome107', 'edge107', 'firefox104', 'safari16'],
+    },
+  },
 });

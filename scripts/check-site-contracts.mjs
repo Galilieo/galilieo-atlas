@@ -94,10 +94,45 @@ await runGeneratedSiteContract({
         failures.push(`${page} must preserve skip link -> Header -> main -> Footer order.`);
       }
 
+      const returnLinks = html.match(/<a\b[^>]*\bdata-page-return(?:\s|=|>)[^>]*>/g) ?? [];
+      const isChildPage =
+        (page.startsWith('notes/') && page !== 'notes/index.html') ||
+        (page.startsWith('projects/') && page !== 'projects/index.html') ||
+        page === 'campus/index.html';
+      if (returnLinks.length !== (isChildPage ? 1 : 0)) {
+        failures.push(`${page} must render ${isChildPage ? 'one' : 'no'} shared page return link.`);
+      }
+      if (isChildPage && returnLinks.length === 1) {
+        const expectedHref =
+          page.startsWith('notes/') && page !== 'notes/index.html'
+            ? '/notes/'
+            : page.startsWith('projects/') && page !== 'projects/index.html'
+              ? '/projects/'
+              : page === 'campus/index.html'
+                ? '/archive/?view=personal#personal-timeline'
+                : '/';
+        if (!returnLinks[0].includes(`href="${expectedHref}"`)) {
+          failures.push(`${page} return link must target ${expectedHref}.`);
+        }
+      }
+
       const canonical = html.match(/<link\s+rel="canonical"\s+href="([^"]+)"/i)?.[1];
       if (!canonical || new URL(canonical).origin !== siteConfig.url) {
         failures.push(`${page} canonical URL must use siteConfig.url.`);
       }
+    }
+
+    // Check the minified artifact: a trailing WebKit declaration can make
+    // Lightning CSS discard the standard property while dev still looks correct.
+    const generatedCss = collectFiles(distRoot, (path) => path.endsWith('.css'))
+      .map((path) => readFileSync(path, 'utf8'))
+      .join('\n');
+    const standardBackdrops = generatedCss.match(/(?<![\w-])backdrop-filter\s*:/g) ?? [];
+    const webkitBackdrops = generatedCss.match(/-webkit-backdrop-filter\s*:/g) ?? [];
+    if (standardBackdrops.length === 0 || standardBackdrops.length < webkitBackdrops.length) {
+      failures.push(
+        'Generated CSS must preserve standard backdrop-filter declarations alongside WebKit fallbacks.',
+      );
     }
 
     const archive = readDist('archive', 'index.html');

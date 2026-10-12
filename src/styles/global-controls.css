@@ -24,8 +24,8 @@
   color: var(--home-text);
   background: color-mix(in srgb, var(--home-surface-strong) 90%, transparent);
   box-shadow: var(--home-panel-shadow);
-  backdrop-filter: blur(16px) saturate(1.15);
   -webkit-backdrop-filter: blur(16px) saturate(1.15);
+  backdrop-filter: blur(16px) saturate(1.15);
 }
 
 .global-music__orb,
@@ -124,8 +124,8 @@
     opacity 160ms ease,
     visibility 160ms ease,
     transform 180ms var(--ease);
-  backdrop-filter: blur(22px) saturate(1.2);
   -webkit-backdrop-filter: blur(22px) saturate(1.2);
+  backdrop-filter: blur(22px) saturate(1.2);
 }
 
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {

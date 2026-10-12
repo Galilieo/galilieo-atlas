@@ -34,6 +34,17 @@ pnpm run preview
 
 统一验证包含生产隔离检查；`dist/` 中出现 `/studio`、`/admin`、写接口或 Markdown 源文件时应阻止发布。线上仍只有 Nginx 可读静态文件，访问 `/studio` 或 `/admin` 必须返回 404。
 
+### macOS 打包静态产物
+
+通过归档上传时，关闭 macOS 扩展属性与 AppleDouble 文件，避免 `._*.css` 等元数据被当成站点文件：
+
+```bash
+COPYFILE_DISABLE=1 tar --no-xattrs -czf /tmp/galilieo-static.tar.gz -C dist .
+shasum -a 256 /tmp/galilieo-static.tar.gz
+```
+
+上传后先在独立 release 目录核对校验和、首页/CSS 与核心路由，再切换 `current` 软链接；旧 release 保留用于回滚。公开站点的 HTML 与引用的带 hash CSS 都要和本地验证产物一致，GitHub 已推送并不意味着服务器已发布。
+
 ## 发布到 Nginx
 
 仓库提供 `nginx.conf.example`。部署前在服务器副本中核对 `server_name`、`root`、Nginx 用户和证书路径，不要把密码、Token 或私钥写回仓库。

@@ -98,8 +98,8 @@ body:has(.interior-page) {
   border: 1px solid var(--interior-border);
   background: color-mix(in srgb, var(--interior-surface) 82%, transparent);
   box-shadow: var(--interior-shadow);
-  backdrop-filter: blur(14px) saturate(112%);
   -webkit-backdrop-filter: blur(14px) saturate(112%);
+  backdrop-filter: blur(14px) saturate(112%);
 }
 
 .blog-category-directory {
@@ -375,8 +375,8 @@ body:has(.interior-page) {
   border: 1px solid var(--interior-border);
   background: var(--interior-surface);
   box-shadow: var(--interior-shadow);
-  backdrop-filter: blur(16px) saturate(114%);
   -webkit-backdrop-filter: blur(16px) saturate(114%);
+  backdrop-filter: blur(16px) saturate(114%);
 }
 
 .project-matrix-card,
@@ -671,8 +671,8 @@ body:has(.interior-page) {
   color: rgba(255, 255, 255, 0.9);
   background: rgba(7, 12, 24, 0.36);
   box-shadow: 0 8px 20px rgba(5, 9, 18, 0.16);
-  backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
 }
 
 .article-matrix-card__cover--alley,
@@ -718,8 +718,8 @@ body:has(.interior-page) {
   border-radius: 999px;
   background: var(--interior-surface-strong);
   box-shadow: var(--interior-shadow);
-  backdrop-filter: blur(16px) saturate(1.08);
   -webkit-backdrop-filter: blur(16px) saturate(1.08);
+  backdrop-filter: blur(16px) saturate(1.08);
 }
 
 .archive-view-switch button {
@@ -1703,8 +1703,8 @@ html[data-theme='dark'] .archive-voyage__image--night.archive-voyage__image--foc
   border-radius: 22px;
   background: var(--interior-surface);
   box-shadow: var(--interior-shadow);
-  backdrop-filter: blur(var(--interior-blur)) saturate(1.08);
   -webkit-backdrop-filter: blur(var(--interior-blur)) saturate(1.08);
+  backdrop-filter: blur(var(--interior-blur)) saturate(1.08);
 }
 
 .campus-record__index > p,
@@ -1775,8 +1775,8 @@ html[data-theme='dark'] .archive-voyage__image--night.archive-voyage__image--foc
   border-radius: 24px;
   background: var(--interior-surface);
   box-shadow: var(--interior-shadow);
-  backdrop-filter: blur(var(--interior-blur)) saturate(1.08);
   -webkit-backdrop-filter: blur(var(--interior-blur)) saturate(1.08);
+  backdrop-filter: blur(var(--interior-blur)) saturate(1.08);
   scroll-margin-top: 94px;
 }
 
@@ -1963,8 +1963,8 @@ html[data-theme='dark'] .archive-voyage__image--night.archive-voyage__image--foc
   .campus-record__section {
     padding: 20px;
     background: var(--interior-surface-strong);
-    backdrop-filter: none;
     -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
 
   .campus-record__index nav {
@@ -2021,71 +2021,12 @@ html[data-theme='dark'] .archive-voyage__image--night.archive-voyage__image--foc
   border-radius: 0;
   background: transparent;
   box-shadow: none;
-  backdrop-filter: none;
   -webkit-backdrop-filter: none;
-}
-
-.article-return-bar {
-  position: sticky;
-  top: 88px;
-  z-index: 30;
-  width: min(100%, 1120px);
-  margin: 0 auto 20px;
-  pointer-events: none;
+  backdrop-filter: none;
 }
 
 .article-page .prose :is(h2, h3) {
   scroll-margin-top: 152px;
-}
-
-.article-page__back {
-  width: 40px;
-  height: 40px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  pointer-events: auto;
-  padding: 0;
-  border: 1px solid var(--interior-border-strong);
-  border-radius: 12px;
-  color: var(--home-text);
-  background: var(--interior-bg);
-  box-shadow: 0 3px 10px color-mix(in srgb, var(--home-text) 6%, transparent);
-  transition:
-    color 160ms ease,
-    border-color 160ms ease,
-    background-color 160ms ease,
-    transform 180ms var(--ease),
-    box-shadow 180ms ease;
-}
-
-.article-page__back-icon {
-  width: 20px;
-  height: 20px;
-  flex: 0 0 auto;
-  stroke: currentColor;
-  stroke-width: 1.7;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  transition: transform 180ms var(--ease);
-}
-
-.article-page__back:hover,
-.article-page__back:focus-visible {
-  border-color: var(--home-accent-border);
-  color: var(--home-accent-hover);
-  background: var(--interior-bg);
-  box-shadow: 0 3px 12px color-mix(in srgb, var(--home-text) 10%, transparent);
-}
-
-.article-page__back:hover .article-page__back-icon,
-.article-page__back:focus-visible .article-page__back-icon {
-  transform: translateX(-2px);
-}
-
-.article-page__back:focus-visible {
-  outline: 2px solid var(--home-accent);
-  outline-offset: 3px;
 }
 
 .article-reading-layout {
@@ -2537,8 +2478,8 @@ html[data-theme='dark'] .archive-voyage__image--night.archive-voyage__image--foc
   .interior-detail .article-navigation,
   .interior-detail .back-link,
   .interior-detail .project-website {
-    backdrop-filter: none;
     -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
 
   .project-matrix-card,
@@ -2775,8 +2716,8 @@ html[data-theme='dark'] .archive-voyage__image--night.archive-voyage__image--foc
   .blog-category-directory a,
   .article-recommendations a,
   .article-toc a,
-  .article-page__back,
-  .article-page__back-icon {
+  .page-return__link,
+  .page-return__link svg {
     transition: none;
   }
 
@@ -2808,10 +2749,10 @@ html[data-theme='dark'] .archive-voyage__image--night.archive-voyage__image--foc
 
   .article-recommendations a:hover,
   .article-recommendations a:focus-visible,
-  .article-page__back:hover,
-  .article-page__back:focus-visible,
-  .article-page__back:hover .article-page__back-icon,
-  .article-page__back:focus-visible .article-page__back-icon {
+  .page-return__link:hover,
+  .page-return__link:focus-visible,
+  .page-return__link:hover svg,
+  .page-return__link:focus-visible svg {
     transform: none;
   }
 

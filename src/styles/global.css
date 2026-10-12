@@ -1,3 +1,55 @@
+.page-return {
+  position: fixed;
+  top: 88px;
+  left: clamp(8px, 1.5vw, 24px);
+  z-index: 30;
+  width: 44px;
+  height: 44px;
+  pointer-events: none;
+}
+
+.page-return__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  color: var(--home-text);
+  pointer-events: auto;
+  transition: color 160ms ease;
+}
+
+.page-return__link svg {
+  width: 24px;
+  height: 24px;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 180ms var(--ease);
+}
+
+.page-return__link:hover,
+.page-return__link:focus-visible {
+  color: var(--home-accent-hover);
+}
+
+.page-return__link:hover svg {
+  transform: translateX(-2px);
+}
+
+.page-return__link:focus-visible {
+  outline: 2px solid var(--home-accent);
+  outline-offset: 2px;
+}
+
+html:not(.js) .page-return {
+  position: relative;
+  top: auto;
+  left: auto;
+  margin: 12px 8px -56px;
+}
+
 .site-header,
 .hero,
 .content-preview,
@@ -32,8 +84,8 @@
   background: color-mix(in srgb, var(--paper) 92%, transparent);
   border-color: var(--line);
   box-shadow: 0 10px 30px rgba(29, 31, 29, 0.035);
-  backdrop-filter: blur(18px) saturate(115%);
   -webkit-backdrop-filter: blur(18px) saturate(115%);
+  backdrop-filter: blur(18px) saturate(115%);
 }
 
 .site-header__inner {
@@ -705,8 +757,8 @@ html:not(.js) .header-clock {
     pointer-events: none;
     transform: translateY(-8px);
     transition: none;
-    backdrop-filter: blur(18px) saturate(112%);
     -webkit-backdrop-filter: blur(18px) saturate(112%);
+    backdrop-filter: blur(18px) saturate(112%);
   }
 
   .site-header.menu-open .site-nav,
