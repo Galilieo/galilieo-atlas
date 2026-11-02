@@ -10,6 +10,7 @@ server {
     include /etc/nginx/mime.types;
     types {
         image/avif avif;
+        font/woff2 woff2;
     }
 
     gzip on;

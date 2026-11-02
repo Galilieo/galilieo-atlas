@@ -89,7 +89,7 @@ HTTPS 可由现有证书管理方案或 Certbot 配置。不要在文档中保�
 2. `/projects/`、一个项目详情、`/notes/`、一个公开文章详情。
 3. `/rss.xml`、`/sitemap-index.xml`、`/robots.txt`。
 4. 一个不存在的路径返回 404 页面和正确 HTTP 状态。
-5. CSS、JavaScript、SVG、图片字体没有 404 或 MIME 错误。
+5. CSS、JavaScript、SVG、图片字体没有 404 或 MIME 错误。自托管 WOFF2 应返回 `font/woff2`；旧 Nginx 的 `mime.types` 可能没有此类型，参考站点示例中的显式映射。
 6. 浅色/深色切换、刷新后的主题、Reduced Motion 和关键外链。
 
 可做基础响应检查：
