@@ -27,8 +27,9 @@ const noteCount = getPublishedBlogArticles(await getCollection('blog')).length;
         class="home-profile__avatar"
         src={avatar}
         alt={`${siteConfig.author.name} 的头像`}
-        width={512}
-        height={512}
+        width={96}
+        height={96}
+        densities={[1, 2]}
         loading="eager"
       />
       <div class="home-profile__copy">

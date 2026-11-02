@@ -57,6 +57,27 @@ describe('Music Snapshot generation', () => {
     assert.equal(snapshot.tracks[2].artist, '未知歌手');
   });
 
+  test('bounds NetEase artwork while preserving existing URL parameters and other hosts', () => {
+    const urls = [
+      'http://p1.music.126.net/art.jpg',
+      'https://p2.music.126.net/art.jpg?cache=keep&param=1200y1200',
+      'https://images.example/art.jpg?param=640y640',
+      '',
+    ];
+    const snapshot = snapshotModule.createMusicSnapshot({
+      playlist: {
+        trackIds: urls.map((_, id) => ({ id })),
+        tracks: urls.map((picUrl, id) => ({ id, al: { picUrl } })),
+      },
+    });
+    assert.equal(snapshot.tracks[0].cover, 'https://p1.music.126.net/art.jpg?param=128y128');
+    const cover = new URL(snapshot.tracks[1].cover);
+    assert.equal(cover.searchParams.get('param'), '128y128');
+    assert.equal(cover.searchParams.get('cache'), 'keep');
+    assert.equal(snapshot.tracks[2].cover, urls[2]);
+    assert.equal(snapshot.tracks[3].cover, '');
+  });
+
   test('renders deterministic TypeScript without dropping unavailable tracks', () => {
     assert.ok(snapshotModule, 'Music Snapshot Module is missing');
     const snapshot = snapshotModule.createMusicSnapshot({

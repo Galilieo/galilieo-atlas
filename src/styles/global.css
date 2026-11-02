@@ -268,9 +268,20 @@ html[data-theme='dark'] .theme-toggle span {
   align-items: center;
   justify-content: space-between;
   border-top: 1px solid var(--line);
-  color: var(--ink-faint);
+  padding: 20px clamp(16px, 3vw, 32px);
+  border-radius: 20px 20px 0 0;
+  color: var(--home-text-secondary);
+  background: var(--interior-surface-strong);
   font-family: var(--mono);
   font-size: 10px;
+}
+
+.site-footer a {
+  min-height: 44px;
+  min-width: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .site-footer div {

@@ -65,6 +65,7 @@ function createMusicController(root: HTMLElement): GlobalMusicController | undef
   const orbToggle = root.querySelector<HTMLButtonElement>('[data-global-music-toggle]');
   if (!audio || !panel || !orbToggle || tracks.length === 0) return undefined;
 
+  let opener: HTMLButtonElement = orbToggle;
   const failedTrackIds = new Set<string>();
   let currentIndex = Math.max(
     0,
@@ -93,6 +94,11 @@ function createMusicController(root: HTMLElement): GlobalMusicController | undef
   };
 
   const syncViews = () => {
+    document.querySelectorAll<HTMLButtonElement>('[data-global-music-toggle]').forEach((button) => {
+      const open = root.dataset.open === 'true';
+      button.setAttribute('aria-expanded', String(open));
+      button.setAttribute('aria-label', open ? '收起全局音乐播放器' : '打开全局音乐播放器');
+    });
     const track = currentTrack();
     const total = audio.duration || 0;
     const elapsed = audio.currentTime || 0;
@@ -203,8 +209,8 @@ function createMusicController(root: HTMLElement): GlobalMusicController | undef
   const setOpen = (open: boolean) => {
     root.dataset.open = String(open);
     panel.setAttribute('aria-hidden', String(!open));
-    orbToggle.setAttribute('aria-expanded', String(open));
-    orbToggle.setAttribute('aria-label', open ? '收起全局音乐播放器' : '打开全局音乐播放器');
+    panel.inert = !open;
+    syncViews();
   };
 
   const handleDocumentClick = (event: MouseEvent) => {
@@ -227,10 +233,18 @@ function createMusicController(root: HTMLElement): GlobalMusicController | undef
     if (trackButton && !trackButton.disabled)
       setTrack(Number(trackButton.dataset.musicTrackIndex), true);
 
-    if (target.closest('[data-global-music-toggle]')) setOpen(root.dataset.open !== 'true');
-    else if (target.closest('[data-global-music-close]')) {
+    const toggle = target.closest<HTMLButtonElement>('[data-global-music-toggle]');
+    if (toggle) {
+      opener = toggle;
+      const open = root.dataset.open !== 'true';
+      setOpen(open);
+      if (open) panel.querySelector<HTMLButtonElement>('[data-global-music-close]')?.focus();
+    } else if (target.closest('[data-global-music-close]')) {
       setOpen(false);
-      orbToggle.focus();
+      (opener.isConnected
+        ? opener
+        : (document.querySelector<HTMLButtonElement>('.header-music-toggle') ?? orbToggle)
+      ).focus();
     } else if (root.dataset.open === 'true' && !target.closest('[data-global-music]')) {
       setOpen(false);
     }
@@ -251,7 +265,10 @@ function createMusicController(root: HTMLElement): GlobalMusicController | undef
   const handleKeydown = (event: KeyboardEvent) => {
     if (event.key === 'Escape' && root.dataset.open === 'true') {
       setOpen(false);
-      orbToggle.focus();
+      (opener.isConnected
+        ? opener
+        : (document.querySelector<HTMLButtonElement>('.header-music-toggle') ?? orbToggle)
+      ).focus();
     }
   };
 

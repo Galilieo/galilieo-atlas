@@ -6,6 +6,20 @@ function secureUrl(value) {
   return typeof value === 'string' ? value.replace(/^http:\/\//, 'https://') : '';
 }
 
+function coverUrl(value) {
+  const secure = secureUrl(value);
+  try {
+    const url = new URL(secure);
+    if (url.hostname.endsWith('.music.126.net')) {
+      url.searchParams.set('param', '128y128');
+      return url.toString();
+    }
+  } catch {
+    // Empty or invalid artwork keeps the existing fallback behavior.
+  }
+  return secure;
+}
+
 function normalizeTrack(track) {
   const id = String(track.id);
   const artist = (track.ar || track.artists || [])
@@ -18,7 +32,7 @@ function normalizeTrack(track) {
     title: track.name || '未知歌曲',
     artist: artist || '未知歌手',
     album: album.name || '',
-    cover: secureUrl(album.picUrl),
+    cover: coverUrl(album.picUrl),
     sourceUrl: `https://music.163.com/#/song?id=${id}`,
     audioUrl: `https://music.163.com/song/media/outer/url?id=${id}.mp3`,
   };

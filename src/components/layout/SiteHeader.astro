@@ -9,13 +9,31 @@ import { siteConfig } from '../../config/site';
 <header class="site-header">
   <div class="site-header__inner">
     <a class="brand" href="/" aria-label="返回首页">
-      <Image class="brand__avatar" src={avatar} alt="" width={36} height={36} loading="eager" />
+      <Image
+        class="brand__avatar"
+        src={avatar}
+        alt=""
+        width={36}
+        height={36}
+        densities={[1, 2]}
+        loading="eager"
+      />
       {siteConfig.name}
     </a>
 
     <MobileNavigation />
 
     <div class="header-controls">
+      <button
+        class="header-music-toggle"
+        type="button"
+        aria-label="打开全局音乐播放器"
+        aria-expanded="false"
+        aria-controls="global-music-panel"
+        data-global-music-toggle
+      >
+        <span aria-hidden="true">♫</span>
+      </button>
       <button
         class="menu-toggle"
         type="button"

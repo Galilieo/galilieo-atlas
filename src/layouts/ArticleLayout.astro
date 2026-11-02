@@ -1,6 +1,6 @@
 ---
 import type { MarkdownHeading } from 'astro';
-import { Image } from 'astro:assets';
+import { Picture } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 import ArticleMeta from '../components/blog/ArticleMeta.astro';
 import ArticleNavigation from '../components/blog/ArticleNavigation.astro';
@@ -49,9 +49,27 @@ const jsonLd = {
     <div class="article-reading-layout">
       <article class="article-page">
         <section class="article-page__hero reveal" data-article-hero>
+          <header class="page-header">
+            <p class="section-kicker">Notes / {article.data.category}</p>
+            <h1>{article.data.title}</h1>
+            {
+              article.data.description.trim() !== article.data.title.trim() && (
+                <p>{article.data.description}</p>
+              )
+            }
+            <ArticleMeta
+              category={article.data.category}
+              publishedAt={article.data.publishedAt}
+              updatedAt={article.data.updatedAt}
+              readingTime={article.data.readingTime}
+            />
+            <TagList items={article.data.tags} label="文章标签" />
+          </header>
           <div class="article-page__cover" data-article-cover>
-            <Image
+            <Picture
               src={artwork.image}
+              formats={['avif', 'webp']}
+              fallbackFormat="webp"
               alt={coverAlt}
               class:list={[
                 'article-page__cover-image',
@@ -64,18 +82,6 @@ const jsonLd = {
               decoding="async"
             />
           </div>
-          <header class="page-header">
-            <p class="section-kicker">Notes / {article.data.category}</p>
-            <h1>{article.data.title}</h1>
-            <p>{article.data.description}</p>
-            <ArticleMeta
-              category={article.data.category}
-              publishedAt={article.data.publishedAt}
-              updatedAt={article.data.updatedAt}
-              readingTime={article.data.readingTime}
-            />
-            <TagList items={article.data.tags} label="文章标签" />
-          </header>
         </section>
         <ArticleReadingNavigation variant="mobile" headings={headings} />
         <div class="prose" data-article-body><slot /></div>

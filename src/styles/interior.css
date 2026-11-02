@@ -31,8 +31,10 @@ body:has(.interior-page) {
 }
 
 .interior-page > .section-heading {
-  padding: clamp(28px, 3vw, 38px) clamp(4px, 1vw, 14px) 0;
-  border-color: color-mix(in srgb, var(--interior-border-strong) 72%, transparent);
+  padding: clamp(24px, 3vw, 38px);
+  border: 1px solid var(--interior-border);
+  border-radius: 24px;
+  background: var(--interior-surface-strong);
 }
 
 .interior-page > .section-heading h1 {
@@ -1990,9 +1992,11 @@ html[data-theme='dark'] .archive-voyage__image--night.archive-voyage__image--foc
 
 .article-page__cover {
   position: relative;
+  width: 100%;
   overflow: hidden;
   aspect-ratio: 16 / 9;
-  border-bottom: 1px solid var(--interior-border);
+  max-height: 40svh;
+  border-top: 1px solid var(--interior-border);
   background: var(--interior-surface-soft);
 }
 
@@ -2003,6 +2007,11 @@ html[data-theme='dark'] .archive-voyage__image--night.archive-voyage__image--foc
   pointer-events: none;
   background: linear-gradient(180deg, transparent 56%, var(--interior-surface-soft));
   opacity: 0.42;
+}
+
+.article-page__cover > picture {
+  display: block;
+  height: 100%;
 }
 
 .article-page__cover-image {
