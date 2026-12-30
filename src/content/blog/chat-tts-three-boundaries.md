@@ -8,7 +8,7 @@ tags:
   - Vue 3
   - TTS
 draft: false
-featured: false
+featured: true
 readingTime: 9
 order: 17
 homepageState: 已发布

@@ -8,7 +8,7 @@ tags:
   - 部署
   - Nginx
 draft: false
-featured: false
+featured: true
 order: 22
 homepageState: 已发布
 ---

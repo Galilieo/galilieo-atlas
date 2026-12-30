@@ -19,15 +19,11 @@ for (const entry of allEntries) {
 
 <BaseLayout
   title="归档 — Galilieo"
-  description="沿时间线浏览 Galilieo 的公开笔记与个人成长轨迹。"
+  description="按时间整理公开笔记与个人经历节点。"
   canonicalPath="/archive/"
 >
   <main class="page-main interior-page interior-page--archive" id="main-content">
-    <SectionHeading
-      eyebrow="Archive"
-      title="时间线归档"
-      description="按时间翻翻写过的笔记，也记下学习、做项目和开始实习的几个节点。"
-    />
+    <SectionHeading title="时间线归档" description="按时间整理公开笔记与个人经历节点。" />
 
     <div class="archive-timeline" data-archive-timeline>
       <div class="archive-view-switch" role="tablist" aria-label="选择归档时间线">
@@ -67,10 +63,9 @@ for (const entry of allEntries) {
       >
         <header class="archive-timeline-panel__heading">
           <div>
-            <p>Published Notes</p>
             <h2>博客笔记</h2>
           </div>
-          <span>{String(allEntries.length).padStart(2, '0')} entries</span>
+          <span>{String(allEntries.length).padStart(2, '0')} 篇</span>
         </header>
 
         {
@@ -107,7 +102,7 @@ for (const entry of allEntries) {
                 </div>
               ))}
               <span class="archive-chain__end" aria-hidden="true">
-                Present
+                至今
               </span>
             </div>
           ) : (
@@ -125,10 +120,9 @@ for (const entry of allEntries) {
       >
         <header class="archive-timeline-panel__heading" id="personal-timeline">
           <div>
-            <p>Personal Path</p>
             <h2>个人轨迹</h2>
           </div>
-          <span>{String(personalTimeline.length).padStart(2, '0')} milestones</span>
+          <span>{String(personalTimeline.length).padStart(2, '0')} 个节点</span>
         </header>
 
         <div class="archive-chain archive-chain--personal" data-archive-course>
@@ -148,7 +142,7 @@ for (const entry of allEntries) {
                       <h4>{entry.title}</h4>
                       <p class="archive-chain__description">{entry.description}</p>
                       <footer class="archive-chain__footer">
-                        <span>Personal Record</span>
+                        <span aria-hidden="true" />
                         <span>{entry.destination} →</span>
                       </footer>
                     </a>
@@ -160,7 +154,7 @@ for (const entry of allEntries) {
               }
             </ol>
           </div>
-          <span class="archive-chain__end" aria-hidden="true">Present</span>
+          <span class="archive-chain__end" aria-hidden="true">至今</span>
         </div>
       </section>
 

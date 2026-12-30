@@ -1,5 +1,9 @@
 ---
-const destination = import.meta.env.ATLAS_KNOWLEDGE_URL?.trim();
+import { siteConfig } from '../../config/site';
+
+const envValue = import.meta.env.ATLAS_KNOWLEDGE_URL?.trim();
+const isDisabled = envValue === 'off' || envValue === 'none';
+const destination = isDisabled ? undefined : envValue || siteConfig.knowledgeLibraryUrl;
 const url = destination ? new URL(destination) : undefined;
 
 if (url && (url.protocol !== 'https:' || url.username || url.password || url.search || url.hash)) {
@@ -7,25 +11,136 @@ if (url && (url.protocol !== 'https:' || url.username || url.password || url.sea
     'ATLAS_KNOWLEDGE_URL must be an HTTPS URL without credentials, query, or fragment',
   );
 }
+
+const isGitHub = url?.hostname === 'github.com';
+const description = isGitHub
+  ? '完整的 Obsidian 笔记、知识地图与复盘记录保存在私有仓库，登录后可随时查阅。'
+  : '完整的 Obsidian 笔记、知识地图、全文搜索与附件预览，登录后可随时查阅。';
 ---
 
 {
   url && (
-    <p>
-      <a href={url.href} rel="noreferrer">
-        打开私人知识库（需登录）
+    <aside class="knowledge-entry reveal" aria-label="私人知识库入口">
+      <div class="knowledge-entry__copy">
+        <div class="knowledge-entry__title">
+          <strong>私人知识库</strong>
+          <span class="knowledge-entry__badge">需登录</span>
+        </div>
+        <p>{description}</p>
+      </div>
+      <a class="knowledge-entry__action" href={url.href} target="_blank" rel="noopener noreferrer">
+        <span>打开知识库</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M7 17 17 7M9 7h8v8" />
+        </svg>
       </a>
-    </p>
+    </aside>
   )
 }
 
 <style>
-  p {
-    margin: 0 0 1.5rem;
+  .knowledge-entry {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px 24px;
+    margin: 0 0 24px;
+    padding: 16px 20px;
+    border: 1px solid var(--interior-border);
+    border-radius: 18px;
+    background: var(--interior-surface-strong);
   }
 
-  a {
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
+  .knowledge-entry__copy {
+    min-width: 0;
+    display: grid;
+    gap: 5px;
+  }
+
+  .knowledge-entry__title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .knowledge-entry__title strong {
+    color: var(--home-text);
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  .knowledge-entry__badge {
+    padding: 2px 8px;
+    border: 1px solid var(--interior-border-strong);
+    border-radius: 999px;
+    color: var(--home-text-secondary);
+    background: var(--home-accent-soft);
+    font-family: var(--mono);
+    font-size: 11px;
+    line-height: 1.4;
+  }
+
+  .knowledge-entry__copy p {
+    margin: 0;
+    color: var(--home-text-secondary);
+    font-size: 13px;
+    line-height: 1.65;
+  }
+
+  .knowledge-entry__action {
+    flex: 0 0 auto;
+    min-height: 38px;
+    padding: 0 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border: 1px solid var(--home-accent-border);
+    border-radius: 999px;
+    color: var(--home-accent);
+    background: var(--home-accent-soft);
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+    transition:
+      border-color 160ms ease,
+      background-color 160ms ease,
+      color 160ms ease;
+  }
+
+  .knowledge-entry__action:hover,
+  .knowledge-entry__action:focus-visible {
+    border-color: var(--home-accent);
+    color: var(--home-on-accent);
+    background: var(--home-accent);
+  }
+
+  .knowledge-entry__action:focus-visible {
+    outline: 2px solid var(--home-accent);
+    outline-offset: 2px;
+  }
+
+  .knowledge-entry__action svg {
+    width: 14px;
+    height: 14px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  @media (max-width: 680px) {
+    .knowledge-entry {
+      flex-direction: column;
+      align-items: stretch;
+      padding: 15px 16px;
+    }
+
+    .knowledge-entry__action {
+      width: 100%;
+    }
   }
 </style>

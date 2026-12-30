@@ -35,13 +35,13 @@ export function initBlogDirectory(): Cleanup {
   let selectedTag = '';
 
   const announce = (tag: string, count: number) => {
-    if (headingLabel) headingLabel.textContent = tag ? 'TAG' : 'TAG INDEX';
+    if (headingLabel) headingLabel.textContent = tag ? '标签' : '标签筛选';
     if (headingTitle) headingTitle.textContent = tag || '全部文章';
-    if (headingCount) headingCount.textContent = `${String(count).padStart(2, '0')} articles`;
+    if (headingCount) headingCount.textContent = `${String(count).padStart(2, '0')} 篇`;
     if (status) {
       status.textContent = tag
-        ? `Tag · ${tag} · ${String(count).padStart(2, '0')} articles`
-        : `TAG INDEX · 全部文章 · ${String(count).padStart(2, '0')} articles`;
+        ? `标签 · ${tag} · ${String(count).padStart(2, '0')} 篇`
+        : `标签筛选 · 全部文章 · ${String(count).padStart(2, '0')} 篇`;
     }
   };
 

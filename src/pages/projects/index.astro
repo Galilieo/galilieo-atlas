@@ -9,15 +9,11 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
 
 <BaseLayout
   title="项目 — Galilieo"
-  description="Galilieo 的真实项目、实习项目和持续开发记录。"
+  description="个人项目与脱敏后的实习工程实践。"
   canonicalPath="/projects/"
 >
   <main class="page-main interior-page interior-page--projects" id="main-content">
-    <SectionHeading
-      eyebrow="Projects"
-      title="做过的项目，解决过的问题。"
-      description="记录我做过、参与过和仍在推进的项目。"
-    />
+    <SectionHeading title="项目" description="个人项目与脱敏后的实习工程实践。" />
     <div class="project-grid">
       {projects.map((project) => <ProjectCard project={project} />)}
     </div>

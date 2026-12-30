@@ -8,13 +8,14 @@ homepageDescription:
 date: 2026-05
 status: 已上线
 typeLabel: 个人长期项目
-role: Product / Full Stack
+role: 产品与全栈开发
 cover: ../../assets/images/covers/scene-bloom.webp
 stack:
   - Java
   - Spring Boot
   - MyBatis-Plus
   - MySQL
+  - Redis
   - FastAPI
   - Vue 3
   - Pinia
@@ -33,35 +34,39 @@ currentCapabilities:
 inDevelopment:
   - 多轮对话
   - 轻量长期记忆
-  - 情绪周报
-  - SSE 流式回复
-  - RAG 与工具调用
+  - 流式输出
+  - 多实例任务租约
 ---
 
 ## 项目背景
 
-「心屿」最初是一个 Spring Boot 与 Vue 3 项目。模型调用可能需要较长时间，保存心情和等待 AI 回复共用一个请求时，页面也得跟着等。现在由后端在保存记录时登记任务，再由后台生成回复。
+「心屿」最初是 Spring Boot + Vue 3 的情绪记录与匿名互助社区，已上线用户认证、情绪记录、AI 回复、匿名社区、后台内容管理以及 AI 调用统计。
 
-## 项目定位
+早期版本把保存心情和等待模型回复放在同一个请求里，上游慢一点页面就会一直卡在提交状态。现在由 Java 服务负责业务数据与任务状态，FastAPI 服务负责提示词和模型调用；保存记录时登记后台任务，页面先完成保存流程。
 
-一个基于 Spring Boot 与 Vue 3 开发的 AI 情绪记录与匿名互助社区。
+## 工程实践
 
-## 核心功能
+以下数据均来自本地基准测试或集成测试环境，不代表线上真实大流量表现。
 
-- 用户注册与登录
-- 情绪记录与 AI 回复
-- 匿名社区发帖与互动
-- 后台内容管理
-- AI 调用记录与统计
+### 1. 基于 `FOR UPDATE SKIP LOCKED` 的异步任务队列
 
-## 当前完成度
+使用 MySQL 8 的 `FOR UPDATE SKIP LOCKED` 配合 CAS 状态流转领取任务，当前单 worker 提供 3 个并发槽位。在本地单并发、模拟上游耗时 1.3s 的测试条件下，保存接口响应 P50 从 1.32s 降至 6ms。
 
-项目已上线用户认证、情绪记录、AI 回复、匿名社区和后台内容管理。Java 服务处理业务数据和任务状态，FastAPI 服务负责提示词和模型调用。后台任务按内容版本关联结果，避免旧回复覆盖用户修改后的记录。
+### 2. 版本校验与中断保护
 
-## 下一步规划
+后台结果写回前同时校验 `content_version` 与 `attempt_count`，防止旧回复覆盖用户编辑后的内容。6 类竞态场景 × 300 轮压测中出现 0 次错误写回。进程遇到 `kill -9` 等异常退出时，任务标记为 `execution_interrupted`，不自动重跑，避免重复调用。
+
+### 3. Redis Lua 多窗口原子限流与降级
+
+用 Redis Lua 脚本做多窗口原子限流，设置 200ms 超时；Redis 不可用时在 30s 冷却期内降级为本地限流。真实 Redis 集成测试中，50 个线程争抢 20 个配额，恰好 20 次通过。
+
+### 4. `performance_schema` 排查 N+1 查询
+
+通过 MySQL `performance_schema` 定位社区列表页的 N+1 查询并合并批量查询。在本地 1,050 条帖子数据下，单次请求 SQL 执行数从 2,102 条降至 5 条。
+
+## 下一步
 
 - 多轮对话
 - 轻量长期记忆
-- 情绪周报
-- SSE 流式回复
-- RAG 与工具调用
+- 流式输出
+- 多实例任务租约

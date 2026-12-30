@@ -71,7 +71,7 @@ await runGeneratedSiteContract({
       'data-github-activity',
       'data-github-total',
       'data-github-active-days',
-      'data-github-repository',
+      'data-github-streak',
       'data-github-status',
       'data-home-environment',
       'data-home-weather',
@@ -79,15 +79,14 @@ await runGeneratedSiteContract({
       'data-music-mode-toggle',
       'data-music-mode-label',
       'data-back-to-top',
-      'data-music-view="home"',
       'https://music.163.com/#/playlist?id=18145116776',
       'class="home-carousel__section-link" href="/projects/"',
       'class="home-carousel__section-link" href="/blog/"',
     ]) {
       if (!homepage.includes(marker)) failures.push(`Homepage must render ${marker}.`);
     }
-    if ((homepage.match(/data-music-mode-toggle/g) ?? []).length < 2) {
-      failures.push('Homepage and global music panel must both render a playback mode control.');
+    if ((homepage.match(/data-music-mode-toggle/g) ?? []).length < 1) {
+      failures.push('Global music panel must render a playback mode control.');
     }
 
     if (generatedPages.some((html) => !html.includes('class="header-clock"'))) {
@@ -102,8 +101,8 @@ await runGeneratedSiteContract({
     if (!generatedCss.includes('.header-clock')) {
       failures.push('Generated CSS must include the Header clock styles.');
     }
-    if (!homepage.includes('data-home-time-label>Local time</span>')) {
-      failures.push('Homepage status clock must use the timezone-neutral Local time label.');
+    if (!homepage.includes('data-home-time-label>本地时间</span>')) {
+      failures.push('Homepage status clock must use the timezone-neutral 本地时间 label.');
     }
     if (
       !/\.header-clock\{(?=[^}]*position:absolute)(?=[^}]*top:3px)(?=[^}]*right:0)(?=[^}]*display:inline-flex)/.test(
@@ -139,8 +138,8 @@ await runGeneratedSiteContract({
       );
     }
 
-    if (!homepage.includes('Public events · 30d')) {
-      failures.push('Homepage GitHub snapshot must label its data as 30-day public events.');
+    if (!homepage.includes('近一年贡献')) {
+      failures.push('Homepage GitHub contribution wall must label its range as 近一年贡献.');
     }
 
     const audioCount = (homepage.match(/<audio\b/g) ?? []).length;

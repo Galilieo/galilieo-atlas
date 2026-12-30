@@ -15,19 +15,20 @@ export function isNavigationPathActive(itemHref: string, currentPath: string) {
 
 export const siteConfig = {
   name: 'Galilieo Atlas',
-  title: 'Galilieo Atlas — Works, Notes & Explorations',
-  description:
-    '我是 Galilieo，软件工程专业的学生，主要做 AI 应用和全栈开发。这里记录我的项目、实习经历和开发笔记。',
+  title: 'Galilieo Atlas — 项目与开发笔记',
+  description: '软件工程专业学生，主要做 AI 应用与全栈开发，记录个人项目、实习实践和开发笔记。',
   url: 'https://galilieo.cn',
   email: 'jiangdavis021@gmail.com',
   qqEmail: '2930382766@qq.com',
   github: 'https://github.com/Galilieo',
   githubUsername: 'Galilieo',
+  knowledgeLibraryUrl:
+    'https://github.com/Galilieo/obsidian-knowledge/blob/main/Knowledge%E7%9F%A5%E8%AF%86%E5%9C%B0%E5%9B%BE.md',
   heartIsland: 'https://heart-island.cn',
   defaultSeoImage: '/images/galilieo-header.jpg',
   author: {
     name: 'Galilieo',
-    location: 'Shanghai, China',
+    location: '上海',
     role: 'AI 应用与全栈开发 / 软件工程学生',
   },
   homeStatus: {

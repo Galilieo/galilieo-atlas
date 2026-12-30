@@ -45,12 +45,9 @@ const coverMap = createBlogCoverMap(articles);
         >
           <header class="blog-category-section__heading">
             <div>
-              <p>Category</p>
               <h2>{group.name}</h2>
             </div>
-            <span data-blog-category-visible-count>
-              {String(group.count).padStart(2, '0')} articles
-            </span>
+            <span data-blog-category-visible-count>{String(group.count).padStart(2, '0')} 篇</span>
           </header>
           <div class="article-grid">
             {group.articles.map((article) => (
@@ -73,11 +70,11 @@ const coverMap = createBlogCoverMap(articles);
       data-blog-tag-results-heading
     >
       <div>
-        <p>TAG INDEX</p>
+        <p>标签筛选</p>
         <h2 id="blog-tag-results-title">全部文章</h2>
       </div>
       <span data-blog-tag-results-count>
-        {String(articles.length).padStart(2, '0')} articles
+        {String(articles.length).padStart(2, '0')} 篇
       </span>
     </header>
     <div class="article-grid" data-blog-tag-results-grid>

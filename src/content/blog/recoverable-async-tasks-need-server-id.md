@@ -8,7 +8,7 @@ tags:
   - 异步任务
   - 状态管理
 draft: false
-featured: false
+featured: true
 readingTime: 8
 order: 19
 homepageState: 已发布

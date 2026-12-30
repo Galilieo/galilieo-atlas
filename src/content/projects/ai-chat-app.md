@@ -7,7 +7,7 @@ homepageDescription:
   - 主要处理异步任务、缓存页面生命周期、跨路由状态恢复、聊天语音、响应式与多语言等前端问题。
 date: 2026-06
 status: 实习已结束
-role: AI 产品开发实习 / Frontend
+role: 跨端与前端开发实习
 typeLabel: 实习项目 · 公开脱敏案例
 cover: ../../assets/images/covers/scene-alley.webp
 stack:
@@ -20,7 +20,7 @@ stack:
   - iOS
 private: true
 featured: false
-order: 2
+order: 3
 statusLabel: 非公开商业项目 · 仅展示公开范围
 ---
 

@@ -7,7 +7,7 @@ export async function GET(context: { site?: URL }) {
   const articles = getPublishedBlogArticles(await getCollection('blog'));
 
   return rss({
-    title: `${siteConfig.name} — Works, Notes & Explorations`,
+    title: siteConfig.title,
     description: siteConfig.description,
     site: context.site ?? new URL(siteConfig.url),
     items: articles.map((article) => ({

@@ -1,12 +1,8 @@
 ---
 import { siteConfig } from '../../config/site';
-import { homeMusicPlaylistUrl, homeMusicTracks } from '../../data/music';
-import MusicModeControl from '../common/MusicModeControl.astro';
-
-const initialTrack = homeMusicTracks.find((track) => track.playable);
 ---
 
-<aside class="home-utility reveal" aria-label="功能卡片" style="--delay: 120ms">
+<aside class="home-utility reveal" aria-label="GitHub 贡献记录" style="--delay: 120ms">
   <article
     class="home-utility__card home-utility__github"
     data-github-activity
@@ -23,50 +19,67 @@ const initialTrack = homeMusicTracks.find((track) => track.playable);
           </svg>
         </span>
         <span class="home-utility__github-title">
-          <span>最近在 GitHub</span>
+          <span>GitHub 贡献</span>
           <strong>@{siteConfig.githubUsername}</strong>
         </span>
       </div>
-      <span class="home-utility__github-range" aria-label="公开事件，最近 30 天">
-        Public events · 30d
+      <span class="home-utility__github-range" data-github-range aria-label="近一年贡献记录">
+        近一年贡献
       </span>
     </div>
 
     <div class="home-utility__github-body">
-      <div class="home-utility__github-metrics" aria-label="GitHub 公开事件摘要">
-        <div class="home-utility__github-total">
+      <div class="home-utility__github-metrics" aria-label="GitHub 贡献摘要">
+        <div class="home-utility__github-metric home-utility__github-metric--primary">
           <strong data-github-total>—</strong>
-          <span>公开事件</span>
+          <span data-github-total-label>近一年贡献</span>
         </div>
-        <dl class="home-utility__github-meta">
-          <div>
-            <dt>活跃日</dt>
-            <dd data-github-active-days>—</dd>
-          </div>
-          <div>
-            <dt>最近仓库</dt>
-            <dd data-github-repository>等待连接</dd>
-          </div>
-        </dl>
+        <div class="home-utility__github-metric">
+          <strong data-github-active-days>—</strong>
+          <span data-github-active-label>近 20 周活跃</span>
+        </div>
+        <div class="home-utility__github-metric">
+          <strong data-github-streak>—</strong>
+          <span data-github-streak-label>最长连续</span>
+        </div>
       </div>
 
-      <div class="home-utility__github-pulse">
+      <div class="home-utility__github-wall">
         <div class="home-utility__github-pulse-header">
-          <span>30-day pulse</span>
-          <span data-github-status>Waiting</span>
+          <span data-github-wall-label>近 20 周贡献板砖墙</span>
+          <span data-github-status>等待同步</span>
         </div>
-        <div
-          class="home-utility__activity"
-          data-github-grid
-          aria-label="GitHub 公开事件需要联网加载"
-        >
+
+        <div class="home-utility__wall-months" data-github-months aria-hidden="true"></div>
+
+        <div class="home-utility__wall-grid-wrap">
+          <div class="home-utility__wall-weekdays" aria-hidden="true">
+            <span></span>
+            <span>一</span>
+            <span></span>
+            <span>三</span>
+            <span></span>
+            <span>五</span>
+            <span></span>
+          </div>
+          <div
+            class="home-utility__activity"
+            data-github-grid
+            aria-label="GitHub 贡献板砖墙需要联网加载"
+          >
+          </div>
         </div>
+
         <div class="home-utility__github-axis" aria-hidden="true">
-          <span>30 天前</span>
+          <span>少</span>
           <span class="home-utility__github-legend">
-            <i></i><i></i><i></i><i></i>
+            <i data-level="0"></i>
+            <i data-level="1"></i>
+            <i data-level="2"></i>
+            <i data-level="3"></i>
+            <i data-level="4"></i>
           </span>
-          <span>今天</span>
+          <span>多</span>
         </div>
       </div>
     </div>
@@ -78,98 +91,13 @@ const initialTrack = homeMusicTracks.find((track) => track.playable);
       rel="noopener noreferrer"
       data-github-profile
     >
-      <span data-github-summary aria-live="polite">连接 GitHub 后显示近期公开事件</span>
+      <span data-github-summary aria-live="polite">连接 GitHub 后显示近一年贡献记录</span>
       <span class="home-utility__github-arrow" aria-hidden="true">
-        View profile
+        主页
         <svg viewBox="0 0 16 16">
           <path d="M3 13 13 3M6 3h7v7"></path>
         </svg>
       </span>
     </a>
-  </article>
-
-  <article
-    class="home-utility__card home-utility__music"
-    data-music-view="home"
-    data-state={initialTrack ? 'paused' : 'unavailable'}
-  >
-    <div class="home-utility__music-header">
-      <span>听听歌</span>
-      <div class="home-utility__music-actions">
-        <MusicModeControl />
-        <a
-          class="home-utility__music-source"
-          href={homeMusicPlaylistUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          data-music-source>网易云 <span aria-hidden="true">↗</span></a
-        >
-      </div>
-    </div>
-    <div class="home-utility__track">
-      <figure class="home-utility__cover">
-        {
-          initialTrack && (
-            <img
-              src={initialTrack.cover}
-              alt={`${initialTrack.album} 专辑封面`}
-              referrerpolicy="no-referrer"
-              data-music-cover
-            />
-          )
-        }
-        <i aria-hidden="true">♪</i>
-      </figure>
-      <div class="home-utility__track-copy">
-        <strong data-music-title>{initialTrack?.title ?? '暂无可播放曲目'}</strong>
-        <p>
-          <span data-music-artist>{initialTrack?.artist ?? '请检查网易云歌单'}</span>
-          {
-            initialTrack && (
-              <span class="home-utility__album" data-music-album>
-                {' '}
-                · {initialTrack.album}
-              </span>
-            )
-          }
-        </p>
-      </div>
-      <div class="home-utility__controls" aria-label="音乐播放控制">
-        <button
-          type="button"
-          data-music-control
-          data-music-action="previous"
-          disabled
-          aria-label="上一首">‹</button
-        >
-        <button
-          type="button"
-          data-music-control
-          data-music-action="toggle"
-          disabled
-          aria-label="播放">▶</button
-        >
-        <button
-          type="button"
-          data-music-control
-          data-music-action="next"
-          disabled
-          aria-label="下一首">›</button
-        >
-      </div>
-    </div>
-    <div class="home-utility__timeline">
-      <span data-music-current-time>00:00</span>
-      <input
-        type="range"
-        min="0"
-        max="100"
-        value="0"
-        aria-label="音乐播放进度"
-        data-music-seek
-        disabled
-      />
-      <span data-music-duration>00:00</span>
-    </div>
   </article>
 </aside>

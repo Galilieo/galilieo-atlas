@@ -87,7 +87,7 @@ await runGeneratedSiteContract({
         html.match(
           /<header\b[^>]*\bdata-blog-tag-results-heading\b[^>]*>[\s\S]*?<\/header>/,
         )?.[0] ?? '';
-      if (!tagHeading.includes('TAG INDEX') || !tagHeading.includes('全部文章')) {
+      if (!tagHeading.includes('标签筛选') || !tagHeading.includes('全部文章')) {
         failures.push(`${name} Tag results heading must use the default Tag index semantics.`);
       }
       const tagHeadingText = tagHeading.replace(/<[^>]+>/g, ' ');

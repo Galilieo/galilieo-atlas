@@ -166,7 +166,7 @@ function applyTimeZone(status: HTMLElement, timeZone: string, label: string) {
 function renderEnvironment(status: HTMLElement, environment: EnvironmentCache) {
   const location = status.querySelector<HTMLElement>('[data-home-location]');
   if (location) location.textContent = `${environment.city}, ${environment.countryCode}`;
-  applyTimeZone(status, environment.timeZone, 'Local time');
+  applyTimeZone(status, environment.timeZone, '本地时间');
   status.dataset.state = 'loaded';
 }
 
@@ -191,7 +191,7 @@ export function initHomeEnvironment(status: HTMLElement): Cleanup {
   const defaultLongitude = Number(status.dataset.defaultLongitude);
   const defaultTimeZone = status.dataset.defaultTimeZone ?? 'Asia/Shanghai';
   const browserTimeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
-  if (browserTimeZone) applyTimeZone(status, browserTimeZone, 'Local time');
+  if (browserTimeZone) applyTimeZone(status, browserTimeZone, '本地时间');
   weather.dataset.state = 'loading';
   weatherSummary.textContent = '天气加载中…';
 

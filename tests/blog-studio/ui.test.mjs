@@ -202,19 +202,19 @@ describe('responsive card and typography contract', () => {
   });
 
   test('keeps homepage content-card microcopy readable at desktop and mobile sizes', () => {
-    assert.match(homeSectionsCss, /\.home-carousel__eyebrow\s*\{[^}]*font-size:\s*10px/s);
-    assert.match(homeSectionsCss, /\.home-carousel__content > p\s*\{[^}]*font-size:\s*13px/s);
-    assert.match(homeSectionsCss, /\.home-carousel__content li\s*\{[^}]*font-size:\s*10px/s);
+    assert.match(homeSectionsCss, /\.home-carousel__eyebrow\s*\{[^}]*font-size:\s*12px/s);
+    assert.match(homeSectionsCss, /\.home-carousel__content > p\s*\{[^}]*font-size:\s*14px/s);
+    assert.match(homeSectionsCss, /\.home-carousel__content li\s*\{[^}]*font-size:\s*11px/s);
     assert.match(homeHeroCss, /\.home-profile__summary\s*\{[^}]*font-size:\s*14px/s);
     assert.match(
       homeHeroCss,
-      /\.home-utility__github-body\s*\{[^}]*min-height:\s*104px[^}]*margin:\s*14px 0 10px/s,
+      /\.home-utility__github-body\s*\{[^}]*margin:\s*18px 0 14px[^}]*flex-direction:\s*column/s,
     );
-    assert.match(homeHeroCss, /\.home-utility__github-title > span,[^}]*font-size:\s*9px/s);
+    assert.match(homeHeroCss, /\.home-utility__github-title > span,[^}]*font-size:\s*11px/s);
     assert.match(homeHeroCss, /\.home-utility__github-footer\s*\{[^}]*font-size:\s*12px/s);
     assert.match(
       homeResponsiveCss,
-      /@media \(max-width: 580px\)[\s\S]*?\.home-utility__github-body\s*\{[^}]*min-height:\s*110px/s,
+      /@media \(max-width: 580px\)[\s\S]*?\.home-utility__github-body\s*\{[^}]*margin:\s*14px 0 12px/s,
     );
     assert.match(
       homeResponsiveCss,

@@ -1,13 +1,13 @@
 ---
 title: '心屿为什么需要多轮对话和轻量长期记忆'
-description: '心屿为什么需要多轮对话和轻量长期记忆'
+description: '记录 2026 年 7 月「心屿」早期阶段关于多轮对话与轻量长期记忆的规划设想。'
 publishedAt: '2026-07-10'
 category: '项目日志'
 tags:
   - 'AI 应用'
   - '多轮对话'
 draft: false
-featured: true
+featured: false
 readingTime: 1
 order: 1
 homepageState: '已发布'

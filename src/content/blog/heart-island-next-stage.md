@@ -6,7 +6,7 @@ tags:
   - AI 应用
   - 心屿
 draft: true
-featured: true
+featured: false
 order: 2
 homepageState: 整理中
 ---

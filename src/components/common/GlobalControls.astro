@@ -3,7 +3,6 @@ import { homeMusicPlaylistUrl, homeMusicTracks } from '../../data/music';
 import MusicModeControl from './MusicModeControl.astro';
 
 const initialTrack = homeMusicTracks.find((track) => track.playable);
-const playableTracks = homeMusicTracks.filter((track) => track.playable);
 ---
 
 <div class="global-controls" transition:persist="global-controls" data-global-controls>
@@ -35,7 +34,19 @@ const playableTracks = homeMusicTracks.filter((track) => track.playable);
           />
         )
       }
-      <span aria-hidden="true" data-music-orb-icon>▶</span>
+      <span aria-hidden="true" data-music-orb-icon>
+        <svg class="music-icon-play" viewBox="0 0 24 24" aria-hidden="true"
+          ><path d="M8 5.5v13l11-6.5z"></path></svg
+        >
+        <svg class="music-icon-pause" viewBox="0 0 24 24" aria-hidden="true"
+          ><rect x="7" y="5" width="4" height="14" rx="1"></rect><rect
+            x="13"
+            y="5"
+            width="4"
+            height="14"
+            rx="1"></rect></svg
+        >
+      </span>
     </button>
 
     <a
@@ -67,7 +78,6 @@ const playableTracks = homeMusicTracks.filter((track) => track.playable);
     >
       <header class="global-music__header">
         <div>
-          <span>Music · Galilieo Atlas</span>
           <strong>随手听</strong>
         </div>
         <div class="global-music__header-actions">
@@ -75,9 +85,13 @@ const playableTracks = homeMusicTracks.filter((track) => track.playable);
             href={homeMusicPlaylistUrl}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="在网易云打开歌单">↗</a
+            aria-label="在网易云打开歌单"
           >
-          <button type="button" aria-label="收起音乐播放器" data-global-music-close>×</button>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"></path></svg>
+          </a>
+          <button type="button" aria-label="收起音乐播放器" data-global-music-close>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6 18 18M18 6 6 18"></path></svg>
+          </button>
         </div>
       </header>
 
@@ -102,7 +116,7 @@ const playableTracks = homeMusicTracks.filter((track) => track.playable);
           <p data-music-artist>{initialTrack?.artist ?? '请检查网易云歌单'}</p>
         </div>
         <span data-music-position
-          >{playableTracks.length > 0 ? `1 / ${playableTracks.length}` : '0 / 0'}</span
+          >{homeMusicTracks.length > 0 ? `1 / ${homeMusicTracks.length}` : '0 / 0'}</span
         >
       </div>
 
@@ -120,16 +134,32 @@ const playableTracks = homeMusicTracks.filter((track) => track.playable);
       </div>
 
       <div class="global-music__transport" aria-label="全局音乐播放控制">
-        <button type="button" disabled aria-label="上一首" data-music-action="previous">‹</button>
-        <button type="button" disabled aria-label="播放" data-music-action="toggle">▶</button>
-        <button type="button" disabled aria-label="下一首" data-music-action="next">›</button>
+        <button type="button" disabled aria-label="上一首" data-music-action="previous">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6"></path></svg>
+        </button>
+        <button type="button" disabled aria-label="播放" data-music-action="toggle">
+          <svg class="music-icon-play" viewBox="0 0 24 24" aria-hidden="true"
+            ><path d="M8 5.5v13l11-6.5z"></path></svg
+          >
+          <svg class="music-icon-pause" viewBox="0 0 24 24" aria-hidden="true"
+            ><rect x="7" y="5" width="4" height="14" rx="1"></rect><rect
+              x="13"
+              y="5"
+              width="4"
+              height="14"
+              rx="1"></rect></svg
+          >
+        </button>
+        <button type="button" disabled aria-label="下一首" data-music-action="next">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"></path></svg>
+        </button>
       </div>
 
       <div class="global-music__playlist">
         <div class="global-music__playlist-heading">
           <span>歌单</span>
           <MusicModeControl />
-          <span>{homeMusicTracks.length} tracks</span>
+          <span>{homeMusicTracks.length} 首</span>
         </div>
         <ol>
           {
@@ -156,7 +186,7 @@ const playableTracks = homeMusicTracks.filter((track) => track.playable);
         </ol>
       </div>
 
-      <audio preload="metadata" data-music-audio></audio>
+      <audio preload="none" data-music-audio></audio>
     </section>
   </aside>
 

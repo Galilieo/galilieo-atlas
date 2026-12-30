@@ -52,7 +52,7 @@
   margin-top: 26px;
   color: var(--ink-faint);
   font-family: var(--mono);
-  font-size: 9px;
+  font-size: 12px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -176,12 +176,50 @@
 
 @media (max-width: 680px) {
   .page-main {
-    padding-top: 58px;
+    padding-top: 44px;
   }
 
   .page-header h1,
   .page-title {
-    font-size: clamp(36px, 11vw, 52px);
+    font-size: clamp(30px, 9vw, 44px);
+  }
+
+  .prose {
+    font-size: 15px;
+    line-height: 1.85;
+    overflow-wrap: break-word;
+  }
+
+  .prose h2 {
+    font-size: clamp(22px, 6vw, 28px);
+  }
+
+  .prose h3 {
+    font-size: 19px;
+  }
+
+  .prose pre {
+    padding: 14px;
+    font-size: 12.5px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .prose code {
+    overflow-wrap: anywhere;
+  }
+
+  .prose table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .prose th,
+  .prose td {
+    padding: 8px 10px;
+    font-size: 13px;
+    white-space: nowrap;
   }
 
   .article-navigation {

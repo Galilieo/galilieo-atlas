@@ -20,7 +20,7 @@ const { categories, tags, totalCount } = Astro.props;
       aria-controls="blog-directory-category-panel"
       data-blog-directory-tab="category"
     >
-      Category
+      分类
     </button>
     <button
       type="button"
@@ -31,7 +31,7 @@ const { categories, tags, totalCount } = Astro.props;
       data-blog-directory-tab="tags"
       tabindex="-1"
     >
-      Tags
+      标签
     </button>
   </div>
 
@@ -42,7 +42,7 @@ const { categories, tags, totalCount } = Astro.props;
     aria-labelledby="blog-directory-category-tab"
     data-blog-directory-panel="category"
   >
-    <p class="blog-directory-navigation__eyebrow">Category Index</p>
+    <p class="blog-directory-navigation__eyebrow">按分类</p>
     <ol>
       {
         categories.map((category) => (
@@ -70,7 +70,7 @@ const { categories, tags, totalCount } = Astro.props;
     data-blog-directory-panel="tags"
     hidden
   >
-    <p class="blog-directory-navigation__eyebrow">Tag Cross Index</p>
+    <p class="blog-directory-navigation__eyebrow">按标签</p>
     <ul class="blog-directory-navigation__tags">
       <li>
         <button type="button" data-blog-tag-filter="" aria-pressed="true">

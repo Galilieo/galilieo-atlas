@@ -1,6 +1,6 @@
 ---
 title: Galilieo Atlas
-subtitle: Works · Notes · Explorations
+subtitle: 个人项目与开发笔记站点
 description: 用于整理个人项目、实习经历、技术文章和阶段性思考的长期网站。
 homepageDescription:
   - 用于整理个人项目、实习经历、技术文章和阶段性思考的长期网站。
@@ -8,7 +8,7 @@ homepageDescription:
 date: '2026'
 status: 持续维护
 typeLabel: 个人网站
-role: Personal Site / Notes
+role: 个人站点 / 前端工程
 cover: ../../assets/images/covers/scene-orbit.webp
 stack:
   - Astro
@@ -18,13 +18,13 @@ stack:
   - SVG
 private: false
 featured: false
-order: 3
+order: 4
 statusLabel: 持续维护
 ---
 
-## 项目定位
+## 为什么维护这个站点
 
-用于整理个人项目、实习经历、技术文章和阶段性思考的长期网站。
+把零散的实习复盘、项目设计取舍和排障记录收拢到同一个地方，方便自己回查，也对外展示已经核实的工程实践。
 
 ## 当前完成度
 

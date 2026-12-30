@@ -81,11 +81,7 @@ function createMusicController(root: HTMLElement): GlobalMusicController | undef
 
   const currentTrack = () => tracks[currentIndex];
   const isAvailable = (track: MusicTrack) => track.playable && !failedTrackIds.has(track.id);
-  const playablePosition = () => {
-    const available = tracks.filter(isAvailable);
-    const index = available.findIndex((track) => track.id === currentTrack().id);
-    return `${Math.max(0, index) + 1} / ${available.length}`;
-  };
+  const playablePosition = () => `${currentIndex + 1} / ${tracks.length}`;
 
   const setText = (selector: string, value: string) => {
     document
@@ -116,9 +112,8 @@ function createMusicController(root: HTMLElement): GlobalMusicController | undef
     setText('[data-music-position]', playablePosition());
     setText(
       '[data-music-status]',
-      state === 'playing' ? '正在播放' : state === 'error' ? '播放受限' : '准备播放',
+      state === 'playing' ? '正在播放' : state === 'error' ? '外链受限，可切歌' : '准备播放',
     );
-    setText('[data-music-orb-icon]', state === 'playing' ? 'Ⅱ' : '▶');
 
     const modeCopy = playbackModeCopy[playbackMode];
     document.querySelectorAll<HTMLButtonElement>('[data-music-mode-toggle]').forEach((button) => {
@@ -145,7 +140,6 @@ function createMusicController(root: HTMLElement): GlobalMusicController | undef
     document.querySelectorAll<HTMLButtonElement>('[data-music-action]').forEach((button) => {
       button.disabled = false;
       if (button.dataset.musicAction === 'toggle') {
-        button.textContent = state === 'playing' ? 'Ⅱ' : '▶';
         button.setAttribute('aria-label', state === 'playing' ? '暂停' : '播放');
       }
     });
@@ -153,6 +147,8 @@ function createMusicController(root: HTMLElement): GlobalMusicController | undef
       const index = Number(button.dataset.musicTrackIndex);
       if (index === currentIndex) button.setAttribute('aria-current', 'true');
       else button.removeAttribute('aria-current');
+      if (tracks[index] && !isAvailable(tracks[index])) button.dataset.unavailable = 'true';
+      else delete button.dataset.unavailable;
     });
   };
 
@@ -220,6 +216,7 @@ function createMusicController(root: HTMLElement): GlobalMusicController | undef
     const action = target.closest<HTMLElement>('[data-music-action]')?.dataset.musicAction;
     if (action === 'toggle') {
       if (root.dataset.state === 'playing') audio.pause();
+      else if (root.dataset.state === 'error') changeTrack(1, true);
       else audio.play().catch(() => setPlaybackState('paused'));
     } else if (action === 'previous') {
       changeTrack(-1);

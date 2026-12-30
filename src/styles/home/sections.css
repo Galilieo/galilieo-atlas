@@ -221,7 +221,7 @@
   gap: 8px 14px;
   color: var(--home-media-muted);
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.07em;
   text-transform: uppercase;
 }
@@ -242,7 +242,7 @@
   margin-top: 8px;
   overflow: hidden;
   color: var(--home-media-muted);
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.65;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -263,7 +263,7 @@
   border-radius: 999px;
   color: var(--home-media-muted);
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: 11px;
   background: rgba(5, 11, 23, 0.2);
 }
 
@@ -335,6 +335,6 @@ html.js .home-carousel__dots {
   display: block;
   margin-top: 8px;
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: 12px;
   color: var(--ink-faint);
 }

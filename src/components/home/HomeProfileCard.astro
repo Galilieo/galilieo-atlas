@@ -17,7 +17,7 @@ const noteCount = getPublishedBlogArticles(await getCollection('blog')).length;
     aria-label={`查看 ${siteConfig.author.name} 的完整个人资料`}
   >
     <span class="home-profile__about-cue">
-      多了解我一点 <span aria-hidden="true">→</span>
+      关于我 <span aria-hidden="true">→</span>
     </span>
   </a>
 
@@ -48,11 +48,11 @@ const noteCount = getPublishedBlogArticles(await getCollection('blog')).length;
           aria-label={`查看全部 ${workCount} 个项目`}
         >
           <strong>{String(workCount).padStart(2, '0')}</strong>
-          <span>Works</span>
+          <span>项目</span>
         </a>
         <a class="home-profile__count" href="/blog/" aria-label={`查看全部 ${noteCount} 篇笔记`}>
           <strong>{String(noteCount).padStart(2, '0')}</strong>
-          <span>Notes</span>
+          <span>笔记</span>
         </a>
       </div>
 

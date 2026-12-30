@@ -16,15 +16,11 @@ const learningProjects = (await getCollection('projects'))
   canonicalPath="/campus/"
 >
   <main class="page-main interior-page interior-page--campus" id="main-content">
-    <SectionHeading
-      eyebrow="Campus Record"
-      title="在校经历"
-      description="记下在学校学的东西，也看看它们怎么用到项目里。"
-    />
+    <SectionHeading title="在校经历" description="记下在学校学的东西，也看看它们怎么用到项目里。" />
 
     <div class="campus-record">
       <aside class="campus-record__index reveal" aria-label="在校经历页面目录">
-        <p>Page Index</p>
+        <p>目录</p>
         <nav>
           <a href="#learning-focus"><span>学习主线</span><span>01</span></a>
           <a href="#learning-practice"><span>动手做的项目</span><span>02</span></a>
@@ -39,29 +35,25 @@ const learningProjects = (await getCollection('projects'))
         <section class="campus-record__section reveal" id="learning-focus">
           <header class="campus-record__section-heading">
             <div>
-              <p>Section 01 / Learning</p>
               <h2>学习主线</h2>
             </div>
             <time datetime="2024-09">2024.09 — 至今</time>
           </header>
           <p class="campus-record__lead">
-            我从前后端基础开始学，再用项目把它们串起来：页面怎么拿到数据，接口怎么处理请求，出了问题又该从哪里查。
+            课程覆盖前后端与软件工程基础，日常主要靠项目把页面、接口和排障串起来。
           </p>
           <div class="campus-record__focus-grid">
             <article>
-              <span>01</span>
               <h3>前端与交互</h3>
-              <p>练习写页面、处理交互，也检查它在手机上是否好用。</p>
+              <p>写页面、管状态，也关注移动端和 WebView 下的表现。</p>
             </article>
             <article>
-              <span>02</span>
               <h3>后端与数据</h3>
-              <p>学习写接口、存取数据，弄清一次请求从页面到后端的过程。</p>
+              <p>练习接口设计、表结构、异步任务和并发问题排查。</p>
             </article>
             <article>
-              <span>03</span>
-              <h3>AI 产品实践</h3>
-              <p>尝试把模型接进应用，处理回复、对话记录和调用失败的情况。</p>
+              <h3>AI 应用实践</h3>
+              <p>把模型接入真实流程，处理回复、对话状态与异常回退。</p>
             </article>
           </div>
         </section>
@@ -69,10 +61,9 @@ const learningProjects = (await getCollection('projects'))
         <section class="campus-record__section reveal" id="learning-practice">
           <header class="campus-record__section-heading">
             <div>
-              <p>Section 02 / Practice</p>
               <h2>动手做的项目</h2>
             </div>
-            <span>Selected Works</span>
+            <span>相关项目</span>
           </header>
           <p class="campus-record__lead">
             在心屿里练习完整产品和后台任务，在 JobPilot 里练习 Agent
@@ -101,20 +92,19 @@ const learningProjects = (await getCollection('projects'))
         <section class="campus-record__section reveal" id="current-focus">
           <header class="campus-record__section-heading">
             <div>
-              <p>Section 03 / Current</p>
               <h2>当前关注</h2>
             </div>
-            <span>In Progress</span>
+            <span>进行中</span>
           </header>
           <p class="campus-record__lead">
             最近主要学 AI
             应用和后端工程，从任务调度、工具调用和离线评测入手。接下来想补模型推理和后训练的基础。
           </p>
           <div class="campus-record__topics" aria-label="当前学习主题">
-            <span>AI Application</span>
+            <span>AI 应用</span>
             <span>Agent</span>
             <span>RAG</span>
-            <span>Offline Evaluation</span>
+            <span>离线评测</span>
             <span>Tool Calling</span>
           </div>
         </section>

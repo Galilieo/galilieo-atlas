@@ -13,7 +13,7 @@ const { categories, hrefPrefix = '', currentCategory, label, className } = Astro
 ---
 
 <nav class:list={['blog-category-directory', className]} aria-label={label}>
-  <p class="blog-category-directory__eyebrow">Category Index</p>
+  <p class="blog-category-directory__eyebrow">文章分类</p>
   <ol>
     {
       categories.map((category) => (

@@ -8,6 +8,8 @@ describe('Home Live Data rules', () => {
   test('provides focused GitHub and environment Modules', () => {
     assert.equal(typeof githubModule?.createGitHubActivitySnapshot, 'function');
     assert.equal(typeof githubModule?.parseGitHubEvents, 'function');
+    assert.equal(typeof githubModule?.parseGitHubContributions, 'function');
+    assert.equal(typeof githubModule?.createGitHubContributionWall, 'function');
     assert.equal(typeof environmentModule?.parseEnvironmentPayload, 'function');
     assert.equal(typeof environmentModule?.parseWeatherPayload, 'function');
   });
@@ -67,6 +69,29 @@ describe('Home Live Data rules', () => {
     assert.equal(snapshot.eventCountLabel, '100+');
     assert.equal(snapshot.eventSummary, '至少 100+');
     assert.equal(githubModule.parseGitHubEvents({}), undefined);
+  });
+
+  test('parses and aligns GitHub contribution calendar into a 20-week brick wall', () => {
+    assert.ok(githubModule, 'GitHub activity Module is missing');
+    const parsed = githubModule.parseGitHubContributions({
+      total: { lastYear: 42 },
+      contributions: [
+        { date: '2026-12-27', count: 2, level: 2 },
+        { date: '2026-12-28', count: 5, level: 4 },
+        { date: '2026-12-29', count: 0, level: 0 },
+        { date: 'bad', count: -1, level: 0 },
+      ],
+    });
+    assert.equal(parsed.contributions.length, 3);
+    const wall = githubModule.createGitHubContributionWall(parsed, 20);
+    assert.equal(wall.weeks, 20);
+    assert.equal(wall.cells.length, 140);
+    assert.equal(wall.monthLabels.length, 20);
+    assert.equal(wall.totalCount, 42);
+    assert.equal(wall.windowActiveDays, 2);
+    assert.equal(wall.currentStreak, 2);
+    assert.equal(wall.longestStreak, 2);
+    assert.equal(githubModule.parseGitHubContributions({ contributions: [] }), undefined);
   });
 
   test('applies the existing GitHub cache TTL', () => {

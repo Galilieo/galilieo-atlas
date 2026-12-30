@@ -34,31 +34,30 @@ const { currentExperience } = homeProfile;
 
   <div class="about-dossier__grid">
     <article class="about-dossier__story reveal" id="recent">
-      <p class="about-dossier__section-label">近况 / 01</p>
-      <h2>从跨端开发到 AI 应用全栈</h2>
+      <p class="about-dossier__section-label">近况</p>
+      <h2>现在在做什么</h2>
       <p>
-        我是 Galilieo，一名软件工程专业的学生。2026 年 12 月开始做 AI 应用全栈实习。{
-          currentExperience.summary
-        }
+        我是 Galilieo，软件工程大三在读。2026 年 12 月起在实习中承担 AI 应用全栈开发：
+        {currentExperience.summary}
       </p>
       <p>
-        此前在 2026 年 6 月到 9 月做过跨平台 AI 产品开发，参与 Web
-        媒体功能迁移和移动端排查。这段经历让我开始关注任务中断后怎么恢复、旧请求晚到时怎么保护当前状态。博客里的不少笔记来自这些问题。
+        2026 年 6 月至 9 月做过一段跨平台 AI 产品实习，参与 Web
+        端媒体功能迁移和移动端真机排查。任务中断怎么恢复、晚到的旧响应会不会覆盖新状态，都是那段时间常遇到的问题，后来也写进了几篇笔记。
       </p>
       <p>
-        实习之外，我在维护<a href="/projects/heart-island/">心屿</a
-        >，让用户记下心情后可以先离开页面，由后台生成回复。我也做了一个本地求职助手<a
+        课余维护<a href="/projects/heart-island/">心屿</a
+        >，保存情绪记录后由后台任务生成回复，页面不用一直等模型返回；另外写了一个本地求职助手<a
           href="/projects/jobpilot/">JobPilot</a
-        >，尝试用已确认的经历约束简历草稿，并在正式写入前让用户确认。
+        >，用确认过的个人经历约束简历草稿，并在正式写入前暂停等待确认。
       </p>
       <p>
-        现在主要学习 AI 应用和后端工程，关注异步任务、Agent
-        的确认流程，以及怎么用离线评测检验输出。模型推理和后训练是接下来想补的方向。
+        目前主要在补 AI 应用和后端工程基础，重点放在异步任务、Agent
+        工具调用与离线评测，模型推理和后训练是下一阶段想继续学的方向。
       </p>
     </article>
 
     <aside class="about-dossier__facts reveal" aria-label="个人信息摘要">
-      <p class="about-dossier__section-label">简单介绍 / 02</p>
+      <p class="about-dossier__section-label">基本信息</p>
       <dl>
         <div>
           <dt>当前身份</dt>
@@ -82,8 +81,8 @@ const { currentExperience } = homeProfile;
 
   <footer class="about-dossier__contact reveal">
     <div>
-      <p class="about-dossier__section-label">联系我 / 03</p>
-      <h2>继续看看，或者和我聊聊。</h2>
+      <p class="about-dossier__section-label">联系</p>
+      <h2>如果想交流，可以在下面找到我。</h2>
     </div>
     <div class="about-dossier__links">
       <a href={siteConfig.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a>

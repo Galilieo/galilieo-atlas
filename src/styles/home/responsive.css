@@ -11,24 +11,8 @@
   }
 
   .home-utility {
-    grid-template-rows: auto auto;
-    align-content: start;
-  }
-}
-
-@media (min-width: 768px) and (max-width: 1199px) {
-  .home-utility__track {
-    grid-template-columns: 60px minmax(0, 1fr) auto;
-    gap: 10px;
-  }
-
-  .home-utility__cover {
-    width: 60px;
-    border-radius: 16px;
-  }
-
-  .home-utility__track strong {
-    font-size: 16px;
+    grid-template-rows: 1fr;
+    align-content: stretch;
   }
 }
 
@@ -53,12 +37,12 @@
   }
 
   .home-utility {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: 1fr;
     grid-template-rows: none;
   }
 
-  .home-utility__card {
-    min-height: 194px;
+  .home-utility__github {
+    min-height: 0;
   }
 
   .home-status {
@@ -66,18 +50,16 @@
   }
 
   .home-status > div:nth-child(3) {
+    grid-column: 1 / -1;
     border-top: 1px solid var(--home-border);
     border-left: 0;
-  }
-
-  .home-status > div:nth-child(4) {
-    border-top: 1px solid var(--home-border);
   }
 }
 
 @media (max-width: 767px) {
   .home-dashboard {
-    padding: 40px 0 54px;
+    padding: 24px 0 40px;
+    gap: 16px;
   }
 
   .home-profile,
@@ -92,7 +74,7 @@
 
   .home-profile__contacts {
     width: 100%;
-    justify-content: flex-end;
+    justify-content: flex-start;
   }
 
   .home-utility {
@@ -124,107 +106,69 @@
     border-top: 1px solid var(--home-border);
     border-left: 0;
   }
-
-  .home-status__item--meta {
-    justify-content: flex-start;
-  }
 }
 
 @media (max-width: 580px) {
-  .home-utility__github,
-  .home-utility__music {
-    padding: 20px;
+  .home-utility__github {
+    padding: 18px 16px;
   }
 
   .home-utility__github-range {
     padding-inline: 8px;
-    font-size: 7px;
+    font-size: 10px;
   }
 
   .home-utility__github-body {
-    min-height: 110px;
-    margin: 12px 0 10px;
-    grid-template-columns: 92px minmax(0, 1fr);
-    gap: 12px;
+    margin: 14px 0 12px;
+    gap: 14px;
   }
 
   .home-utility__github-metrics {
-    padding: 6px 12px 6px 0;
+    gap: 8px;
+    padding-bottom: 12px;
   }
 
-  .home-utility__github-total {
-    display: grid;
-    gap: 4px;
+  .home-utility__github-metric strong {
+    font-size: clamp(18px, 5vw, 22px);
   }
 
-  .home-utility__github-total span {
-    padding-bottom: 0;
+  .home-utility__github-metric--primary strong {
+    font-size: clamp(22px, 6vw, 26px);
   }
 
-  .home-utility__github-meta > div {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 2px;
+  .home-utility__github-metric span {
+    font-size: 11px;
   }
 
-  .home-utility__github-meta dd {
-    text-align: left;
-  }
-
-  .home-utility__github-pulse {
-    padding: 10px 9px 8px;
+  .home-utility__github-wall {
+    padding: 12px 10px 10px;
     border-radius: 14px;
+    gap: 8px;
   }
 
-  .home-utility__activity {
-    height: 52px;
-    min-height: 52px;
-    margin-top: 6px;
+  .home-utility__wall-months {
+    margin-left: 17px;
+    gap: 3px;
+    overflow: hidden;
+    font-size: 9px;
+  }
+
+  .home-utility__wall-grid-wrap {
+    grid-template-columns: 12px minmax(0, 1fr);
+    gap: 5px;
   }
 
   .home-utility__activity.is-loaded {
-    gap: 2px;
-  }
-
-  .home-utility__activity [data-level='4'] {
-    height: 48px;
-  }
-
-  .home-utility__github-axis {
-    gap: 5px;
-    font-size: 6px;
-  }
-
-  .home-utility__github-legend i {
-    width: 7px;
-  }
-
-  .home-utility__track {
-    grid-template-columns: 60px minmax(0, 1fr) auto;
-    gap: 10px;
-  }
-
-  .home-utility__cover {
-    width: 60px;
-    border-radius: 16px;
-  }
-
-  .home-utility__track strong {
-    font-size: 16px;
-  }
-
-  .home-utility__controls {
     gap: 3px;
   }
 
-  .home-utility__controls button {
-    width: 30px;
-    height: 30px;
+  .home-utility__activity [data-github-cell] {
+    border-radius: 2.5px;
   }
 
-  .home-utility__controls button[data-music-action='toggle'] {
-    width: 36px;
-    height: 36px;
+  .home-utility__github-legend i {
+    width: 8px;
+    height: 8px;
   }
 
   .home-profile__content {
@@ -281,7 +225,7 @@
   }
 
   .home-carousel__content {
-    padding: 20px;
+    padding: 20px 18px 42px;
   }
 
   .home-carousel__content h3 {
@@ -291,11 +235,37 @@
 
   .home-carousel__content > p {
     max-width: 100%;
+    display: -webkit-box;
+    white-space: normal;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
   }
 
   .home-carousel__dots {
-    right: 28px;
-    bottom: 28px;
+    right: 24px;
+    bottom: 20px;
+  }
+
+  .home-status > div {
+    padding: 11px 16px;
+  }
+
+  .home-status__time time {
+    font-size: 22px;
+  }
+}
+
+@media (max-width: 420px) {
+  .home-utility__github-wall {
+    padding: 10px 8px;
+  }
+
+  .home-utility__activity.is-loaded {
+    gap: 2px;
+  }
+
+  .home-utility__wall-months {
+    gap: 2px;
   }
 }
 
@@ -309,10 +279,10 @@
   .home-profile__contact,
   .home-profile__contact-label,
   .home-utility__card,
-  .home-utility__controls button,
   .home-utility__github-footer,
   .home-utility__github-arrow,
   .home-utility__activity,
+  .home-utility__activity [data-github-cell],
   .home-carousel,
   .home-carousel__section-link,
   .home-carousel__card-link,

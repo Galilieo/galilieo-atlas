@@ -127,7 +127,7 @@ body:has(.interior-page) {
   color: var(--home-text-muted);
   background: transparent;
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.08em;
   cursor: pointer;
 }
@@ -155,7 +155,7 @@ body:has(.interior-page) {
   margin: 0 4px 12px;
   color: var(--home-text-muted);
   font-family: var(--mono);
-  font-size: 9px;
+  font-size: 11.5px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
@@ -221,14 +221,14 @@ body:has(.interior-page) {
   flex: 0 0 auto;
   color: var(--home-text-muted);
   font-family: var(--mono);
-  font-size: 9px;
+  font-size: 11.5px;
 }
 
 .blog-directory-navigation__status {
   margin: 0;
   padding: 0 20px 18px;
   color: var(--home-text-muted);
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.6;
 }
 
@@ -239,7 +239,7 @@ body:has(.interior-page) {
   margin: 0;
   color: var(--home-text-muted);
   font-family: var(--mono);
-  font-size: 9px;
+  font-size: 11.5px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
@@ -303,7 +303,7 @@ body:has(.interior-page) {
   flex: 0 0 auto;
   color: var(--home-text-muted);
   font-family: var(--mono);
-  font-size: 9px;
+  font-size: 11.5px;
 }
 
 .article-reading-navigation--mobile > summary {
@@ -629,7 +629,7 @@ body:has(.interior-page) {
   max-width: 170px;
   color: var(--home-text-secondary);
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.08em;
   text-align: right;
   text-transform: uppercase;
@@ -737,7 +737,7 @@ body:has(.interior-page) {
   color: var(--home-text-muted);
   background: transparent;
   font-family: var(--mono);
-  font-size: 9px;
+  font-size: 11.5px;
   letter-spacing: 0.08em;
   cursor: pointer;
   transition:
@@ -803,7 +803,7 @@ html:not(.js) .archive-timeline-panel + .archive-timeline-panel {
   margin: 0;
   color: var(--home-text-muted);
   font-family: var(--mono);
-  font-size: 9px;
+  font-size: 12px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
@@ -1057,7 +1057,7 @@ html:not(.js) .archive-timeline-panel + .archive-timeline-panel {
   gap: 10px;
   color: var(--home-text-muted);
   font-family: var(--mono);
-  font-size: 9px;
+  font-size: 11.5px;
   line-height: 1.4;
   letter-spacing: 0.07em;
   text-transform: uppercase;
@@ -1101,7 +1101,7 @@ html:not(.js) .archive-timeline-panel + .archive-timeline-panel {
   border-top: 1px solid var(--interior-border);
   color: var(--archive-course-accent);
   font-family: var(--mono);
-  font-size: 8px;
+  font-size: 11px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
@@ -1126,7 +1126,7 @@ html:not(.js) .archive-timeline-panel + .archive-timeline-panel {
   border-color: var(--interior-border);
   color: var(--home-text-muted);
   background: transparent;
-  font-size: 8px;
+  font-size: 11px;
 }
 
 .archive-chain__end {
@@ -1141,7 +1141,7 @@ html:not(.js) .archive-timeline-panel + .archive-timeline-panel {
   background: var(--interior-surface-strong);
   color: var(--home-text-muted);
   font-family: var(--mono);
-  font-size: 8px;
+  font-size: 11px;
   letter-spacing: 0.13em;
   text-transform: uppercase;
 }
@@ -1358,7 +1358,7 @@ html[data-theme='dark'] .archive-voyage__image--night.archive-voyage__image--foc
   margin: 0;
   color: var(--home-accent);
   font-family: var(--mono);
-  font-size: 9px;
+  font-size: 11.5px;
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -1512,7 +1512,7 @@ html[data-theme='dark'] .archive-voyage__image--night.archive-voyage__image--foc
   margin: 0 0 12px;
   color: var(--home-text-muted);
   font-family: var(--mono);
-  font-size: 9px;
+  font-size: 12px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
@@ -1588,7 +1588,7 @@ html[data-theme='dark'] .archive-voyage__image--night.archive-voyage__image--foc
   margin: 0 0 22px;
   color: var(--home-accent);
   font-family: var(--mono);
-  font-size: 9px;
+  font-size: 12px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
@@ -1631,7 +1631,7 @@ html[data-theme='dark'] .archive-voyage__image--night.archive-voyage__image--foc
 .about-dossier__facts dt {
   color: var(--home-text-muted);
   font-family: var(--mono);
-  font-size: 9px;
+  font-size: 12px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -1716,7 +1716,7 @@ html[data-theme='dark'] .archive-voyage__image--night.archive-voyage__image--foc
   margin: 0;
   color: var(--home-text-muted);
   font-family: var(--mono);
-  font-size: 9px;
+  font-size: 12px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
@@ -1736,7 +1736,7 @@ html[data-theme='dark'] .archive-voyage__image--night.archive-voyage__image--foc
   padding: 8px 10px;
   border-radius: 12px;
   color: var(--home-text-secondary);
-  font-size: 11px;
+  font-size: 13px;
   transition:
     color 180ms ease,
     background-color 180ms ease;
@@ -1751,7 +1751,7 @@ html[data-theme='dark'] .archive-voyage__image--night.archive-voyage__image--foc
 .campus-record__index nav a span:last-child {
   color: var(--home-text-muted);
   font-family: var(--mono);
-  font-size: 9px;
+  font-size: 11.5px;
 }
 
 .campus-record__back {
@@ -1761,7 +1761,7 @@ html[data-theme='dark'] .archive-voyage__image--night.archive-voyage__image--foc
   border-top: 1px solid var(--interior-border);
   color: var(--home-accent);
   font-family: var(--mono);
-  font-size: 9px;
+  font-size: 12px;
   letter-spacing: 0.05em;
 }
 
@@ -1807,7 +1807,7 @@ html[data-theme='dark'] .archive-voyage__image--night.archive-voyage__image--foc
   max-width: 760px;
   margin: 20px 0 0;
   color: var(--home-text-secondary);
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.9;
 }
 
@@ -1829,7 +1829,7 @@ html[data-theme='dark'] .archive-voyage__image--night.archive-voyage__image--foc
 .campus-record__focus-grid article > span {
   color: var(--home-accent);
   font-family: var(--mono);
-  font-size: 9px;
+  font-size: 11.5px;
 }
 
 .campus-record__focus-grid h3,
@@ -1845,7 +1845,7 @@ html[data-theme='dark'] .archive-voyage__image--night.archive-voyage__image--foc
 .campus-record__focus-grid p {
   margin: 8px 0 0;
   color: var(--home-text-secondary);
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.7;
 }
 
@@ -1880,7 +1880,7 @@ html[data-theme='dark'] .archive-voyage__image--night.archive-voyage__image--foc
   margin: 0;
   color: var(--home-accent);
   font-family: var(--mono);
-  font-size: 8px;
+  font-size: 11px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -1894,7 +1894,7 @@ html[data-theme='dark'] .archive-voyage__image--night.archive-voyage__image--foc
   margin-top: 9px;
   overflow: hidden;
   color: var(--home-text-secondary);
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.7;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
@@ -1908,7 +1908,7 @@ html[data-theme='dark'] .archive-voyage__image--night.archive-voyage__image--foc
 .campus-record__projects .inline-tags li {
   padding: 3px 6px;
   background: transparent;
-  font-size: 8px;
+  font-size: 11px;
 }
 
 .campus-record__projects strong {
@@ -1916,7 +1916,7 @@ html[data-theme='dark'] .archive-voyage__image--night.archive-voyage__image--foc
   padding-top: 16px;
   color: var(--home-accent);
   font-family: var(--mono);
-  font-size: 8px;
+  font-size: 11px;
   font-weight: 500;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -1936,7 +1936,7 @@ html[data-theme='dark'] .archive-voyage__image--night.archive-voyage__image--foc
   color: var(--home-text-secondary);
   background: color-mix(in srgb, var(--interior-surface-strong) 68%, transparent);
   font-family: var(--mono);
-  font-size: 9px;
+  font-size: 11.5px;
 }
 
 @media (max-width: 900px) {
@@ -2119,7 +2119,7 @@ html[data-theme='dark'] .archive-voyage__image--night.archive-voyage__image--foc
   margin: 0;
   color: var(--home-accent);
   font-family: var(--mono);
-  font-size: 9px;
+  font-size: 12px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
@@ -2170,7 +2170,7 @@ html[data-theme='dark'] .archive-voyage__image--night.archive-voyage__image--foc
 .article-recommendations a span {
   color: var(--home-text-muted);
   font-family: var(--mono);
-  font-size: 8px;
+  font-size: 11px;
   letter-spacing: 0.05em;
   text-transform: uppercase;
 }
@@ -2549,11 +2549,57 @@ html[data-theme='dark'] .archive-voyage__image--night.archive-voyage__image--foc
   .archive-view-switch button {
     gap: 8px;
     padding-inline: 8px;
-    font-size: 8px;
+    font-size: 11px;
+  }
+
+  .archive-chain {
+    padding-left: 34px;
+  }
+
+  .archive-chain::before {
+    left: 12px;
+  }
+
+  .archive-chain__track {
+    left: -34px;
+    width: 34px;
+  }
+
+  .archive-chain__item:nth-child(odd) .archive-chain__track::before,
+  .archive-chain__item:nth-child(odd) .archive-chain__track::after,
+  .archive-chain__item:nth-child(even) .archive-chain__track::before,
+  .archive-chain__item:nth-child(even) .archive-chain__track::after {
+    width: 22px;
+  }
+
+  .archive-chain__beacon {
+    left: 12px;
+  }
+
+  .archive-chain__end {
+    left: -22px;
   }
 
   .archive-chain__card {
-    min-height: 232px;
+    min-height: 0;
+    padding: 18px;
+  }
+
+  .campus-record__index {
+    padding: 18px;
+  }
+
+  .campus-record__index nav {
+    grid-template-columns: 1fr;
+  }
+
+  .campus-record__section {
+    padding: 20px;
+  }
+
+  .campus-record__section-heading {
+    flex-direction: column;
+    gap: 6px;
   }
 
   .archive-chain__footer {
@@ -2674,8 +2720,8 @@ html[data-theme='dark'] .archive-voyage__image--night.archive-voyage__image--foc
   }
 
   .about-dossier__identity {
-    min-height: 330px;
-    padding: 26px;
+    min-height: 0;
+    padding: 22px;
   }
 
   .about-dossier__identity-content {
@@ -2698,7 +2744,13 @@ html[data-theme='dark'] .archive-voyage__image--night.archive-voyage__image--foc
   .about-dossier__contact,
   .interior-detail .page-header,
   .interior-detail .prose {
-    padding: 24px;
+    padding: 20px;
+  }
+
+  .interior-detail .article-navigation,
+  .interior-detail .back-link,
+  .interior-detail .project-website {
+    padding: 18px;
   }
 
   .about-dossier__links {
