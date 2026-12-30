@@ -33,4 +33,57 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Run repository verification
+        env:
+          ATLAS_KNOWLEDGE_URL: ${{ vars.ATLAS_KNOWLEDGE_URL }}
         run: pnpm run verify
+
+      - name: Test the release receiver locally
+        run: python3 -B tests/atlas_release_test.py
+
+      - name: Package verified static site
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.ATLAS_DEPLOY_ENABLED == 'true'
+        run: tar --exclude='.gitkeep' --exclude='.DS_Store' --exclude='._*' -czf site.tar.gz -C dist .
+
+      - name: Save verified archive
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.ATLAS_DEPLOY_ENABLED == 'true'
+        uses: actions/upload-artifact@v7
+        with:
+          name: static-site
+          path: site.tar.gz
+          if-no-files-found: error
+          retention-days: 2
+
+  deploy:
+    needs: verify
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.ATLAS_DEPLOY_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    environment: production
+    timeout-minutes: 10
+    concurrency: atlas-production
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: static-site
+
+      - name: Reject outdated builds
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$GITHUB_SHA"
+
+      - name: Send archive to the restricted release command
+        env:
+          DEPLOY_HOST: ${{ secrets.ATLAS_DEPLOY_HOST }}
+          DEPLOY_KEY: ${{ secrets.ATLAS_DEPLOY_KEY }}
+          KNOWN_HOSTS: ${{ secrets.ATLAS_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          umask 077
+          key="$RUNNER_TEMP/atlas-key"
+          hosts="$RUNNER_TEMP/atlas-hosts"
+          trap 'rm -f "$key" "$hosts"' EXIT
+          printf '%s\n' "$DEPLOY_KEY" > "$key"
+          printf '%s\n' "$KNOWN_HOSTS" > "$hosts"
+          digest=$(sha256sum site.tar.gz | cut -d ' ' -f 1)
+          ssh -i "$key" -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes \
+            -o UserKnownHostsFile="$hosts" -o ConnectTimeout=15 "atlas-deploy@$DEPLOY_HOST" \
+            "atlas-release $digest" < site.tar.gz

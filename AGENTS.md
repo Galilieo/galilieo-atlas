@@ -28,7 +28,7 @@ Galilieo Atlas 是个人长期维护的 Astro 静态作品集与开发记录网�
 - `scripts/check-site-contracts.mjs`：核对站点身份、静态 Adapter、canonical 与公共页面外壳
 - `scripts/lib/generated-site-contract.mjs`：三个生成产物检查共用的执行、错误汇总和退出协议
 - `scripts/lib/music-snapshot.mjs`：网易云响应到稳定静态 Music Snapshot 的纯转换
-- `.github/workflows/verify.yml`：使用冻结 lockfile 调用同一 `verify` 的只读 CI
+- `.github/workflows/verify.yml`：使用冻结 lockfile 调用同一 `verify` 的只读 CI，以及需站长另行启用的 main 发布任务
 - `scripts/blog-studio.mjs`、`tools/blog-studio/`：仅绑定本机的博客写作后台与静态界面，不进入 `dist/`
 - `tasks/active/`：正在执行的任务
 - `tasks/backlog/`：等待事实、范围或用户决定的任务
@@ -102,6 +102,10 @@ Codex 可从 `.agents/skills/` 自动发现；Hermes 未配置外部 Skill 目�
 - 所有修改至少运行 `pnpm run verify`，它必须完整通过格式、lint、Astro check、build、结构契约、Node 测试和 Studio 生产隔离检查。
 - 视觉或交互修改还要检查代表性桌面、平板、移动视口，以及浅色、深色、Reduced Motion 和无 JavaScript 状态。
 - 无法完成浏览器验证时，必须在交付说明中明确写出未验证项，不能声称已经通过。
+
+## 云端草稿交接
+
+从私人知识库转文时，只接收作者已经审阅并同意进入本仓库的一篇脱敏稿，按 `docs/content-guide.md` 使用 `scripts/import-note-draft.mjs`。不要把原文、来源路径、附件或未审阅材料写入本仓库、日志和 PR。创建草稿与公开发布分别取得授权。
 
 ## 禁止行为
 

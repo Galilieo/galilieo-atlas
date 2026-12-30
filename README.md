@@ -119,7 +119,7 @@ scripts/            本地验证、Music Snapshot 同步与生成产物契约脚
 tests/              Node 测试与结构/安全行为验证
 tasks/              active、backlog、archive 三类任务说明
 CONTEXT.md           公开文章、首页增强、音乐快照和生产检查的项目词汇
-.github/workflows/   只读安装与统一 verify 的 CI 工作流
+.github/workflows/   只读验证及默认关闭的 main 分支发布工作流
 .agents/skills/      项目本地 Agent 技能
 sketches/           homepage、island-motion 与 research，不进入 Astro 构建
 ```
@@ -148,7 +148,7 @@ sketches/           homepage、island-motion 与 research，不进入 Astro 构�
 
 ## 部署
 
-运行 lint、check、build 后，将 `dist/` 的内容发布到 Nginx 静态目录。站点是静态多页面，不要配置 SPA fallback；不存在的 URL 应返回 `404.html`。完整步骤见 [部署指南](docs/deployment.md)。
+运行 lint、check、build 后，将 `dist/` 的内容发布到 Nginx 静态目录。站点是静态多页面，不要配置 SPA fallback；不存在的 URL 应返回 `404.html`。手动发布、可选的 main 分支自动发布和回滚见 [部署指南](docs/deployment.md)。
 
 ## License
 

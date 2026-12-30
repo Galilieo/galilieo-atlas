@@ -49,7 +49,7 @@ shasum -a 256 /tmp/galilieo-static.tar.gz
 
 仓库提供 `nginx.conf.example`。部署前在服务器副本中核对 `server_name`、`root`、Nginx 用户和证书路径，不要把密码、Token 或私钥写回仓库。
 
-一种简单发布方式：
+以下是目录直发示例。若已采用下文的 current 软链接发布，禁止用此命令覆盖发布父目录。
 
 ```bash
 rsync -av --delete dist/ user@server:/var/www/galilieo-portfolio/
@@ -122,3 +122,31 @@ curl -I https://galilieo.cn/not-a-real-page
 - **样式或脚本仍是旧版**：检查 CDN/浏览器缓存策略与上传结果；不要只重载 Nginx 来代替更新文件。
 - **RSS 或 canonical 域名错误**：检查 `siteConfig.url` 和 `pnpm run check:site` 输出；robots 与 Nginx 静态 Adapter 仍需保持一致。
 - **资源 404 或 MIME 错误**：核对 Nginx root、静态文件是否完整、`mime.types` 与示例中的额外类型。
+
+## 可选的 main 自动发布
+
+默认关闭。启用后，main 的 push 或手动运行 Verify 会先验证，再将同一次构建的静态归档交给独立的 production 任务。PR 和其他分支只检查。上传前检查 main 是否仍指向本次提交。SSH 私钥只在发送归档这一步使用。Studio 发布检查仍只更新本地文章。
+
+1. 在 GitHub 仓库设置里创建 production 环境，限制来源为 main，可增加人工审批。保护 main，特别复核工作流和发布脚本的变更。设置仓库变量 `ATLAS_KNOWLEDGE_URL` 为已通过未登录 401 检查的阅读器 HTTPS 地址，未就绪时留空或设为 `off`。
+2. ECS 使用独立的 `atlas-deploy` 非特权账号，不能读取私库、校验文件或其他服务凭据。以下示例使用 Ubuntu 和 Python 3.10+。先备份旧站和 Nginx 配置。若已有站点运行，先把当前发布内容复制到独立的 `releases/initial` 并建立 `current` 软链接。正式站点的 Nginx root 应为 `/var/www/galilieo-portfolio/current`，不可暴露上层目录。确认原页面正常再继续。
+3. 在 ECS 安装固定的接收程序，使用专用 SSH 密钥。将接收程序及其父目录保持为 root 所有，给发布账号写入发布目录的权限。只给新密钥设置这一条 authorized_keys 规则，把下方占位替换成公钥。不要复用管理员密钥，也不要给该账号 sudo 权限。
+
+```bash
+sudo install -d -o atlas-deploy -g atlas-deploy -m 755 /var/www/galilieo-portfolio /var/www/galilieo-portfolio/releases
+sudo install -D -o root -g root -m 755 scripts/atlas-release.py /usr/local/libexec/atlas-release.py
+```
+
+```text
+restrict,command="/usr/bin/python3 -B /usr/local/libexec/atlas-release.py" <专用公钥>
+```
+
+4. 在 production 的环境 Secrets 设置 `ATLAS_DEPLOY_HOST`（仅主机名，默认 SSH 22）、`ATLAS_DEPLOY_KEY`（专用私钥）、`ATLAS_KNOWN_HOSTS`（经 ECS 控制台等可信渠道核对过的主机公钥记录）。禁止在仓库、脚本或对话里保存凭据。
+5. 在仓库 Actions 变量设置 `ATLAS_DEPLOY_ENABLED=true` 才会启用，首次手动在 main 运行 Verify，按发布后检查清单核验。若使用旧目录直发，请先完成目录迁移。未启用时仍按手动流程发布。
+
+接收端校验归档摘要、路径、文件类型和必需页面后才原子切换 current。压缩包上限 512 MiB，展开后上限 1 GiB。失败不会主动删除旧版本。运行 `python3 -B tests/atlas_release_test.py` 可在临时目录演练。上线后若发现页面问题，先关闭开关并确认没有正在运行的发布，再在 ECS 本地运行下列命令，最后重新检查页面。
+
+```bash
+sudo -u atlas-deploy /usr/bin/python3 -B /usr/local/libexec/atlas-release.py --rollback
+```
+
+首次发布若没有 previous 则使用原备份。保留 current 与 previous 指向的两版，其余版本按磁盘情况手动清理。接收程序更新需由站长复核后重新安装。
