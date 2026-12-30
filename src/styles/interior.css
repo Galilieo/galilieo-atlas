@@ -2180,6 +2180,7 @@ html[data-theme='dark'] .archive-voyage__image--night.archive-voyage__image--foc
   margin-inline: auto;
   padding: clamp(32px, 5vw, 56px);
   border-radius: 24px;
+  background: var(--interior-surface-strong);
 }
 
 .interior-detail .page-header h1 {
@@ -2193,7 +2194,13 @@ html[data-theme='dark'] .archive-voyage__image--night.archive-voyage__image--foc
 
 .interior-detail .article-meta,
 .interior-detail .project-meta {
-  color: var(--home-text-muted);
+  color: var(--home-text-secondary);
+}
+
+.interior-detail .page-header .inline-tags li {
+  color: var(--home-text);
+  border-color: var(--interior-border-strong);
+  background: color-mix(in srgb, var(--home-accent-soft) 48%, transparent);
 }
 
 .interior-detail .prose {
@@ -2507,9 +2514,14 @@ html[data-theme='dark'] .archive-voyage__image--night.archive-voyage__image--foc
 
   .blog-category-directory,
   .blog-directory-navigation,
-  .article-reading-navigation,
-  .archive-view-switch {
+  .article-reading-navigation {
     background: var(--interior-surface-strong);
+  }
+
+  .archive-view-switch {
+    top: 72px;
+    border-color: var(--interior-border-strong);
+    background: var(--interior-bg);
   }
 
   .interior-detail .article-page__hero,
@@ -2624,7 +2636,17 @@ html[data-theme='dark'] .archive-voyage__image--night.archive-voyage__image--foc
   .article-matrix-card__visual {
     min-height: 0;
     aspect-ratio: 16 / 9;
-    padding: 14px 16px;
+    padding: 8px 9px;
+  }
+
+  .article-matrix-card__visual:has(.article-matrix-card__cover) .article-matrix-card__category {
+    max-width: calc(100% - 4px);
+    padding: 3px 7px;
+    overflow: hidden;
+    font-size: 9.5px;
+    letter-spacing: 0.03em;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .project-matrix-card__body {

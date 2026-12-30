@@ -6,7 +6,15 @@ const isDisabled = envValue === 'off' || envValue === 'none';
 const destination = isDisabled ? undefined : envValue || siteConfig.knowledgeLibraryUrl;
 const url = destination ? new URL(destination) : undefined;
 
-if (url && (url.protocol !== 'https:' || url.username || url.password || url.search || url.hash)) {
+const isLocal = import.meta.env.DEV && url?.protocol === 'http:' && url.hostname === '127.0.0.1';
+if (
+  url &&
+  ((!isLocal && url.protocol !== 'https:') ||
+    url.username ||
+    url.password ||
+    url.search ||
+    url.hash)
+) {
   throw new Error(
     'ATLAS_KNOWLEDGE_URL must be an HTTPS URL without credentials, query, or fragment',
   );
@@ -14,8 +22,8 @@ if (url && (url.protocol !== 'https:' || url.username || url.password || url.sea
 
 const isGitHub = url?.hostname === 'github.com';
 const description = isGitHub
-  ? '完整的 Obsidian 笔记、知识地图与复盘记录保存在私有仓库，登录后可随时查阅。'
-  : '完整的 Obsidian 笔记、知识地图、全文搜索与附件预览，登录后可随时查阅。';
+  ? '在 GitHub 私有仓库中查看 Obsidian 知识地图。'
+  : '从知识地图开始，沿双向链接阅读笔记，或搜索全文。';
 ---
 
 {
@@ -24,12 +32,12 @@ const description = isGitHub
       <div class="knowledge-entry__copy">
         <div class="knowledge-entry__title">
           <strong>私人知识库</strong>
-          <span class="knowledge-entry__badge">需登录</span>
+          <span class="knowledge-entry__badge">{isLocal ? '本机只读' : '需登录'}</span>
         </div>
         <p>{description}</p>
       </div>
       <a class="knowledge-entry__action" href={url.href} target="_blank" rel="noopener noreferrer">
-        <span>打开知识库</span>
+        <span>{isGitHub ? '打开知识库' : '打开阅读器'}</span>
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M7 17 17 7M9 7h8v8" />
         </svg>

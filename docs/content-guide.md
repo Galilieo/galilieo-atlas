@@ -136,9 +136,13 @@ cover: ../../assets/images/projects/my-project.jpg
 
 导航项在 `src/config/site.ts` 的 `navigation`。当前主导航对应 `/`、`/projects`、`/blog`、`/archive` 和 `/about`；新增或修改链接前先确认真实路由存在。修改后检查桌面导航、移动菜单、当前区块状态与键盘操作。
 
-## SEO 检查
+## Obsidian 私人知识库
 
 博客与笔记索引页顶部默认展示「私人知识库」入口卡片，地址读取 `src/config/site.ts` 的 `knowledgeLibraryUrl`（当前指向 GitHub 私有仓库知识地图）。部署独立阅读器后，可在构建时设置 `ATLAS_KNOWLEDGE_URL=https://notes.galilieo.cn` 覆盖入口地址；若需隐藏入口，设置 `ATLAS_KNOWLEDGE_URL=off`（或 `none`）。该地址会写入公开 HTML，因此不能包含访问令牌或其他凭据，登录保护必须由目标站点负责。
+
+本机联调时，在 Knowledge 仓库运行 `python3 tools/reader/reader.py --root . --host 127.0.0.1 --port 8766`。在 Atlas 未跟踪的 `.env.development.local` 中写入 `ATLAS_KNOWLEDGE_URL=http://127.0.0.1:8766/`，启动 `pnpm run dev` 后从 `/blog/` 或 `/notes/` 打开阅读器。两处端口需一致。只有开发模式允许这个回环主机使用 HTTP，生产构建不读取该开发配置。Atlas 只提供跳转，不读取笔记、附件或搜索索引。
+
+## SEO 检查
 
 - 全局默认值：`src/config/site.ts`。
 - canonical、Open Graph、Twitter Card 与基础 JSON-LD：`src/layouts/BaseLayout.astro`。

@@ -52,9 +52,9 @@
   --home-media-border: rgba(255, 255, 255, 0.24);
   --home-media-scrim: linear-gradient(
     180deg,
-    transparent 18%,
-    rgba(8, 15, 30, 0.2) 45%,
-    rgba(5, 11, 23, 0.92) 100%
+    rgba(6, 12, 26, 0.06) 0%,
+    rgba(6, 12, 26, 0.42) 44%,
+    rgba(4, 9, 20, 0.94) 100%
   );
   --home-background-overlay: linear-gradient(
     180deg,
@@ -156,9 +156,9 @@ html[data-theme='dark'] {
   --home-media-border: rgba(173, 193, 230, 0.24);
   --home-media-scrim: linear-gradient(
     180deg,
-    transparent 15%,
-    rgba(2, 8, 18, 0.22) 43%,
-    rgba(2, 7, 16, 0.94) 100%
+    rgba(2, 8, 18, 0.08) 0%,
+    rgba(2, 8, 18, 0.46) 42%,
+    rgba(2, 7, 16, 0.95) 100%
   );
   --home-background-overlay: linear-gradient(
     180deg,

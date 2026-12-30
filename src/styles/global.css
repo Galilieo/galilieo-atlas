@@ -884,17 +884,20 @@ html:not(.js) .header-clock {
 }
 
 @media (max-width: 767px) {
-  .site-header {
+  .site-header,
+  .site-header.is-scrolled {
     --header-page: calc(100% - 28px);
+    background: var(--paper);
+    border-bottom-color: var(--line);
   }
 
   .site-header__inner {
-    min-height: 62px;
+    min-height: 68px;
     gap: 10px;
   }
 
   .site-header.is-scrolled .site-header__inner {
-    min-height: 58px;
+    min-height: 64px;
   }
 }
 
@@ -921,6 +924,7 @@ html:not(.js) .header-clock {
 
   .header-controls {
     gap: 6px;
+    margin-top: 6px;
   }
 
   .menu-toggle {
@@ -1029,8 +1033,16 @@ html:not(.js) .header-clock {
   }
 
   .site-footer__beian {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
     text-align: center;
-    line-height: 1.7;
+    line-height: 1.5;
+  }
+
+  .site-footer__sep {
+    display: none;
   }
 
   .site-footer div {

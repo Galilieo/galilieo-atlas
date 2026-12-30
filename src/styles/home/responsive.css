@@ -158,6 +158,10 @@
     gap: 5px;
   }
 
+  .home-utility__wall-weekdays {
+    text-align: center;
+  }
+
   .home-utility__activity.is-loaded {
     gap: 3px;
   }

@@ -49,9 +49,26 @@
 
 .home-carousel__header {
   display: flex;
-  align-items: start;
+  align-items: center;
   justify-content: space-between;
   gap: 20px;
+}
+
+.home-carousel__more {
+  flex: 0 0 auto;
+  color: var(--home-text-muted);
+  font-family: var(--mono);
+  font-size: 12px;
+  white-space: nowrap;
+  transition:
+    color 180ms ease,
+    transform 180ms var(--ease);
+}
+
+.home-carousel:has(.home-carousel__section-link:hover) .home-carousel__more,
+.home-carousel:has(.home-carousel__section-link:focus-visible) .home-carousel__more {
+  color: var(--home-accent);
+  transform: translateX(3px);
 }
 
 .home-carousel__header h2 {
