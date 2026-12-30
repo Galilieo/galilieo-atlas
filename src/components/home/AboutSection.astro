@@ -3,6 +3,9 @@
 import { Image } from 'astro:assets';
 import avatar from '../../assets/images/profile/galilieo-avatar.webp';
 import { siteConfig } from '../../config/site';
+import { homeProfile } from '../../data/home';
+
+const { currentExperience } = homeProfile;
 ---
 
 <section class="about-dossier" aria-labelledby="about-title">
@@ -30,25 +33,27 @@ import { siteConfig } from '../../config/site';
   </header>
 
   <div class="about-dossier__grid">
-    <article class="about-dossier__story reveal">
+    <article class="about-dossier__story reveal" id="recent">
       <p class="about-dossier__section-label">近况 / 01</p>
-      <h2>一边学习，一边把东西做出来。</h2>
+      <h2>从跨端开发到 AI 应用全栈</h2>
       <p>
-        我是 Galilieo，一名软件工程专业的学生，目前在做 AI
-        产品开发实习。这个网站放着我做过的项目，也记录开发中遇到的问题。
+        我是 Galilieo，一名软件工程专业的学生。2026 年 12 月开始做 AI 应用全栈实习。{
+          currentExperience.summary
+        }
       </p>
       <p>
-        实习里，我参与 AI 聊天产品的前端和移动端开发：排查问题、修复交互，处理 Android 与 iOS
-        上表现不一致的地方，再自测、和同事一起检查代码。网站里的不少笔记，就来自这些具体问题。
+        此前在 2026 年 6 月到 9 月做过跨平台 AI 产品开发，参与 Web
+        媒体功能迁移和移动端排查。这段经历让我开始关注任务中断后怎么恢复、旧请求晚到时怎么保护当前状态。博客里的不少笔记来自这些问题。
       </p>
       <p>
-        实习之外，我还在做「心屿」，一个用 Spring Boot 和 Vue 3
-        搭建的情绪记录与匿名互助社区。目前已经有情绪记录、AI
-        回复和社区互动，多轮对话、长期记忆和情绪周报是接下来想继续做的部分。
+        实习之外，我在维护<a href="/projects/heart-island/">心屿</a
+        >，让用户记下心情后可以先离开页面，由后台生成回复。我也做了一个本地求职助手<a
+          href="/projects/jobpilot/">JobPilot</a
+        >，尝试用已确认的经历约束简历草稿，并在正式写入前让用户确认。
       </p>
       <p>
-        接下来想继续学 AI 应用开发，尤其是 Agent 和
-        RAG。也想把页面、接口、数据和模型调用之间的关系弄明白，能自己把一个功能从头到尾做完。
+        现在主要学习 AI 应用和后端工程，关注异步任务、Agent
+        的确认流程，以及怎么用离线评测检验输出。模型推理和后训练是接下来想补的方向。
       </p>
     </article>
 
@@ -57,19 +62,19 @@ import { siteConfig } from '../../config/site';
       <dl>
         <div>
           <dt>当前身份</dt>
-          <dd>软件工程专业学生 / 开发实习生</dd>
+          <dd>软件工程专业学生 / AI 应用全栈实习生</dd>
         </div>
         <div>
           <dt>主要方向</dt>
-          <dd>AI 应用开发 / Agent / RAG / AI 全栈</dd>
+          <dd>AI 应用开发 / 后端工程</dd>
         </div>
         <div>
           <dt>当前项目</dt>
-          <dd>heart-island 心屿</dd>
+          <dd>心屿 / JobPilot</dd>
         </div>
         <div>
           <dt>近期关注</dt>
-          <dd>多轮对话、长期记忆、SSE、RAG、Tool Calling</dd>
+          <dd>异步任务、Agent 工具调用与离线评测</dd>
         </div>
       </dl>
     </aside>

@@ -1,0 +1,31 @@
+---
+const destination = import.meta.env.ATLAS_KNOWLEDGE_URL?.trim();
+const url = destination ? new URL(destination) : undefined;
+
+if (url && (url.protocol !== 'https:' || url.username || url.password || url.search || url.hash)) {
+  throw new Error(
+    'ATLAS_KNOWLEDGE_URL must be an HTTPS URL without credentials, query, or fragment',
+  );
+}
+---
+
+{
+  url && (
+    <p>
+      <a href={url.href} rel="noreferrer">
+        打开私人知识库（需登录）
+      </a>
+    </p>
+  )
+}
+
+<style>
+  p {
+    margin: 0 0 1.5rem;
+  }
+
+  a {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+</style>

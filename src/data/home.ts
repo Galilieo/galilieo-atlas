@@ -1,11 +1,12 @@
+import { siteConfig } from '../config/site';
+
 export const homeProfile = {
-  role: 'AI 应用开发者 / 软件工程学生',
+  role: siteConfig.author.role,
   summary:
-    '我在读软件工程，也在实习中做 AI 产品。实习之外继续做「心屿」，在这里记下项目进展，以及开发中遇到的问题。',
+    '我在读软件工程，现在做 AI 应用全栈实习。业余在做「心屿」和 JobPilot，记录从移动端交互到后端服务、异步任务和 Agent 的开发实践。',
   currentExperience: {
-    title: 'AI 产品开发实习',
-    period: '2026.06 — 至今',
-    summary:
-      '参与跨平台 AI 产品与 Web 媒体生成能力开发，重点处理异步任务、缓存页面生命周期、跨路由状态恢复和移动端真机问题。',
+    title: 'AI 应用开发实习（全栈方向）',
+    period: '2026.12 — 至今',
+    summary: '参与企业应用的全栈开发，使用 React 和 FastAPI，做页面、接口和数据流程。',
   },
 } as const;

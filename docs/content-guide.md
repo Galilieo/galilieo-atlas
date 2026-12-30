@@ -138,6 +138,8 @@ cover: ../../assets/images/projects/my-project.jpg
 
 ## SEO 检查
 
+如需在博客及笔记索引显示私人知识库入口，在构建时设置 `ATLAS_KNOWLEDGE_URL`。该值应为由目标站点实施登录保护的 HTTPS 入口，也可以是 GitHub 私有仓库的目录页。构建只写出链接，可从公开 HTML 看见这个地址，因此这里不能放访问令牌或其他凭据。未设置时隐藏入口。
+
 - 全局默认值：`src/config/site.ts`。
 - canonical、Open Graph、Twitter Card 与基础 JSON-LD：`src/layouts/BaseLayout.astro`。
 - 文章结构化数据：`src/layouts/ArticleLayout.astro`。

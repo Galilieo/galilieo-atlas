@@ -17,7 +17,7 @@ export const siteConfig = {
   name: 'Galilieo Atlas',
   title: 'Galilieo Atlas — Works, Notes & Explorations',
   description:
-    '我是 Galilieo，软件工程专业的学生，也在做 AI 产品开发。这里放着我的项目、开发笔记和一些日常记录。',
+    '我是 Galilieo，软件工程专业的学生，主要做 AI 应用和全栈开发。这里记录我的项目、实习经历和开发笔记。',
   url: 'https://galilieo.cn',
   email: 'jiangdavis021@gmail.com',
   qqEmail: '2930382766@qq.com',
@@ -28,7 +28,7 @@ export const siteConfig = {
   author: {
     name: 'Galilieo',
     location: 'Shanghai, China',
-    role: 'AI 应用开发者 / 软件工程学生',
+    role: 'AI 应用与全栈开发 / 软件工程学生',
   },
   homeStatus: {
     timeZone: 'Asia/Shanghai',
