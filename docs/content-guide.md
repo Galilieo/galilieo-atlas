@@ -78,7 +78,7 @@ Heart Island 当前通过 `FeaturedProjects.astro` 的第一张项目轮播卡�
 - “发布检查”只做内容检查并更新本地 Markdown：草稿通过后显示“标记为公开”，已经公开的文章显示“保存公开更新”；两种操作都不会自动 Commit、Push、SSH、rsync 或部署。
 - Studio 只管理普通 `.md`；需要 Astro 组件的 `.mdx` 继续在代码编辑器中维护，避免写作工具破坏组件语法。
 - 专属上传模式把封面写入 `src/assets/images/blog/<slug>/cover.webp`；它只做方向修正与等比压缩，不代替人工检查构图。
-- 公共封面图库位于 `src/assets/images/covers/`，包含 scene-alley、scene-balcony、scene-bloom、scene-orbit、scene-window 五张已批准 WebP；自动模式按 slug 的 FNV 哈希稳定分配图库封面，博客目录与首页精选卡保持同图。指定图库模式时 API 只接受这五个键值，拒绝任意文件路径；Markdown frontmatter 仍保存 Astro `image()` 可解析的已批准相对路径，而不是裸 key。
+- 公共封面位于 `src/assets/images/covers/`。自动模式按 slug 稳定选图。指定封面时核对 `src/lib/blog-cover.ts` 的图库和 `scripts/lib/blog-studio-server.mjs` 的 `COVER_KEYS`。Studio 接收图库键，Markdown 保存相对路径，例如 `cover: ../../assets/images/covers/scene-skywhale.webp`。
 
 ## 新增博客文章
 

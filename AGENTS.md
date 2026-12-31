@@ -6,6 +6,16 @@ Galilieo Atlas 是个人长期维护的 Astro 静态作品集与开发记录网�
 
 技术栈：Astro、TypeScript、Content Collections、Markdown/MDX、原生 CSS、内联 SVG、少量浏览器 TypeScript、Nginx 静态部署。生产站没有数据库、CMS、用户系统或应用后端；本地 Galilieo Studio 只负责在个人电脑读写 Markdown，不进入线上产物。
 
+## 云端开发流程
+
+一个会话可以从定位问题一直做到验证和交付。按任务选择下方指南，无需外部调度器、额外角色或本机编辑器。
+
+1. **确认基线。** 先看 `git status -sb` 和当前提交。用户指定的分支或 PR 优先，续作沿用已有分支。新任务从最新 `origin/main` 建任务分支，保留已有改动，必要时另建 worktree。
+2. **按需阅读。** 文章和项目看内容指南，界面看设计指南，构建和发布看工作流与部署指南。先查当前代码，历史计划只用于追溯决策。
+3. **开发与预览。** 环境准备见 [README](README.md#云端开发)。普通文章直接编辑 Markdown。需要检查草稿时使用开发服务器，验证公开页面时使用构建后的预览。不要公开含草稿的开发服务器或 Studio。
+4. **验证与交付。** 执行文末检查，核对 `git diff`、`git diff --cached` 和未跟踪文件。只提交本次文件。按用户授权推进到任务分支、PR、合并或发布，已明确授权的步骤无需重复确认。
+5. **确认结果。** 报告改动、检查结果和未验证项。涉及 GitHub 时附分支、提交或 PR。要求上线时，检查合并提交对应的 Verify 和 deploy 结果，再核对线上目标页面与资源。区分已推送、已合并、已部署和已验证。
+
 ## 重要位置
 
 - `CONTEXT.md`：Public Article、Home Live Data、Music Snapshot、Site Contract 与 Studio 的项目词汇
@@ -59,7 +69,7 @@ pnpm run preview
 - 布局、CSS、主题、Reveal、SVG、浏览器动效或心屿：`.agents/skills/portfolio-ui-change/SKILL.md`
 - 发布文章/项目或大型改动完成后的检查：`.agents/skills/pre-release-check/SKILL.md`
 
-Codex 可从 `.agents/skills/` 自动发现；Hermes 未配置外部 Skill 目录时也应按以上路径读取对应 Skill。
+若环境没有自动加载项目技能，直接读取对应的 SKILL.md。
 
 ## 修改原则
 
@@ -78,12 +88,6 @@ Codex 可从 `.agents/skills/` 自动发现；Hermes 未配置外部 Skill 目�
 ## 任务计划
 
 修改一篇文章、一个项目、单个组件或小范围样式时不创建计划。重构首页/主题/内容结构、修改路由或构建方式、大幅调整心屿动效，或预计修改超过 5～8 个文件时，在 `tasks/active/` 创建简短计划，只写目标、范围、不修改范围、步骤、验收、命令和风险。等待用户事实或范围确认的计划移到 `tasks/backlog/`；完成或被替代后移到 `tasks/archive/`，不要长期堆在 active。
-
-## Hermes 与 Codex
-
-- 内容更新、小型 Bug、单页面/样式修改、博客/项目新增、文档和构建错误可直接交给 Codex。
-- 首页整体重构、多阶段视觉改造、内容结构迁移、大型动效或跨模块工程调整由 Hermes 拆分后调度 Codex。
-- Hermes 和 Codex 不得同时修改相同文件；实现和独立检查使用不同会话。
 
 ## 视觉与交互边界
 
@@ -114,4 +118,4 @@ Codex 可从 `.agents/skills/` 自动发现；Hermes 未配置外部 Skill 目�
 - 不大规模重排首页、不随意改变心屿素材和既定视觉方向。
 - 不在文档、代码或配置中写入密码、Token、私钥等敏感信息。
 - 不修改真实域名、生产服务器配置或密钥，除非用户明确要求。
-- 不自动提交、推送、创建 PR 或部署。
+- 未经授权不推送、合并或部署。仅要求检查时不改变远程状态。
