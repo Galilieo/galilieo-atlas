@@ -6,6 +6,7 @@ category: 前端与移动端
 tags:
   - CSS
   - 问题排查
+cover: ../../assets/images/covers/scene-deepblue.webp
 draft: false
 featured: false
 readingTime: 7

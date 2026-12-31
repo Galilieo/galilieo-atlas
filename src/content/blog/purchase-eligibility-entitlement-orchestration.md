@@ -6,6 +6,7 @@ category: 工程笔记
 tags:
   - 状态管理
   - 问题排查
+cover: ../../assets/images/covers/scene-fujigate.webp
 draft: false
 featured: false
 readingTime: 7

@@ -7,6 +7,7 @@ tags:
   - Android
   - 性能优化
   - 问题排查
+cover: ../../assets/images/covers/scene-seashore.webp
 draft: false
 featured: false
 readingTime: 7

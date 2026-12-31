@@ -7,6 +7,7 @@ tags:
   - Android
   - Ionic
   - 问题排查
+cover: ../../assets/images/covers/scene-alley.webp
 draft: false
 featured: false
 readingTime: 6

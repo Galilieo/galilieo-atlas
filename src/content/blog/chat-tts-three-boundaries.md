@@ -7,6 +7,7 @@ tags:
   - Ionic
   - Vue 3
   - TTS
+cover: ../../assets/images/covers/scene-stardust.webp
 draft: false
 featured: true
 readingTime: 9
