@@ -7,6 +7,7 @@ tags:
   - AI 应用
   - 异步任务
   - 状态管理
+cover: ../../assets/images/covers/scene-turbine.webp
 draft: false
 featured: true
 readingTime: 8

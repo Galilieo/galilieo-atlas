@@ -6,6 +6,7 @@ category: '项目日志'
 tags:
   - 'AI 应用'
   - '多轮对话'
+cover: ../../assets/images/covers/scene-biolum.webp
 draft: false
 featured: false
 readingTime: 1

@@ -7,6 +7,7 @@ tags:
   - 静态站
   - 部署
   - Nginx
+cover: ../../assets/images/covers/scene-skyline.webp
 draft: false
 featured: true
 order: 22
