@@ -6,6 +6,7 @@ category: 工程笔记
 tags:
   - 实习
   - 问题排查
+cover: ../../assets/images/covers/scene-window.webp
 draft: false
 featured: false
 readingTime: 7
