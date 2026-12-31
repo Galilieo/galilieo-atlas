@@ -29,6 +29,22 @@ Galilieo 的个人作品、开发笔记与探索记录，用于展示个人方�
 
 Pagefind 全站搜索、Giscus 评论和 Vue 3 交互岛属于按内容规模与复杂交互需求评估的候选能力，当前尚未安装或接入。
 
+## 云端开发
+
+从 [AGENTS.md](AGENTS.md) 开始，按任务查阅[内容指南](docs/content-guide.md)、[设计指南](docs/design-guide.md)或[部署指南](docs/deployment.md)。同一套流程适用于云端与本机。普通开发无需 Studio 或生产凭据。
+
+在仓库根目录使用 Node.js 24（至少 24.16.0）和 `package.json` 指定的 pnpm。环境已提供匹配的 pnpm 时可跳过 Corepack。
+
+```bash
+corepack enable
+pnpm install --frozen-lockfile
+pnpm run verify
+```
+
+- 开发时运行 `pnpm run dev`。构建通过后运行 `pnpm run preview` 检查静态产物。默认端口为 4321，两者分开启动。
+- 云端没有可写的用户配置目录时，可在当前会话设置 `export XDG_CONFIG_HOME="$(mktemp -d)"`，再运行检查。Studio 测试需要允许进程监听本机回环地址。
+- 发布前核对 `/blog/`、`/notes/<slug>/`、`/rss.xml` 与站点地图。推送和 PR 触发 Verify。仅当 `ATLAS_DEPLOY_ENABLED=true` 时，main 的非 PR 运行才会在验证通过后进入部署流程。
+
 ## 快速开始
 
 要求 Node.js 24.16+ 和 pnpm 11.11.0；Node 主版本同时记录在 `.node-version`，pnpm 版本由 `packageManager` 固定。
