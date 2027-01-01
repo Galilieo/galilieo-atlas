@@ -13,14 +13,17 @@
   white-space: nowrap;
 }
 body {
-  --ink: #12213b;
-  --sub: #536786;
-  --bg: white;
-  --soft: #f4f8fe;
-  --border: #dbe5f0;
-  --a: #2056d8;
-  --code: #1752aa;
-  --literal: #985428;
+  --ink: #1a3041;
+  --sub: #506470;
+  --bg: #fbfaf6;
+  --soft: #eaf3f1;
+  --border: #d8e1df;
+  --control: #7c8d90;
+  --a: #106a76;
+  --sun: #aa502d;
+  --live: #227453;
+  --code: #265a8a;
+  --literal: #934a23;
   --serif: 'Noto Serif CJK SC', 'Songti SC', serif;
   --size: 18px;
   margin: 0;
@@ -32,15 +35,18 @@ body {
   background: var(--bg);
   color: var(--ink);
 }
-.dark {
-  --bg: #0a1628;
-  --ink: #eef5ff;
-  --sub: #a6bcd7;
-  --border: #2a3a52;
-  --soft: #12223a;
-  --a: #90b8ff;
-  --code: #8abaff;
-  --literal: #ffbf86;
+body.dark {
+  --bg: #101d2b;
+  --ink: #e6f0f4;
+  --sub: #a8bdc9;
+  --border: #2b4150;
+  --soft: #19303f;
+  --control: #698598;
+  --a: #80d1d1;
+  --sun: #f4b880;
+  --live: #85d7ae;
+  --code: #9bcbff;
+  --literal: #f4bd8e;
   color-scheme: dark;
 }
 h1,
@@ -193,13 +199,13 @@ dt {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  color: var(--a);
+  color: var(--live);
 }
 .live:before {
   content: '';
   width: 7px;
   height: 7px;
-  background: #22ab88;
+  background: currentColor;
   border-radius: 100%;
 }
 .hero h1 {
@@ -1036,12 +1042,6 @@ body:has(#zoom[open], #yearbook.story-open) {
     height: auto;
   }
 }
-body {
-  --ink: #101e38;
-}
-body.dark {
-  --ink: #eef5ff;
-}
 .welcome {
   position: relative;
   isolation: isolate;
@@ -1097,8 +1097,13 @@ body.dark {
   color: var(--sub);
   font-size: 15px;
 }
-.welcome i,
 .dot,
+.profile em,
+.cv h1 span {
+  font-style: normal;
+  color: var(--sun);
+}
+.welcome i,
 .social a:last-child,
 .cap > a,
 .cap > button,
@@ -1108,7 +1113,6 @@ body.dark {
 #blog em,
 .mainwork .actions a,
 .aboutintro a,
-.profile em,
 .aboutmore a,
 .allDates {
   font-style: normal;
@@ -1268,7 +1272,6 @@ body.dark {
 }
 #featured small,
 #found small {
-  color: var(--a);
   font-size: 13px;
 }
 .pagetitle {
@@ -1327,7 +1330,7 @@ body.dark {
 }
 #find,
 #tagChoice {
-  border: 1px solid var(--border);
+  border: 1px solid var(--control);
   border-radius: 8px;
   background: var(--bg);
   padding: 10px 16px;
@@ -1988,7 +1991,6 @@ main.cvpage {
 .cv-tools a,
 .cv-tools button,
 .cv li a,
-.cv h1 span,
 .cv-bottom a {
   color: var(--a);
 }
@@ -2217,6 +2219,7 @@ main.cvpage {
     background: white !important;
     --sub: #415169;
     --a: #1c4cbb;
+    --sun: var(--a);
     --ink: #102141;
     --border: #cad4e1;
   }

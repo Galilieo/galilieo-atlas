@@ -2,29 +2,16 @@
   box-sizing: border-box;
 }
 :host {
-  --fg: #111e37;
-  --sub: #526380;
-  --line: #dce5ef;
-  --a: #2459dc;
-  --bg: #fff;
-  --soft: #eff5ff;
+  /* 归档沿用外层页面的主题变量。 */
+  --line: var(--border);
   margin: 0;
-  color: var(--fg);
+  color: var(--ink);
   background: var(--bg);
   font:
     16px/1.65 'Noto Sans CJK SC',
     'PingFang SC',
     'Microsoft YaHei',
     sans-serif;
-}
-:host(.dark) {
-  --fg: #ecf3ff;
-  --bg: #091527;
-  --soft: #172944;
-  --sub: #b2c2db;
-  --a: #94b6ff;
-  --line: #273951;
-  color-scheme: dark;
 }
 h1,
 h2,
@@ -167,7 +154,9 @@ h1 i {
   line-height: 1.14;
   letter-spacing: -4px;
 }
-.year span,
+.year span {
+  color: var(--sun);
+}
 .more,
 .links a,
 .clear {
@@ -188,7 +177,7 @@ footer {
 .filters input,
 .filters select {
   height: 44px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--control);
   border-radius: 9px;
   padding: 0 14px;
   font-size: 15px;
@@ -231,7 +220,10 @@ time,
     monospace;
 }
 aside b {
-  opacity: 0.82;
+  color: var(--sub);
+}
+aside button[aria-pressed='true'] b {
+  color: inherit;
 }
 summary {
   cursor: pointer;
@@ -513,7 +505,7 @@ dialog {
   padding: 0;
   border: 0;
   border-radius: 16px;
-  color: var(--fg);
+  color: var(--ink);
   background: var(--bg);
   width: min(640px, 92vw);
   max-height: 90dvh;
