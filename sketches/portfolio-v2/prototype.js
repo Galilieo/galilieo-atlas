@@ -114,7 +114,6 @@ const articles = [
     tags: ['AI 原生', '个人发展', 'Agent'],
     featured: true,
     date: '2026.12.30',
-    cover: '../../assets/images/covers/scene-skywhale.webp',
   },
   {
     page: 'langgraph-approval-replay',
@@ -125,7 +124,6 @@ const articles = [
     tags: ['LangGraph', 'Agent', '幂等性'],
     featured: false,
     date: '2026.12.30',
-    cover: '../../assets/images/covers/scene-crossing.webp',
   },
   {
     page: 'sql',
@@ -136,7 +134,6 @@ const articles = [
     tags: ['MySQL', '并发', '任务队列'],
     featured: false,
     date: '2026.12.30',
-    cover: '../../assets/images/covers/scene-neonbus.webp',
   },
   {
     page: 'prompt-cache-prefix',
@@ -147,7 +144,6 @@ const articles = [
     tags: ['Prompt Caching', '大模型', '性能优化'],
     featured: false,
     date: '2026.12.30',
-    cover: '../../assets/images/covers/scene-rainwindow.webp',
   },
   {
     page: 'static-site-release-resource-checks',
@@ -158,7 +154,6 @@ const articles = [
     tags: ['静态站', '部署', 'Nginx'],
     featured: true,
     date: '2026.12.30',
-    cover: '../../assets/images/covers/scene-skyline.webp',
   },
   {
     page: 'ionic-cached-navigation-and-refresh',
@@ -169,7 +164,6 @@ const articles = [
     tags: ['Ionic', '状态管理', '问题排查'],
     featured: false,
     date: '2026.08.27',
-    cover: null,
   },
   {
     page: 'learn-after-fixing-bugs',
@@ -180,7 +174,6 @@ const articles = [
     tags: ['问题排查', '状态管理', '工程实践'],
     featured: false,
     date: '2026.08.27',
-    cover: null,
   },
   {
     page: 'purchase-eligibility-entitlement-orchestration',
@@ -191,7 +184,6 @@ const articles = [
     tags: ['状态管理', '问题排查'],
     featured: false,
     date: '2026.08.27',
-    cover: '../../assets/images/covers/scene-fujigate.webp',
   },
   {
     page: 'recoverable-async-tasks-need-server-id',
@@ -202,7 +194,6 @@ const articles = [
     tags: ['AI 应用', '异步任务', '状态管理'],
     featured: true,
     date: '2026.08.27',
-    cover: '../../assets/images/covers/scene-turbine.webp',
   },
   {
     page: 'video-element-box-vs-object-fit',
@@ -213,7 +204,6 @@ const articles = [
     tags: ['CSS', '问题排查'],
     featured: false,
     date: '2026.08.27',
-    cover: '../../assets/images/covers/scene-deepblue.webp',
   },
   {
     page: 'ai-creation-web-migration',
@@ -224,7 +214,6 @@ const articles = [
     tags: ['AI 应用', 'Vue 3', '异步任务'],
     featured: false,
     date: '2026.08.04',
-    cover: null,
   },
   {
     page: 'chat-tts-three-boundaries',
@@ -235,7 +224,6 @@ const articles = [
     tags: ['Ionic', 'Vue 3', 'TTS'],
     featured: true,
     date: '2026.08.04',
-    cover: '../../assets/images/covers/scene-stardust.webp',
   },
   {
     page: 'first-internship-collaboration',
@@ -246,7 +234,6 @@ const articles = [
     tags: ['实习', '协作', '工程实践'],
     featured: false,
     date: '2026.08.04',
-    cover: null,
   },
   {
     page: 'capacitor-android-media-save-debugging',
@@ -257,7 +244,6 @@ const articles = [
     tags: ['Vue 3', 'Capacitor', 'Android', '问题排查'],
     featured: false,
     date: '2026.07.17',
-    cover: null,
   },
   {
     page: 'ai-media-task-evidence-chain',
@@ -268,7 +254,6 @@ const articles = [
     tags: ['AI 应用', '异步任务', '问题排查'],
     featured: false,
     date: '2026.07.13',
-    cover: null,
   },
   {
     page: 'internship-notes-for-resume',
@@ -279,7 +264,6 @@ const articles = [
     tags: ['实习', '问题排查'],
     featured: false,
     date: '2026.07.13',
-    cover: '../../assets/images/covers/scene-window.webp',
   },
   {
     page: 'ionic-capacitor-platform-back',
@@ -290,7 +274,6 @@ const articles = [
     tags: ['Ionic', 'Android', 'iOS'],
     featured: false,
     date: '2026.07.13',
-    cover: null,
   },
   {
     page: 'webview-chat-history-scroll-anchor',
@@ -301,7 +284,6 @@ const articles = [
     tags: ['Android', '性能优化', '问题排查'],
     featured: false,
     date: '2026.07.13',
-    cover: '../../assets/images/covers/scene-seashore.webp',
   },
   {
     page: 'android-back-gesture-debugging',
@@ -312,7 +294,6 @@ const articles = [
     tags: ['Android', 'Ionic', '问题排查'],
     featured: false,
     date: '2026.07.11',
-    cover: '../../assets/images/covers/scene-alley.webp',
   },
   {
     page: 'ionic-cached-tabs-scroll-container',
@@ -323,7 +304,6 @@ const articles = [
     tags: ['Ionic', 'iOS', '问题排查'],
     featured: false,
     date: '2026.07.11',
-    cover: null,
   },
   {
     page: 'virtual-list-height-and-transform',
@@ -334,7 +314,6 @@ const articles = [
     tags: ['虚拟列表', 'iOS', '问题排查'],
     featured: false,
     date: '2026.07.11',
-    cover: null,
   },
   {
     page: 'log',
@@ -345,7 +324,6 @@ const articles = [
     tags: ['AI 应用', '多轮对话'],
     featured: false,
     date: '2026.07.10',
-    cover: '../../assets/images/covers/scene-biolum.webp',
   },
 ];
 function feed(arr, home = false) {
