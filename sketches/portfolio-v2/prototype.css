@@ -27,6 +27,7 @@ body {
   --code: #265a8a;
   --literal: #934a23;
   --serif: 'Noto Serif CJK SC', 'Songti SC', serif;
+  --heading-en: italic 0.625em/1.2 Georgia, serif;
   --size: 18px;
   margin: 0;
   font:
@@ -212,18 +213,30 @@ dt {
   background: currentColor;
   border-radius: 100%;
 }
+.hero h1,
+.pagetitle h1,
+.mainwork h2,
+.firstwork h3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 0.28em;
+}
 .hero h1 {
   font-size: clamp(48px, 4.8vw, 74px);
   margin: 12px 0;
   line-height: 1.24;
 }
-.hero h1 i {
-  font:
-    italic 400 clamp(24px, 2.3vw, 34px) Georgia,
-    serif;
+.hero h1 i,
+.pagetitle i,
+.firstwork h3 i,
+.mainwork h2 i {
+  font: var(--heading-en);
   color: var(--sub);
-  margin-left: 17px;
-  letter-spacing: -1px;
+  white-space: nowrap;
+}
+.hero h1 i {
+  font-size: clamp(23px, 2.3vw, 34px);
 }
 .lead {
   font-size: clamp(18px, 1.45vw, 22px);
@@ -744,9 +757,6 @@ footer {
     font-size: 45px;
     margin: 12px 0 8px;
   }
-  .hero h1 i {
-    margin-left: 12px;
-  }
   dd,
   .actions a {
     font-size: 15px;
@@ -1193,18 +1203,18 @@ body:has(#zoom[open], #yearbook.story-open) {
 .dark .dusk {
   background-image: url(../../src/assets/images/covers/scene-biolum.webp);
 }
-.firstwork h3,
 .rest h2 {
   font-size: 22px;
 }
+.firstwork h3 {
+  font-size: 25px;
+}
 .firstwork h3 i,
-.mainwork i {
-  font:
-    italic 1em Georgia,
-    serif;
+.mainwork h2 i {
+  font-size: 0.76em;
 }
 .firstwork {
-  padding-bottom: 14px;
+  padding-bottom: 18px;
 }
 .work-title {
   display: flex;
@@ -1213,11 +1223,11 @@ body:has(#zoom[open], #yearbook.story-open) {
 }
 .work-title small {
   margin-left: auto;
-  font-size: 13px;
+  white-space: nowrap;
 }
 .firstwork p {
   margin-top: 3px;
-  text-wrap: pretty;
+  text-wrap: balance;
 }
 .mini {
   gap: 15px;
@@ -1237,6 +1247,10 @@ body:has(#zoom[open], #yearbook.story-open) {
 .jobpilot {
   background-position: 8.5% 74.8%;
 }
+.dark .jobpilot {
+  background-color: var(--sub);
+  background-blend-mode: multiply;
+}
 .ai-chat-app {
   background-position: 49.6% 74.8%;
 }
@@ -1247,8 +1261,7 @@ body:has(#zoom[open], #yearbook.story-open) {
   width: 24%;
   flex: none;
 }
-.mini p,
-.firstwork p {
+.mini p {
   font-size: 14px;
 }
 #found a,
@@ -1283,12 +1296,6 @@ body:has(#zoom[open], #yearbook.story-open) {
 }
 .pagetitle h1 {
   font-size: 43px;
-}
-.pagetitle i {
-  font:
-    italic 28px Georgia,
-    serif;
-  color: var(--sub);
 }
 .mainwork,
 .pick,
@@ -1622,18 +1629,18 @@ body:has(#zoom[open], #yearbook.story-open) {
   .mini b {
     font-size: 15px;
   }
+  .firstwork p {
+    font-size: 14px;
+  }
   .pair {
     aspect-ratio: 3.2;
     grid-template-columns: 34% 66%;
   }
   .work-title small {
-    font-size: 12px;
+    font-size: 13px;
   }
   .pagetitle h1 {
     font-size: 32px;
-  }
-  .pagetitle i {
-    font-size: 21px;
   }
   .pagetitle {
     padding-top: 24px;
@@ -1794,7 +1801,7 @@ body:has(#zoom[open], #yearbook.story-open) {
     background-position: center 39%;
   }
   .work-title h3 {
-    font-size: clamp(18px, 5.5vw, 22px);
+    font-size: clamp(19px, 5.75vw, 23px);
   }
 }
 @media (max-width: 365px) {

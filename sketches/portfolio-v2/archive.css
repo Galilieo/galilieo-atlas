@@ -111,15 +111,13 @@ nav {
   padding: 26px 0 12px;
 }
 h1 {
-  font-size: 44px;
+  font-size: 43px;
   line-height: 1.35;
 }
 h1 i {
-  font:
-    italic 29px Georgia,
-    serif;
+  font: var(--heading-en);
   color: var(--sub);
-  margin-left: 14px;
+  margin-inline-start: 0.45em;
 }
 .tabs {
   font-size: 17px;
@@ -777,7 +775,7 @@ dialog .island {
     gap: 10px;
   }
   h1 {
-    font-size: 31px;
+    font-size: 32px;
   }
   h1 i {
     display: none;
