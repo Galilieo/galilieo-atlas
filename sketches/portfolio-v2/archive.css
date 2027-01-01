@@ -154,8 +154,13 @@ h1 i {
     linear-gradient(transparent, #000 16%, #000 80%, transparent);
   mask-composite: intersect;
 }
-.dark .hero:after {
-  opacity: 0.65;
+:host(.dark) .hero:after {
+  background-image: url(../../src/assets/images/archive/archive-voyage-night.png);
+  opacity: 0.9;
+}
+#query::placeholder {
+  color: var(--sub);
+  opacity: 1;
 }
 .year {
   font-size: clamp(65px, 7vw, 100px);
@@ -294,10 +299,6 @@ footer {
 .scene {
   background-image: url(media/yearbook.webp);
 }
-.dark .hero:after {
-  background-image: url(../../src/assets/images/archive/archive-voyage-night.png);
-  opacity: 0.9;
-}
 #season {
   display: flex;
   align-items: center;
@@ -349,7 +350,7 @@ footer {
     linear-gradient(transparent, #000 5%, #000 92%, transparent);
   mask-composite: intersect;
 }
-.dark #train {
+:host(.dark) #train {
   filter: brightness(0.8) saturate(0.8);
 }
 #spreads {
@@ -521,9 +522,6 @@ dialog {
 dialog::backdrop {
   background: rgba(10, 23, 46, 0.45);
   backdrop-filter: blur(5px);
-}
-body:has(dialog[open]) {
-  overflow: hidden;
 }
 dialog .scene {
   height: auto;
@@ -816,6 +814,7 @@ dialog .island {
   }
   .filters input {
     width: 100%;
+    font-size: 16px;
   }
   .filters select {
     font-size: 14px;
@@ -830,7 +829,7 @@ dialog .island {
   }
   .post {
     font-size: 15px;
-    grid-template-columns: 45px 1fr 14px;
+    grid-template-columns: 45px 1fr auto;
     gap: 8px;
     align-items: baseline;
   }

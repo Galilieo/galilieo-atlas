@@ -1,4 +1,4 @@
-/* global document, window, navigator, location, innerHeight, innerWidth, scrollY, sessionStorage, Option, setTimeout */
+/* global document, window, navigator, location, innerHeight, scrollY, sessionStorage, Option, setTimeout */
 
 const $ = (s) => document.querySelector(s),
   all = (s) => Array.from(document.querySelectorAll(s));
@@ -9,23 +9,19 @@ $('#theme').onclick = () => {
   chooseView(view);
   $('#theme').textContent = dark ? '☾' : '☼';
 };
-let view = 'sample';
+const phonePreview = window.matchMedia($('#gallery source').media);
+let view = phonePreview.matches ? 'detail' : 'sample';
 function chooseView(v) {
   view = v;
   for (const b of all('[data-view]'))
     b.setAttribute('aria-pressed', String(b.dataset.view === view));
   const id = view + (document.body.classList.contains('dark') ? '-dark' : '-light');
   for (const im of all('#gallery img')) im.hidden = im.id !== id;
-  $('#expand').textContent = view === 'art' ? '放大 ↗' : '示例数据 · 放大 ↗';
+  $('#expand').textContent = view === 'art' ? '查看全图' : '示例数据 · 查看全图';
 }
 for (const b of all('[data-view]')) b.onclick = () => chooseView(b.dataset.view);
+chooseView(view);
 
-const phoneShots = {
-  'sample-light': 'media/phone-sample-light.webp',
-  'sample-dark': 'media/phone-sample-dark.webp',
-  'detail-light': 'media/phone-detail-light.webp',
-  'detail-dark': 'media/phone-detail-dark.webp',
-};
 let isMobile = false;
 function fillZoom() {
   const im = $('#gallery img:not([hidden])');
@@ -34,7 +30,7 @@ function fillZoom() {
   $('#zoom').classList.toggle('art-preview', view === 'art');
   $('#swapDevice').hidden = view === 'art';
   $('#swapDevice').textContent = isMobile ? '查看桌面版' : '查看手机版';
-  $('#zoom img').src = isMobile ? phoneShots[im.id] : im.src;
+  $('#zoom img').src = isMobile ? im.closest('picture').querySelector('source').srcset : im.src;
   $('#zoom img').alt = im.alt;
   $('#zoom').scrollLeft = 0;
   $('#zoom').scrollTop = 0;
@@ -44,7 +40,7 @@ $('#swapDevice').onclick = () => {
   fillZoom();
 };
 $('#openView').onclick = $('#expand').onclick = () => {
-  isMobile = innerWidth < 700 && view !== 'art';
+  isMobile = phonePreview.matches && view !== 'art';
   fillZoom();
   $('#zoom').showModal();
 };
@@ -65,10 +61,16 @@ for (const b of all('.top')) b.onclick = () => window.scrollTo(0, 0);
 for (const b of all('.type'))
   b.onclick = () => {
     const on = b.getAttribute('aria-pressed') !== 'true';
+    const reader = b.closest('.read');
+    const anchor = Array.from(reader.querySelectorAll('.text > *')).find(
+      (el) => el.getBoundingClientRect().bottom > 0,
+    );
+    const offset = anchor?.getBoundingClientRect().top;
     b.setAttribute('aria-pressed', on);
     b.textContent = on ? 'A－' : 'A＋';
     b.setAttribute('aria-label', on ? '恢复字号' : '放大正文');
-    b.closest('.read').style.setProperty('--size', on ? '21px' : '18px');
+    reader.style.setProperty('--size', on ? '21px' : '');
+    if (anchor) window.scrollBy(0, anchor.getBoundingClientRect().top - offset);
     track();
   };
 for (const b of all('.copy'))
@@ -376,9 +378,11 @@ function findNotes() {
   const options = new Map();
   for (const p of filtered)
     for (const f of [p[field]].flat()) options.set(f, (options.get(f) || 0) + 1);
-  if (choice && !options.has(choice)) choice = '';
+  if (choice && !options.has(choice)) options.set(choice, 0);
   const group = $('#choices');
+  const tags = $('#tagChoice');
   group.replaceChildren();
+  tags.replaceChildren();
   for (const [name, count] of [
     ['', filtered.length],
     ...[...options].sort((a, b) => b[1] - a[1]),
@@ -397,39 +401,53 @@ function findNotes() {
       selected.scrollIntoView({ block: 'nearest', inline: 'nearest' });
     };
     group.append(b);
+    if (field === 'tags') {
+      const title = name ? name + ' · ' + count + ' 篇' : '全部标签（' + options.size + '）';
+      tags.add(new Option(title, name, false, name === choice));
+    }
   }
   let results = filtered.filter((p) => !choice || [p[field]].flat().includes(choice));
+  $('#blogCount').textContent = (choice || '全部文章') + '，共 ' + results.length + ' 篇';
   const displayPick = !choice && !terms[0] && !oldest;
   $('.pick').hidden = !displayPick;
   if (displayPick) results = results.filter((p) => p.page !== 'ai-native-builder');
   if (oldest) results.reverse();
-  $('#found').innerHTML =
-    feed(results) || '<p>没有找到匹配的文章。<button id="clearAll">清空筛选</button></p>';
-  if ($('#clearAll'))
+  $('#found').innerHTML = feed(results);
+  $('#empty').hidden = results.length > 0;
+  if (!results.length) {
+    $('#empty p').textContent = (choice ? '「' + choice + '」中' : '') + '没有匹配的文章。';
+    $('#clearAll').textContent = filtered.length
+      ? '在全部文章中查看 ' + filtered.length + ' 篇匹配 →'
+      : '清空搜索';
     $('#clearAll').onclick = () => {
-      $('#find').value = choice = '';
+      if (filtered.length) choice = '';
+      else $('#find').value = '';
       findNotes();
+      $('#find').focus();
     };
+  }
   $('#result').textContent = choice || (terms[0] ? '搜索结果' : oldest ? '全部文章' : '最新文章');
   $('#sortBlog').textContent = oldest ? '最早在前 ↑' : '最新在前 ↓';
   $('#cats').setAttribute('aria-pressed', String(field === 'cat'));
   $('#tags').setAttribute('aria-pressed', String(field === 'tags'));
 }
 $('#find').oninput = findNotes;
+$('#tagChoice').onchange = (e) => {
+  choice = e.target.value;
+  findNotes();
+};
 $('#sortBlog').onclick = () => {
   oldest = !oldest;
   findNotes();
 };
-$('#cats').onclick = () => {
-  choice = '';
-  field = 'cat';
-  findNotes();
-};
-$('#tags').onclick = () => {
-  choice = '';
-  field = 'tags';
-  findNotes();
-};
+for (const button of [$('#cats'), $('#tags')])
+  button.onclick = () => {
+    const next = button.id === 'cats' ? 'cat' : 'tags';
+    if (field === next) return;
+    choice = '';
+    field = next;
+    findNotes();
+  };
 findNotes();
 const archiveHost = $('#yearbook'),
   shadow = archiveHost.attachShadow({ mode: 'open' });
@@ -615,13 +633,12 @@ function mountYear() {
   function row(p, full = false) {
     const a = document.createElement('a');
     a.className = 'post';
-    a.href = 'https://galilieo.cn/notes/' + p[4] + '/';
-    a.target = '_blank';
-    a.rel = 'noopener noreferrer';
+    const note = articles.find((article) => article.slug === p[4]);
+    a.href = '#' + note.page;
     a.title = p[3].join(' · ');
     const time = text('time', (full ? p[0] : p[0].slice(5)).replaceAll('-', '.'));
     time.dateTime = p[0];
-    const arrow = text('span', '↗');
+    const arrow = text('span', '→');
     arrow.className = 'more';
     a.append(time, text('span', p[1]), text('small', p[2]), arrow);
     return a;
@@ -709,29 +726,29 @@ function mountYear() {
     q.focus();
   };
   const book = {
-    full: { art: 'desk', url: '/about/#recent', action: '查看近况' },
+    full: { art: 'desk', url: '#about', action: '查看近况' },
     job: {
       art: 'plane',
-      url: '/projects/jobpilot/',
+      url: '#jobpilot',
       action: '查看 JobPilot',
       refs: ['langgraph-approval-replay'],
       label: '相关主题 · Agent 工程',
     },
     mobile: {
       art: 'phone',
-      url: '/projects/ai-chat-app/',
+      url: '#ai-chat-app',
       action: '查看实习案例',
       refs: ['first-internship-collaboration', 'ionic-cached-navigation-and-refresh'],
       label: '实习复盘与技术笔记',
     },
     heart: {
       art: 'island',
-      url: '/projects/heart-island/',
+      url: '#project',
       action: '查看心屿项目',
       refs: ['heart-island-multi-turn-memory'],
       label: '心屿开发笔记',
     },
-    campus: { art: 'school', url: '/campus/', action: '查看在校经历' },
+    campus: { art: 'school', url: 'https://galilieo.cn/campus/', action: '查看在校经历' },
   };
   const events = [
     {
@@ -795,11 +812,14 @@ function mountYear() {
     return n;
   };
   function reference(parent, e) {
-    const info = book[e.id],
-      link = node('a', 'out', info.action + ' ↗');
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
-    link.href = 'https://galilieo.cn' + info.url;
+    const info = book[e.id];
+    const external = !info.url.startsWith('#');
+    const link = node('a', 'out', info.action + (external ? ' ↗' : ' →'));
+    link.href = info.url;
+    if (external) {
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+    }
     parent.append(link);
     const other = events.filter((x) => x.id === e.id && x.date.slice(0, 4) !== e.date.slice(0, 4));
     if (other.length) {
@@ -814,6 +834,7 @@ function mountYear() {
         go.onclick = () => {
           sheet.close();
           showYear(x.date.slice(0, 4));
+          el('years').querySelector('[aria-pressed=true]').focus({ preventScroll: true });
           if (!x.demo) openStory(x);
         };
         history.append(go);
@@ -842,6 +863,11 @@ function mountYear() {
     sheet.showModal();
     sheet.scrollTop = 0;
   }
+  // 弹层位于 Shadow DOM 内。同步 open 属性，让页面滚动锁也跟随 Esc 和跨年切换。
+  const storyState = new window.MutationObserver(() =>
+    archiveHost.classList.toggle('story-open', sheet.open),
+  );
+  storyState.observe(sheet, { attributes: true, attributeFilter: ['open'] });
   el('close').onclick = () => sheet.close();
   sheet.onclick = (ev) => {
     if (ev.target === sheet) sheet.close();
@@ -923,26 +949,6 @@ function mountYear() {
   render();
   showYear(chosen);
   updateYear = switchView;
-  shadow.addEventListener('click', (e) => {
-    const a = e.target.closest('a');
-    if (!a || a.host !== 'galilieo.cn') return;
-    const path = a.pathname.split('/').filter(Boolean);
-    let id =
-      path[0] === 'projects'
-        ? path[1] === 'heart-island'
-          ? 'project'
-          : path[1]
-        : path[0] === 'notes'
-          ? articles.find((p) => p.slug === path[1])?.page
-          : path[0] === 'about'
-            ? 'about'
-            : null;
-    if (id && document.getElementById(id)) {
-      e.preventDefault();
-      sheet.close();
-      location.hash = id;
-    }
-  });
 }
 const setTheme = $('#theme').onclick;
 $('#theme').onclick = () => {
@@ -986,6 +992,25 @@ try {
 } catch {
   /* Offline file storage may be disabled. */
 }
+// 目录锚点和“继续阅读”沿用首次打开文章时的入口。直接打开的文章回到开发笔记。
+const isNote = (page) => page?.dataset.area === 'blog';
+function readingOrigin(link) {
+  const id = current === archiveHost ? location.hash.slice(1) : current.id;
+  const names = {
+    home: '首页',
+    blog: $('#find').value.trim() ? '搜索结果' : '开发笔记',
+    articles: '文章归档',
+    personal: '个人轨迹',
+    project: '心屿项目',
+    about: '关于我',
+  };
+  return { id, label: names[id] || current.querySelector('h1').textContent, top: scrollY, link };
+}
+let enteringNote, returningTo;
+// 浏览器后退可能先尝试恢复滚动位置，此时列表尚未显示。等切回对应页面再恢复。
+window.addEventListener('popstate', (event) => {
+  if (event.state?.returnPoint) returningTo = event.state.returnPoint;
+});
 function route() {
   menuOpen(false);
 
@@ -998,9 +1023,18 @@ function route() {
   for (const main of all('main')) main.hidden = main !== current;
   if (archive) updateYear();
   else if (updateYear) shadow.querySelector('dialog').close();
+  if (isNote(current)) {
+    if (enteringNote) window.history.replaceState({ origin: enteringNote }, '');
+    const origin = window.history.state?.origin;
+    for (const link of current.querySelectorAll('.back, .finish > a:first-child')) {
+      link.href = '#' + (origin?.id || 'blog');
+      link.textContent = origin ? '← 返回' + origin.label : '← 开发笔记';
+    }
+  }
+  enteringNote = null;
   const section =
     current.dataset.area ||
-    { yearbook: 'personal', project: 'works', log: 'blog', sql: 'blog' }[current.id] ||
+    { yearbook: 'personal', project: 'works' }[current.id] ||
     current.id;
   for (const link of all('header nav .headlinks>a,header nav .about-pair>a')) {
     link.classList.toggle('active', link.hash === '#' + section);
@@ -1023,18 +1057,36 @@ function route() {
     }[current.id] || current.querySelector('h1').textContent;
   document.title += ' · Galilieo Atlas';
   for (const d of all('details')) d.open = false;
-  if (dest && dest !== current && current.contains(dest)) dest.scrollIntoView();
+  if (returningTo && (returningTo.id === token || returningTo.id === current.id)) {
+    window.scrollTo(0, returningTo.top);
+    const root = current.shadowRoot || current;
+    const source = Array.from(root.querySelectorAll('a')).find(
+      (a) => a.hash === returningTo.link && a.getClientRects().length,
+    );
+    source?.focus({ preventScroll: true });
+  } else if (dest && dest !== current && current.contains(dest)) dest.scrollIntoView();
   else window.scrollTo(0, 0);
+  returningTo = null;
   track();
 }
 window.onhashchange = route;
 window.onscroll = track;
 window.onresize = track;
 document.addEventListener('click', (ev) => {
-  const a = ev.target.closest('a');
-  if (a && a.hash === location.hash && a.hash) {
+  if (ev.defaultPrevented || ev.button || ev.metaKey || ev.ctrlKey || ev.altKey || ev.shiftKey)
+    return;
+  const a = ev.composedPath().find((el) => el.tagName === 'A');
+  if (!a?.getAttribute('href')?.startsWith('#')) return;
+  if (a.hash === location.hash) {
     ev.preventDefault();
     route();
+    return;
   }
+  if (isNote(document.getElementById(a.hash.slice(1))?.closest('main'))) {
+    enteringNote = isNote(current) ? window.history.state?.origin : readingOrigin(a.hash);
+    if (!isNote(current)) window.history.replaceState({ returnPoint: enteringNote }, '');
+  }
+  if (isNote(current) && a.matches('.back, .finish > a:first-child'))
+    returningTo = window.history.state?.origin;
 });
 route();

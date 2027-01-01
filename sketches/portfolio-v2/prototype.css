@@ -4,6 +4,14 @@
 [hidden] {
   display: none !important;
 }
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 body {
   --ink: #12213b;
   --sub: #536786;
@@ -89,6 +97,10 @@ main,
 footer {
   width: min(88%, 1230px);
   margin: auto;
+}
+/* 直接打开页面片段时保留页头和正文上边距，不影响文章内的章节锚点。 */
+main:target {
+  scroll-margin-top: 10rem;
 }
 nav,
 .brand,
@@ -205,12 +217,34 @@ dt {
 }
 .lead {
   font-size: clamp(18px, 1.45vw, 22px);
-  font-weight: 500;
+  font-weight: 600;
 }
 .intro {
   color: var(--sub);
-  margin: 10px 0 27px;
+  margin: 10px 0 18px;
   max-width: 28em;
+  text-wrap: pretty;
+}
+.benchmark {
+  border-left: 2px solid var(--a);
+  padding-left: 14px;
+  margin-bottom: 22px;
+  font-size: 15px;
+  line-height: 1.65;
+}
+.benchmark strong {
+  display: inline-block;
+  margin-left: 5px;
+  font-variant-numeric: tabular-nums;
+  color: var(--a);
+}
+.benchmark small {
+  display: block;
+  font-size: 13px;
+  margin-top: 3px;
+}
+#save-flow {
+  scroll-margin-top: 28px;
 }
 .actions {
   gap: 25px;
@@ -533,8 +567,7 @@ footer {
   padding: 26px 0;
   margin-top: 20px;
 }
-.mobile,
-#log .mobile {
+.mobile {
   display: none;
 }
 #log .text {
@@ -596,6 +629,19 @@ footer {
     font-size: 15px;
     color: var(--sub);
   }
+  .reading-links {
+    position: relative;
+  }
+  .reading-links > a {
+    position: absolute;
+    right: 0;
+    top: 0;
+    color: var(--a);
+    font-size: 14px;
+  }
+  .reading-links summary {
+    width: fit-content;
+  }
   details a {
     margin-top: 7px;
   }
@@ -610,7 +656,11 @@ footer {
   }
   .intro {
     max-width: none;
-    margin: 8px 0 20px;
+    margin: 8px 0 15px;
+  }
+  .benchmark {
+    margin-bottom: 18px;
+    padding-left: 12px;
   }
   dl {
     grid-template-columns: 1fr 1fr;
@@ -807,6 +857,7 @@ footer {
   display: block;
   width: 100%;
   cursor: zoom-in;
+  overflow: hidden;
   border: 1px solid var(--border);
   border-radius: 13px;
   box-shadow: 0 8px 24px #17385d0b;
@@ -814,6 +865,9 @@ footer {
 #gallery img {
   aspect-ratio: 1220/788;
   object-position: center;
+}
+#gallery picture {
+  display: contents;
 }
 #gallery figcaption,
 .slides,
@@ -864,7 +918,7 @@ dialog#zoom {
   background: #051124ac;
   backdrop-filter: blur(5px);
 }
-body:has(#zoom[open]) {
+body:has(#zoom[open], #yearbook.story-open) {
   overflow: hidden;
 }
 @media (max-width: 980px) {
@@ -880,6 +934,7 @@ body:has(#zoom[open]) {
 @media (max-width: 800px) {
   .hero {
     padding: 25px 0;
+    gap: 18px;
   }
   #gallery {
     width: 100%;
@@ -889,6 +944,25 @@ body:has(#zoom[open]) {
   }
   .slides {
     gap: 16px;
+  }
+}
+@media (max-width: 640px) {
+  /* 取手机原图中的记录和回复，完整界面仍可点开放大。 */
+  #gallery img {
+    aspect-ratio: 1.155;
+  }
+  #gallery img[id^='detail-'] {
+    width: 116%;
+    margin-left: -8%;
+    aspect-ratio: 1.34;
+    object-position: center 56%;
+  }
+  #gallery img[id^='sample-'] {
+    object-position: center 35.7%;
+  }
+  #expand,
+  .slides button {
+    min-height: 40px;
   }
 }
 @media (max-width: 540px) {
@@ -1043,6 +1117,13 @@ body.dark {
 .welcome i {
   margin: 0 9px;
 }
+.welcome p span,
+.profile b span {
+  display: inline-block;
+}
+.welcome strong {
+  text-wrap: balance;
+}
 .social,
 .cap,
 .mini,
@@ -1080,7 +1161,7 @@ body.dark {
 }
 .pair {
   display: grid;
-  grid-template-columns: 49% 51%;
+  grid-template-columns: 34% 66%;
   border: 1px solid var(--border);
   border-radius: 11px;
   overflow: hidden;
@@ -1093,6 +1174,10 @@ body.dark {
 }
 .tinyUI {
   background: url(media/sample-light.webp) center 24% / cover;
+}
+.pair .tinyUI {
+  background-position: 16% 45%;
+  background-size: 163% auto;
 }
 .dark .tinyUI {
   background-image: url(media/sample-dark.webp);
@@ -1112,6 +1197,19 @@ body.dark {
 }
 .firstwork {
   padding-bottom: 14px;
+}
+.work-title {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+}
+.work-title small {
+  margin-left: auto;
+  font-size: 13px;
+}
+.firstwork p {
+  margin-top: 3px;
+  text-wrap: pretty;
 }
 .mini {
   gap: 15px;
@@ -1227,7 +1325,8 @@ body.dark {
 .rest h2 {
   margin: 11px 0 4px;
 }
-#find {
+#find,
+#tagChoice {
   border: 1px solid var(--border);
   border-radius: 8px;
   background: var(--bg);
@@ -1235,6 +1334,20 @@ body.dark {
   font: inherit;
   font-size: 15px;
   color: inherit;
+}
+#find::placeholder {
+  color: var(--sub);
+  opacity: 1;
+}
+#tagChoice {
+  display: none;
+}
+#empty {
+  margin: 22px 0;
+}
+#clearAll {
+  color: var(--a);
+  padding: 8px 0;
 }
 .pick {
   grid-template-columns: 44% 51%;
@@ -1314,6 +1427,11 @@ body.dark {
 }
 .profile b {
   font-size: 15px;
+}
+.profile b span::before {
+  content: '/';
+  margin-inline: 1em;
+  color: var(--sub);
 }
 .aboutmore {
   grid-template-columns: 1fr 1fr;
@@ -1498,8 +1616,11 @@ body.dark {
     font-size: 15px;
   }
   .pair {
-    aspect-ratio: 2.65;
-    grid-template-columns: 42% 58%;
+    aspect-ratio: 3.2;
+    grid-template-columns: 34% 66%;
+  }
+  .work-title small {
+    font-size: 12px;
   }
   .pagetitle h1 {
     font-size: 32px;
@@ -1521,33 +1642,92 @@ body.dark {
   .mainwork .actions {
     margin: 14px 0;
   }
+  .pick {
+    display: grid;
+    grid-template-columns: 29% 1fr;
+    gap: 15px;
+    align-items: center;
+    padding: 3px 0 19px;
+  }
+  .pick .whale {
+    aspect-ratio: 1.1;
+    background-size: 490% auto;
+    background-position: 18% 26%;
+  }
+  .pick small {
+    font-size: 12px;
+    display: block;
+  }
   .pick h2 {
-    font-size: 22px;
+    font-size: 17px;
+    line-height: 1.55;
+    margin: 4px 0 0;
+    text-wrap: balance;
   }
-  .whale {
-    margin-bottom: 14px;
+  .pick p,
+  .pick div > em {
+    display: none;
   }
-  #find {
+  #find,
+  #tagChoice {
     width: 100%;
+    font-size: 16px;
+    padding: 8px 12px;
   }
   .columns {
-    margin-top: 22px;
+    margin-top: 14px;
+  }
+  .columns aside {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+  .facet,
+  .allDates {
+    grid-row: 1;
+    padding-bottom: 8px;
+    font-size: 15px;
+  }
+  .allDates {
+    grid-column: 2;
+    text-align: right;
+    border-bottom: 1px solid var(--border);
   }
   #choices {
     display: flex;
-    gap: 18px;
+    grid-column: 1 / -1;
+    flex-wrap: wrap;
+    gap: 0 clamp(12px, 4vw, 17px);
     white-space: nowrap;
-    margin-bottom: 5px;
+    margin: 8px 0 0;
+    max-height: none;
+    overflow: visible;
   }
   #choices button {
     width: auto;
     font-size: 14px;
+    gap: 5px;
+    align-items: baseline;
   }
-  .columns aside {
-    margin-bottom: 22px;
+  .columns aside:has(#tags[aria-pressed='true']) #choices {
+    display: none;
   }
-  .allDates {
+  .columns aside:has(#tags[aria-pressed='true']) #tagChoice {
+    display: block;
+    grid-column: 1 / -1;
+    margin-top: 12px;
+  }
+  #found a {
+    padding: 12px 0 14px;
+  }
+  #found b {
+    font-size: 17px;
+    text-wrap: balance;
+  }
+  #found p {
     font-size: 14px;
+    line-height: 1.7;
   }
   .window {
     margin-top: 22px;
@@ -1565,6 +1745,88 @@ body.dark {
     font-size: clamp(24px, 5.9vw, 32px);
   }
 }
+@media (641px <= width <= 800px) {
+  .pick {
+    grid-template-columns: 33% 1fr;
+    gap: 22px;
+  }
+  .pick .whale {
+    aspect-ratio: 1.6;
+    background-size: 357% auto;
+    background-position: 18.4% 26.7%;
+  }
+  .pick h2 {
+    font-size: 19px;
+  }
+  .pick p {
+    display: block;
+    margin: 6px 0 0;
+    font-size: 14px;
+  }
+}
+@media (max-width: 640px) {
+  .pair {
+    display: block;
+    aspect-ratio: 2;
+  }
+  .dusk {
+    display: none;
+  }
+  .pair .tinyUI,
+  .bigUI .tinyUI {
+    background: url(media/phone-sample-light.webp) center 26% / 100% auto;
+  }
+  .dark .tinyUI {
+    background-image: url(media/phone-sample-dark.webp);
+  }
+  .pair .tinyUI {
+    height: 100%;
+  }
+  .bigUI .tinyUI {
+    aspect-ratio: 0.95;
+    background-position: center 39%;
+  }
+  .work-title h3 {
+    font-size: clamp(18px, 5.5vw, 22px);
+  }
+}
+@media (max-width: 365px) {
+  .profile b span {
+    display: block;
+  }
+  .profile b span::before {
+    content: none;
+  }
+  .pick {
+    gap: 12px;
+    grid-template-columns: 25% 1fr;
+    padding-bottom: 12px;
+  }
+  #blog .pagetitle {
+    padding-top: 16px;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .pick h2 {
+    font-size: 16px;
+  }
+  .pick time {
+    display: none;
+  }
+  #choices {
+    margin-top: 4px;
+    column-gap: 10px;
+  }
+  #choices small {
+    display: none;
+  }
+  .columns aside {
+    margin-bottom: 8px;
+  }
+  .benchmark {
+    font-size: 14px;
+  }
+}
 .headlinks,
 .headtools,
 .about-pair {
@@ -1575,12 +1837,16 @@ body.dark {
   gap: 32px;
 }
 .headtools {
-  gap: 22px;
+  gap: 4px;
   justify-self: end;
+  margin-right: -8px;
 }
-.headtools a {
-  display: flex;
-  align-items: center;
+.headtools a,
+#theme {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
 }
 header nav {
   display: grid;
@@ -1592,7 +1858,7 @@ header nav .brand {
 }
 body.alignRight header nav {
   grid-template-columns: 1fr auto auto;
-  gap: 36px;
+  gap: 48px;
 }
 .about-pair {
   position: relative;
@@ -1600,11 +1866,10 @@ body.alignRight header nav {
 #drop {
   display: grid;
   place-items: center;
-  width: 21px;
-  height: 36px;
-  margin-right: -21px;
-  position: relative;
-  right: -1px;
+  width: 40px;
+  height: 42px;
+  margin-right: -40px;
+  padding-right: 12px;
   color: var(--sub);
 }
 #drop[aria-expanded='true'] svg {
@@ -1792,6 +2057,7 @@ main.cvpage {
 .cv li {
   padding-left: 3px;
   margin-bottom: 5px;
+  text-wrap: pretty;
 }
 .cv li::marker {
   color: var(--sub);
@@ -1823,13 +2089,13 @@ main.cvpage {
   header nav,
   body.alignRight header nav {
     grid-template-columns: 1fr auto auto;
-    gap: 28px;
+    gap: 42px;
   }
   .headlinks {
     gap: 17px;
   }
-  .headtools {
-    gap: 12px;
+  #switchLayout {
+    display: none;
   }
   .notes-below {
     gap: 5%;
@@ -1842,8 +2108,8 @@ main.cvpage {
     grid-template-columns: 1fr auto;
     font-size: 15px;
     height: auto;
-    padding: 12px 0 13px;
-    gap: 10px 0;
+    padding: 7px 0;
+    gap: 0;
   }
   .headlinks {
     grid-row: 2;
@@ -1852,27 +2118,25 @@ main.cvpage {
     justify-content: space-between;
     gap: 8px;
     width: 100%;
-    padding: 0 18px 0 4px;
+    padding: 0 32px 0 4px;
   }
-  .headtools {
-    gap: 18px;
+  .headlinks > a,
+  .about-pair > a {
+    padding: 7px 0;
   }
   #theme {
     order: 1;
     line-height: 1.2;
   }
   #submenu {
-    right: -16px;
+    right: -32px;
     top: calc(100% + 6px);
   }
   .about-pair {
-    height: 26px;
+    height: 42px;
   }
   .active:after {
-    bottom: -5px;
-  }
-  #switchLayout {
-    display: none;
+    bottom: 0;
   }
   .notes-below {
     grid-template-columns: 1fr;

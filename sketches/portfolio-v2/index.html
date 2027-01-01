@@ -79,7 +79,7 @@
         <div>
           <h1><span>你好，我是</span>Galilieo<span class="dot">.</span></h1>
           <strong>AI 应用与全栈开发 <i> / </i> 软件工程学生</strong>
-          <p>正在做心屿和 JobPilot，关注 Agent 工程与后端开发。</p>
+          <p>正在做心屿和 JobPilot，<span>关注 Agent 工程与后端开发。</span></p>
           <div class="social">
             <a href="https://github.com/Galilieo" target="_blank">GitHub ↗</a
             ><a href="mailto:jiangdavis021@gmail.com">Email ↗</a><a href="#about">关于我 →</a>
@@ -97,8 +97,12 @@
               <div class="dusk"></div>
               <div class="tinyUI"></div>
             </div>
-            <h3>心屿 <i>Heart Island</i> <em>↗</em></h3>
-            <p>AI 情绪记录与匿名互助社区</p></a
+            <div class="work-title">
+              <h3>心屿 <i>Heart Island</i></h3>
+              <small>产品与全栈开发</small>
+              <em aria-hidden="true">→</em>
+            </div>
+            <p>记录心情，稍后收到 AI 回复，也可以去社区匿名交流。</p></a
           >
           <a class="mini" href="#jobpilot"
             ><span class="tile jobpilot"></span>
@@ -106,7 +110,7 @@
               <b>JobPilot</b>
               <p>根据真实经历起草简历的求职助手</p>
             </div>
-            <em>↗</em></a
+            <em aria-hidden="true">→</em></a
           >
           <a class="mini" href="#ai-chat-app"
             ><span class="tile ai-chat-app"></span>
@@ -114,7 +118,7 @@
               <b>AI Chat App</b>
               <p>跨平台 AI 产品开发实习</p>
             </div>
-            <em>↗</em></a
+            <em aria-hidden="true">→</em></a
           >
         </section>
         <section>
@@ -151,17 +155,17 @@
       <section class="rest">
         <a href="#jobpilot"
           ><span class="tile jobpilot"></span>
-          <h2>JobPilot <em>↗</em></h2>
-          <p>对话式求职助手</p>
+          <h2>JobPilot <em>→</em></h2>
+          <p>对话式求职助手 · 本地 V1</p>
           <small>Python　FastAPI　LangGraph</small></a
         ><a href="#ai-chat-app"
           ><span class="tile ai-chat-app"></span>
-          <h2>AI Chat App <em>↗</em></h2>
-          <p>跨平台 AI 产品开发实践</p>
+          <h2>AI Chat App <em>→</em></h2>
+          <p>跨平台 AI 产品开发实习</p>
           <small>Ionic　Vue 3　TypeScript</small></a
         ><a href="#galilieo-portfolio"
           ><span class="tile galilieo-portfolio"></span>
-          <h2>Galilieo Atlas <em>↗</em></h2>
+          <h2>Galilieo Atlas <em>→</em></h2>
           <p>个人项目与开发笔记站点</p>
           <small>Astro　TypeScript　Markdown / MDX</small></a
         >
@@ -175,7 +179,7 @@
       <a class="pick" href="#ai-native-builder"
         ><div class="whale"></div>
         <div>
-          <small><em>☆ 精选文章</em>　个人随笔　2026.12.30</small>
+          <small><em>精选文章</em>　个人随笔　<time>2026.12.30</time></small>
           <h2>AI-Native Builder：当项目可以自己跑，我想把时间留给谁</h2>
           <p>
             从让云端 Agent
@@ -191,6 +195,7 @@
             ><button id="tags" aria-pressed="false">标签</button>
           </div>
           <div id="choices"></div>
+          <select id="tagChoice" aria-label="按标签筛选"></select>
           <a href="#articles" class="allDates">按年月归档 →</a>
         </aside>
         <section>
@@ -199,6 +204,11 @@
             <button id="sortBlog">最新在前 ↓</button>
           </div>
           <div id="found"></div>
+          <div id="empty" hidden>
+            <p></p>
+            <button id="clearAll"></button>
+          </div>
+          <span id="blogCount" class="sr-only" role="status"></span>
         </section>
       </div>
     </main>
@@ -212,7 +222,7 @@
             <img src="../../src/assets/images/profile/galilieo-avatar.webp" alt="" />
             <div>
               <h2>Galilieo<em>.</em></h2>
-              <b>软件工程学生　 /　 AI 应用全栈实习生</b>
+              <b>软件工程学生<span>AI 应用全栈实习生</span></b>
             </div>
           </div>
           <p>
@@ -312,8 +322,7 @@
           </div>
           <ul>
             <li>
-              使用 React 和 FastAPI
-              开发企业内部风险管理应用，负责前端页面、后端接口和采购系统的只读数据集成。
+              用 React 和 FastAPI 开发内部风险管理应用，负责页面、接口和采购数据的只读接入。
             </li>
           </ul>
           <div class="cv-row">
@@ -4370,34 +4379,37 @@ fine_treasures -> fine_treasure_mosaic
         <div>
           <div class="eyebrow">个人项目　/　2026.05 起 <span class="live">已上线</span></div>
           <h1>心屿<i>Heart Island</i></h1>
-          <p class="lead">一个记录情绪、匿名交流的地方</p>
+          <p class="lead">写完心情，就可以离开</p>
           <p class="intro">
-            写下今天的心情，收到一句 AI 回复。想和人聊聊时，也可以去社区匿名分享自己的故事。
+            心屿用来记录情绪、匿名交流。我把 AI 回复移到后台，让用户保存心情后不用等。
           </p>
+          <div class="benchmark">
+            保存接口响应时间 P50 <strong>1.32 s → 6 ms</strong>
+            <small>本地单并发测试，模拟上游耗时 1.3 秒</small>
+          </div>
           <div class="actions">
             <a class="primary" target="_blank" href="https://heart-island.cn">访问心屿 ↗</a
-            ><a href="#log">阅读开发日志 →</a>
+            ><a href="#save-flow">查看保存流程 ↓</a>
           </div>
         </div>
         <figure id="gallery">
           <button aria-label="放大查看心屿界面" id="openView">
-            <img id="sample-light" src="media/sample-light.webp" alt="心屿的心情记录与月历" /><img
-              id="sample-dark"
-              hidden
-              src="media/sample-dark.webp"
-              alt="夜间的心情记录与月历"
-            />
-            <img
-              id="detail-light"
-              hidden
-              src="media/detail-light.webp"
-              alt="心情记录详情与小芽的回复"
-            /><img
-              id="detail-dark"
-              hidden
-              src="media/detail-dark.webp"
-              alt="夜间心情记录详情与小芽的回复"
-            />
+            <picture>
+              <source media="(max-width: 640px)" srcset="media/phone-sample-light.webp" />
+              <img id="sample-light" src="media/sample-light.webp" alt="心屿的心情记录界面" />
+            </picture>
+            <picture>
+              <source media="(max-width: 640px)" srcset="media/phone-sample-dark.webp" />
+              <img id="sample-dark" hidden src="media/sample-dark.webp" alt="夜间的心情记录界面" />
+            </picture>
+            <picture>
+              <source media="(max-width: 640px)" srcset="media/phone-detail-light.webp" />
+              <img id="detail-light" hidden src="media/detail-light.webp" alt="心情记录详情与小芽的回复" />
+            </picture>
+            <picture>
+              <source media="(max-width: 640px)" srcset="media/phone-detail-dark.webp" />
+              <img id="detail-dark" hidden src="media/detail-dark.webp" alt="夜间心情记录详情与小芽的回复" />
+            </picture>
             <img
               id="art-light"
               hidden
@@ -4416,10 +4428,10 @@ fine_treasures -> fine_treasure_mosaic
               ><button data-view="detail" aria-pressed="false">记录详情</button
               ><button data-view="art" aria-pressed="false">项目插画</button>
             </div>
-            <button id="expand">示例数据 · 放大 ↗</button>
+            <button id="expand">示例数据 · 查看全图</button>
           </figcaption>
         </figure>
-        <dialog id="zoom">
+        <dialog id="zoom" aria-labelledby="zoomLabel">
           <section>
             <span id="zoomLabel"></span><button id="swapDevice"></button
             ><button id="closeZoom">关闭 ×</button>
@@ -4443,8 +4455,8 @@ fine_treasures -> fine_treasure_mosaic
       </dl>
       <div class="case">
         <div>
-          <section class="chapter">
-            <h2><span class="label">01</span>写完心情，就可以离开</h2>
+          <section class="chapter" id="save-flow">
+            <h2><span class="label">01</span>先保存，再生成回复</h2>
             <p>早期版本里，用户只写了一句话，点下保存后却要等 AI 写完整段回复才能离开。</p>
             <p>
               后来我把保存和回复拆开。保存时，Java
@@ -4515,10 +4527,10 @@ fine_treasures -> fine_treasure_mosaic
         </aside>
       </div>
     </main>
-    <main id="sql" class="read" hidden>
+    <main id="sql" class="read" data-area="blog" hidden>
       <div class="reader">
         <article>
-          <a class="back" href="#project">← 心屿项目</a>
+          <a class="back" href="#blog">← 开发笔记</a>
           <div class="by"><strong>工程笔记</strong> <time>2026.12.30</time></div>
           <h1>两个 Worker 同时取任务，<br />SKIP LOCKED 管到哪一步</h1>
           <div class="byline">
@@ -4526,11 +4538,14 @@ fine_treasures -> fine_treasure_mosaic
               >MySQL　·　并发　·　任务队列</span
             >
           </div>
-          <details class="mobile">
-            <summary>文章目录</summary>
-            <a href="#sql1">在两个会话里试一次</a><a href="#sql2">如果 41 号任务跑了两次</a
-            ><a href="#sql3">什么时候可以重试</a>
-          </details>
+          <div class="mobile reading-links">
+            <details>
+              <summary>文章目录</summary>
+              <a href="#sql1">在两个会话里试一次</a><a href="#sql2">如果 41 号任务跑了两次</a
+              ><a href="#sql3">什么时候可以重试</a>
+            </details>
+            <a href="#project">关联项目 · 心屿 →</a>
+          </div>
           <div class="text">
             <p>
               一张表里有两条待执行的报表任务，编号 41 和 42。两个 Worker
@@ -4616,7 +4631,7 @@ fine_treasures -> fine_treasure_mosaic
             </p>
           </div>
           <div class="finish">
-            <a href="#project">← 查看心屿项目</a
+            <a href="#blog">← 开发笔记</a
             ><a target="_blank" href="https://galilieo.cn/notes/mysql-skip-locked-worker/"
               >阅读原文 ↗</a
             >
@@ -4635,17 +4650,17 @@ fine_treasures -> fine_treasure_mosaic
             <a href="#sql1">在两个会话里试一次</a><a href="#sql2">如果 41 号任务跑了两次</a
             ><a href="#sql3">什么时候可以重试</a>
             <div class="linked">
-              <small>关联项目</small><a href="#project"><b>心屿</b>　情绪记录与匿名互助 ↗</a>
+              <small>关联项目</small><a href="#project"><b>心屿</b>　情绪记录与匿名互助 →</a>
             </div>
             <button class="top">回到顶部 ↑</button>
           </div>
         </aside>
       </div>
     </main>
-    <main id="log" class="read" hidden>
+    <main id="log" class="read" data-area="blog" hidden>
       <div class="reader">
         <article>
-          <a class="back" href="#project">← 心屿项目</a>
+          <a class="back" href="#blog">← 开发笔记</a>
           <div class="by"><strong>项目日志</strong> <time>2026.07.10</time></div>
           <h1>心屿为什么需要多轮对话<br />和轻量长期记忆</h1>
           <div class="byline">
@@ -4653,10 +4668,13 @@ fine_treasures -> fine_treasure_mosaic
               >AI 应用　·　多轮对话</span
             >
           </div>
-          <details class="mobile">
-            <summary>文章目录</summary>
-            <a href="#log1">项目背景</a><a href="#log2">当前能力</a><a href="#log3">正在开发</a>
-          </details>
+          <div class="mobile reading-links">
+            <details>
+              <summary>文章目录</summary>
+              <a href="#log1">项目背景</a><a href="#log2">当前能力</a><a href="#log3">正在开发</a>
+            </details>
+            <a href="#project">关联项目 · 心屿 →</a>
+          </div>
           <div class="text">
             <h2 id="log1">项目背景</h2>
             <p>
@@ -4678,7 +4696,7 @@ fine_treasures -> fine_treasure_mosaic
             </ul>
           </div>
           <div class="finish">
-            <a href="#project">← 查看心屿项目</a
+            <a href="#blog">← 开发笔记</a
             ><a target="_blank" href="https://galilieo.cn/notes/heart-island-multi-turn-memory/"
               >阅读原文 ↗</a
             >
@@ -4697,7 +4715,7 @@ fine_treasures -> fine_treasure_mosaic
             </div>
             <a href="#log1">项目背景</a><a href="#log2">当前能力</a><a href="#log3">正在开发</a>
             <div class="linked">
-              <small>关联项目</small><a href="#project"><b>心屿</b>　情绪记录与匿名互助 ↗</a>
+              <small>关联项目</small><a href="#project"><b>心屿</b>　情绪记录与匿名互助 →</a>
             </div>
             <button class="top">回到顶部 ↑</button>
           </div>
