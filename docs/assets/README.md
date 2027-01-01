@@ -2,6 +2,8 @@
 
 本目录只保存 Galilieo Atlas 的设计研究、对照和验收材料。它们不是生产页面资源，`src/` 不得导入这里的文件。
 
+[作品集改版高保真原型图](portfolio-v2/README.md)收录新一轮整站设计和导航对比。
+
 ## Galilieo 原型
 
 - `homepage-day-reference.png`

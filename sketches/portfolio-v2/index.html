@@ -1,0 +1,4767 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>首页 · Galilieo Atlas</title>
+    <link rel="stylesheet" href="prototype.css" />
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a class="brand" href="#home"
+          ><img src="../../src/assets/images/profile/galilieo-avatar.webp" alt="" />Galilieo
+          Atlas</a
+        >
+        <div class="headlinks">
+          <a href="#home">首页</a><a href="#works">项目</a><a href="#blog">博客</a
+          ><a href="#personal">归档</a>
+          <div class="about-pair">
+            <a href="#about">关于</a
+            ><button
+              id="drop"
+              aria-label="展开关于子目录"
+              aria-expanded="false"
+              aria-controls="submenu"
+            >
+              <svg width="12" height="9" viewBox="0 0 12 9" aria-hidden="true">
+                <path d="m2 2.5 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" />
+              </svg>
+            </button>
+            <div id="submenu" hidden>
+              <a href="#about">关于我</a><a href="#about/resume">我的简历</a>
+            </div>
+          </div>
+        </div>
+        <div class="headtools">
+          <a
+            href="mailto:jiangdavis021@gmail.com"
+            aria-label="发送邮件"
+            title="jiangdavis021@gmail.com"
+            ><svg
+              aria-hidden="true"
+              width="21"
+              height="21"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+            >
+              <rect x="2" y="5" width="20" height="14" rx="2.5" />
+              <path d="m3 7 9 6 9-6" /></svg></a
+          ><button id="theme" aria-label="切换明暗主题">☼</button>
+        </div>
+      </nav>
+    </header>
+    <div id="progress"></div>
+    <noscript
+      ><style>
+        body > main:not(#home),
+        header,
+        footer,
+        .picks,
+        .social {
+          display: none !important;
+        }
+      </style>
+      <p style="width: 88%; margin: 24px auto">
+        交互原型需要 JavaScript。可直接查看
+        <a href="../../docs/assets/portfolio-v2/home-desktop.webp">首页</a>、<a
+          href="../../docs/assets/portfolio-v2/about-desktop.webp"
+          >关于我</a
+        >
+        和 <a href="../../docs/assets/portfolio-v2/resume-desktop.webp">简历</a> 的静态图。
+      </p></noscript
+    >
+    <main id="home">
+      <section class="welcome">
+        <div class="coast"></div>
+        <div>
+          <h1><span>你好，我是</span>Galilieo<span class="dot">.</span></h1>
+          <strong>AI 应用与全栈开发 <i> / </i> 软件工程学生</strong>
+          <p>正在做心屿和 JobPilot，关注 Agent 工程与后端开发。</p>
+          <div class="social">
+            <a href="https://github.com/Galilieo" target="_blank">GitHub ↗</a
+            ><a href="mailto:jiangdavis021@gmail.com">Email ↗</a><a href="#about">关于我 →</a>
+          </div>
+        </div>
+      </section>
+      <div class="picks">
+        <section>
+          <div class="cap">
+            <h2>精选项目</h2>
+            <a href="#works">全部项目 →</a>
+          </div>
+          <a class="firstwork" href="#project"
+            ><div class="pair">
+              <div class="dusk"></div>
+              <div class="tinyUI"></div>
+            </div>
+            <h3>心屿 <i>Heart Island</i> <em>↗</em></h3>
+            <p>AI 情绪记录与匿名互助社区</p></a
+          >
+          <a class="mini" href="#jobpilot"
+            ><span class="tile jobpilot"></span>
+            <div>
+              <b>JobPilot</b>
+              <p>根据真实经历起草简历的求职助手</p>
+            </div>
+            <em>↗</em></a
+          >
+          <a class="mini" href="#ai-chat-app"
+            ><span class="tile ai-chat-app"></span>
+            <div>
+              <b>AI Chat App</b>
+              <p>跨平台 AI 产品开发实习</p>
+            </div>
+            <em>↗</em></a
+          >
+        </section>
+        <section>
+          <div class="cap">
+            <h2>精选文章</h2>
+            <a href="#blog">全部文章 →</a>
+          </div>
+          <div id="featured"></div>
+        </section>
+      </div>
+    </main>
+    <main id="works" hidden>
+      <div class="cap pagetitle">
+        <h1>项目 <i>Projects</i></h1>
+        <small>个人项目与实习实践</small>
+      </div>
+      <section class="mainwork">
+        <div>
+          <small class="live">个人长期项目　·　已上线</small>
+          <h2>心屿 <i>Heart Island</i></h2>
+          <strong>AI 情绪记录与匿名互助社区</strong>
+          <p>写下心情，保存后由后台生成回复。也可以去社区匿名交流。</p>
+          <small>Spring Boot　Vue 3　Redis</small>
+          <div class="actions">
+            <a href="#project">项目详情 →</a
+            ><a href="https://heart-island.cn" target="_blank">在线体验 ↗</a>
+          </div>
+        </div>
+        <a class="bigUI" href="#project" aria-label="心屿项目详情"
+          ><div class="tinyUI"></div>
+          <small>本地渲染 · 示例数据</small></a
+        >
+      </section>
+      <section class="rest">
+        <a href="#jobpilot"
+          ><span class="tile jobpilot"></span>
+          <h2>JobPilot <em>↗</em></h2>
+          <p>对话式求职助手</p>
+          <small>Python　FastAPI　LangGraph</small></a
+        ><a href="#ai-chat-app"
+          ><span class="tile ai-chat-app"></span>
+          <h2>AI Chat App <em>↗</em></h2>
+          <p>跨平台 AI 产品开发实践</p>
+          <small>Ionic　Vue 3　TypeScript</small></a
+        ><a href="#galilieo-portfolio"
+          ><span class="tile galilieo-portfolio"></span>
+          <h2>Galilieo Atlas <em>↗</em></h2>
+          <p>个人项目与开发笔记站点</p>
+          <small>Astro　TypeScript　Markdown / MDX</small></a
+        >
+      </section>
+    </main>
+    <main id="blog" hidden>
+      <div class="cap pagetitle">
+        <h1>开发笔记 <i>Writing</i></h1>
+        <input id="find" type="search" placeholder="搜索文章或标签" aria-label="搜索文章或标签" />
+      </div>
+      <a class="pick" href="#ai-native-builder"
+        ><div class="whale"></div>
+        <div>
+          <small><em>☆ 精选文章</em>　个人随笔　2026.12.30</small>
+          <h2>AI-Native Builder：当项目可以自己跑，我想把时间留给谁</h2>
+          <p>
+            从让云端 Agent
+            在我离开后继续工作，到重新考虑专精、收入和闲暇。我想给省下来的时间留一个去处。
+          </p>
+          <em>阅读全文 →</em>
+        </div></a
+      >
+      <div class="columns">
+        <aside>
+          <div class="facet">
+            <button id="cats" aria-pressed="true">分类</button
+            ><button id="tags" aria-pressed="false">标签</button>
+          </div>
+          <div id="choices"></div>
+          <a href="#articles" class="allDates">按年月归档 →</a>
+        </aside>
+        <section>
+          <div class="cap">
+            <h2 id="result">最新文章</h2>
+            <button id="sortBlog">最新在前 ↓</button>
+          </div>
+          <div id="found"></div>
+        </section>
+      </div>
+    </main>
+    <main hidden id="about">
+      <div class="aboutintro">
+        <section>
+          <div class="pagetitle">
+            <h1>关于我 <i>About</i></h1>
+          </div>
+          <div class="profile">
+            <img src="../../src/assets/images/profile/galilieo-avatar.webp" alt="" />
+            <div>
+              <h2>Galilieo<em>.</em></h2>
+              <b>软件工程学生　 /　 AI 应用全栈实习生</b>
+            </div>
+          </div>
+          <p>
+            你好，我是 Galilieo，软件工程大三在读。最近在实习里用 React 和 FastAPI
+            开发企业内部应用。
+          </p>
+          <p>
+            课余我在维护 <a href="#project">心屿</a>，也做了一个求职助手
+            <a href="#jobpilot">JobPilot</a
+            >。写代码时遇到的问题，我喜欢拆成一个能复现的小例子，再整理成笔记。
+          </p>
+          <div class="social">
+            <a class="cv-link" href="#about/resume"
+              ><svg
+                width="16"
+                height="18"
+                viewBox="0 0 18 20"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.4"
+                aria-hidden="true"
+              >
+                <path d="M2 1.5h9l5 5v12H2zM11 2v5h5M5 10h8M5 14h6" /></svg
+              >我的简历 →</a
+            ><a href="https://github.com/Galilieo" target="_blank" rel="noopener">GitHub ↗</a
+            ><a href="mailto:jiangdavis021@gmail.com">Email ↗</a>
+          </div>
+        </section>
+        <div class="window" role="img" aria-label="临海窗边的书桌"></div>
+      </div>
+      <div class="notes-below">
+        <section>
+          <h2>最近在研究什么</h2>
+          <a href="#sql"
+            ><div>
+              <strong>两个 Worker 同时取任务</strong>
+              <p>心屿把回复放到后台生成后，我开始琢磨，行锁释放以后怎么防止旧结果写回来？</p>
+            </div>
+            <span>→</span></a
+          >
+          <a href="#jobpilot"
+            ><div>
+              <strong>怎么让简历里的每句话都有出处</strong>
+              <p>
+                在 JobPilot 里，我试着让简历草稿引用已确认的经历，再用离线样本检查它有没有添油加醋。
+              </p>
+            </div>
+            <span>→</span></a
+          >
+        </section>
+        <section>
+          <h2>代码之外</h2>
+          <p>
+            平时喜欢听音乐、看动画。这个网站里有海边的铁道、车窗和书桌，翻到夜间模式还能看到另一片海。
+          </p>
+          <a href="#ai-native-builder"
+            ><div><small>个人随笔</small><strong>当项目可以自己跑，我想把时间留给谁</strong></div>
+            <span>→</span></a
+          >
+          <a href="#personal"
+            ><div><small>个人轨迹</small><strong>看看这些年做过的事</strong></div>
+            <span>→</span></a
+          >
+        </section>
+      </div>
+    </main>
+    <main id="about/resume" class="cvpage" data-area="about" hidden>
+      <div class="cv-tools">
+        <div><a href="#about">关于我</a><span> / </span>我的简历</div>
+        <button id="printCV">打印 / 保存 PDF ↗</button>
+      </div>
+      <article class="cv">
+        <div class="cv-head">
+          <div>
+            <h1>Galilieo<span>.</span></h1>
+            <p>AI 应用开发 · 后端工程</p>
+          </div>
+          <div class="cv-contact">
+            <a href="mailto:jiangdavis021@gmail.com">jiangdavis021@gmail.com</a
+            ><a href="https://github.com/Galilieo" target="_blank" rel="noopener"
+              >github.com/Galilieo</a
+            ><a href="https://galilieo.cn/" target="_blank" rel="noopener">galilieo.cn</a>
+          </div>
+        </div>
+        <section>
+          <h2>教育背景</h2>
+          <div class="cv-row">
+            <h3>软件工程 <span>大三在读</span></h3>
+            <time>2024.09 — 至今</time>
+          </div>
+        </section>
+        <section>
+          <h2>实习经历</h2>
+          <div class="cv-row">
+            <h3>AI 应用开发实习 <span>全栈方向</span></h3>
+            <time>2026.12 — 至今</time>
+          </div>
+          <ul>
+            <li>
+              使用 React 和 FastAPI
+              开发企业内部风险管理应用，负责前端页面、后端接口和采购系统的只读数据集成。
+            </li>
+          </ul>
+          <div class="cv-row">
+            <h3>跨平台 AI 产品开发实习 <span>前端与移动端</span></h3>
+            <time>2026.06 — 2026.09</time>
+          </div>
+          <ul>
+            <li>
+              将移动端图片与视频生成流程迁移到 Vue 3 Web
+              页面，处理任务轮询、媒体预览和跨页面草稿恢复。
+            </li>
+            <li>
+              在 iPhone 真机上定位 Ionic
+              缓存页侧滑返回时的首帧闪黑，调整转场前的页面定位并验证修复。<a href="#ai-chat-app"
+                >查看案例 →</a
+              >
+            </li>
+          </ul>
+        </section>
+        <section>
+          <h2>项目经历</h2>
+          <div class="cv-row">
+            <h3>心屿 <span>AI 情绪记录与匿名互助社区</span></h3>
+            <time>2026.05 起</time>
+          </div>
+          <ul>
+            <li>
+              将心情保存与模型回复拆开，用 MySQL
+              任务队列异步生成回复，写回前校验内容版本和尝试次数。
+            </li>
+            <li>
+              本地单并发测试中，模拟上游耗时 1.3 秒，保存接口的中位响应时间从 1.32 秒降至 6 毫秒。<a
+                href="#project"
+                >查看项目 →</a
+              >
+            </li>
+          </ul>
+          <div class="cv-row">
+            <h3>JobPilot <span>对话式求职助手</span></h3>
+            <time>2026.11 起</time>
+          </div>
+          <ul>
+            <li>
+              根据岗位要求检索已确认的经历，生成可追溯的简历草稿。在 25
+              对合成测试样本上，引入引用约束和事实校验后，无依据陈述从 230 条中的 31 条降至 242
+              条中的 0 条。
+            </li>
+            <li>
+              用 LangGraph 在正式写入前暂停任务，通过 PostgreSQL
+              保存执行状态，等待用户确认后再继续。<a href="#jobpilot">查看项目 →</a>
+            </li>
+          </ul>
+        </section>
+        <section>
+          <h2>技术栈</h2>
+          <p>
+            Java、Spring Boot、Python、FastAPI、MySQL、Redis、PostgreSQL、Vue 3、React、LangGraph
+          </p>
+        </section>
+      </article>
+      <div class="cv-bottom"><a href="#about">← 返回关于我</a><a href="#works">全部项目 →</a></div>
+    </main>
+    <main hidden id="yearbook"></main>
+    <main id="jobpilot" class="read" data-area="works" hidden>
+      <div class="reader">
+        <article>
+          <a class="back" href="#works">← 全部项目</a>
+          <div class="by"><strong>个人项目</strong>2026.11　本地 V1</div>
+          <h1>JobPilot</h1>
+          <div class="byline">
+            AI 应用开发 / 全栈<span>Python · FastAPI · LangGraph · PostgreSQL</span>
+          </div>
+          <details class="mobile">
+            <summary>目录</summary>
+            <a href="#jobpilot--1">为什么做</a><a href="#jobpilot--2">关键设计与验证边界</a
+            ><a href="#jobpilot--3">当前状态</a>
+          </details>
+          <div class="text">
+            <h2 id="jobpilot--1">为什么做</h2>
+            <p>
+              针对不同岗位改简历时，最容易出的问题是把没做过的细节顺手写进去，或者回头找不到某条陈述的依据。JobPilot
+              把岗位描述、已确认的个人经历和简历草稿放在同一条对话流程里，尽量让改写后的每一条表述都能追回原始依据。
+            </p>
+            <h2 id="jobpilot--2">关键设计与验证边界</h2>
+            <h3>1. 事实库与三层事实校验</h3>
+            <p>
+              生成简历草稿前先检索用户确认过的经历，证据不足的地方保留给用户补充。在 25
+              对密封合成测试集上，直接改写的无依据陈述率为
+              <code>31/230</code>（13.5%），引入引用约束与完整校验流程后为 <code>0/242</code>；在
+              150 句对抗检查中，单用 L1 拦截率为 14%，L1+L2 为 70%，三层叠加为
+              <code>77/77</code>（100%），同时有 <code>7/73</code>（9.6%）的误报。
+            </p>
+            <p>
+              需要说明的是，自然样本的 25 对测试集不足以单独量化 L2/L3 相对 L1
+              的边际增益，因此这里只报告合成与对抗集结果。
+            </p>
+            <h3>2. 30 个工具与 <code>interrupt()</code> 人工确认</h3>
+            <p>
+              Agent 接入 30 个工具，按职责分为
+              <code>read(9)</code
+              >、<code>generate(4)</code>、<code>write(12)</code>、<code>record(4)</code>、<code>ask(1)</code>。查询和草稿生成可以直接执行；涉及正式写入的操作由
+              LangGraph <code>interrupt()</code> 暂停流程，并借助 PostgreSQL
+              <code>AsyncPostgresSaver</code
+              >（<code>jobpilot_checkpoint</code>）持久化状态，等用户确认后再恢复。
+            </p>
+            <p>当前版本的岗位和投递删除操作属于不可逆删除，暂未做回收站或软删除。</p>
+            <h3>3. 自建 LLM 网关与 Prompt Cache 第一阶段</h3>
+            <p>
+              模型调用统一走自建网关，采用三阶段短事务避免长时间占用数据库连接；响应返回前未知用量时，先按
+              UTF-8 字节数做预扣，结算后再修正。
+            </p>
+            <p>
+              完成 Prompt Cache 第一阶段前缀稳定化后，对话 Agent 缓存命中率从 42.66% 升至
+              90.28%，全系统命中率 87.62%，输入成本下降 67.8%，总成本下降 43.1%。第二阶段优化暂缓。
+            </p>
+            <h3>4. 跨会话检索与密封评测集</h3>
+            <p>
+              使用本地 <code>BGE-M3</code> 与 <code>pgvector</code> 做跨会话历史检索，目前
+              <code>Recall@5</code> 为 70.0%、<code>Hit@5</code> 为 91.7%；对比过 RRF
+              融合排序，因未达到预设阈值而没有启用。
+            </p>
+            <p>评测侧维护 8 项 SHA-256 密封评测集，用来防止回归。E11 上下文压缩评测尚未完成。</p>
+            <h2 id="jobpilot--3">当前状态</h2>
+            <p>目前仍是本地 V1，以上指标均来自本地与离线评测集，不包含线上真实用户数据。</p>
+          </div>
+          <div class="finish">
+            <a href="#works">← 全部项目</a><button class="top">回到顶部 ↑</button>
+          </div>
+          <div class="next">
+            <small>相关笔记</small
+            ><a href="#langgraph-approval-replay">只点了一次批准，LangGraph 为什么发了两封邮件 →</a>
+          </div>
+        </article>
+        <aside>
+          <span class="tile cover-slot jobpilot"></span>
+          <div class="rail">
+            <div class="tools">
+              <strong>项目目录</strong
+              ><button class="type" aria-label="放大正文" aria-pressed="false">A＋</button>
+            </div>
+            <a href="#jobpilot--1">为什么做</a><a href="#jobpilot--2">关键设计与验证边界</a
+            ><a href="#jobpilot--3">当前状态</a>
+            <div class="linked">
+              <small>相关笔记</small
+              ><a href="#langgraph-approval-replay"
+                >只点了一次批准，LangGraph 为什么发了两封邮件 →</a
+              >
+            </div>
+            <button class="top">回到顶部 ↑</button>
+          </div>
+        </aside>
+      </div>
+    </main>
+    <main id="ai-chat-app" class="read" data-area="works" hidden>
+      <div class="reader">
+        <article>
+          <a class="back" href="#works">← 全部项目</a>
+          <div class="by"><strong>实习项目 · 公开脱敏案例</strong>2026.06　实习已结束</div>
+          <h1>AI Chat App</h1>
+          <div class="byline">
+            跨端与前端开发实习<span>Ionic · Vue 3 · TypeScript · JavaScript</span>
+          </div>
+          <details class="mobile">
+            <summary>目录</summary>
+            <a href="#ai-chat-app--1">公开范围</a><a href="#ai-chat-app--2">项目概览</a
+            ><a href="#ai-chat-app--3">工作范围</a><a href="#ai-chat-app--4">代表性案例</a
+            ><a href="#ai-chat-app--5">形成的方法</a><a href="#ai-chat-app--6">相关笔记</a>
+          </details>
+          <div class="text">
+            <h2 id="ai-chat-app--1">公开范围</h2>
+            <p>
+              这是一项非公开商业项目。以下内容只整理我个人参与的工作类型、已经确认的工程判断和验证边界，不公开公司名称、源码、接口、业务数据、内部截图、分支信息或未发布规划。
+            </p>
+            <p><code>private: true</code> 在本站只表示源码与产品细节不公开，不是页面访问控制。</p>
+            <h2 id="ai-chat-app--2">项目概览</h2>
+            <p>
+              2026 年 6 月至 9 月，我参与一款跨平台 AI
+              产品的前端与移动端开发。工作从页面维护和真机问题排查，逐步扩展到媒体生成、聊天语音、跨路由草稿恢复、Ionic
+              缓存页面生命周期、配置缓存、多语言与交付检查。
+            </p>
+            <p>
+              这段经历让我面对的通常不是一个孤立组件，而是一条跨页面、跨平台或跨异步阶段的链路。很多问题只有先确认状态由谁持有、页面何时真正可见、请求和结果如何关联，才适合开始改代码。
+            </p>
+            <h2 id="ai-chat-app--3">工作范围</h2>
+            <ul>
+              <li>维护 Ionic、Vue 3 与 Capacitor 组成的 Android / iOS 混合应用；</li>
+              <li>将移动端已有的 AI 图片、视频业务规则迁移到 Vue Web 页面；</li>
+              <li>处理异步生成任务、媒体预览、历史记录和提示词复用；</li>
+              <li>处理缓存页面、系统返回手势、跨路由草稿和移动端 App 生命周期；</li>
+              <li>完成响应式、多语言、生产构建、定向测试与 Git 范围检查。</li>
+            </ul>
+            <h2 id="ai-chat-app--4">代表性案例</h2>
+            <h3>01 / 跨端迁移：复用业务规则，而不是复制原生页面</h3>
+            <p>
+              <strong>问题。</strong> 移动端已有图片与视频生成能力，但原实现依赖 Ionic、Capacitor
+              和原生插件，Web 项目使用 Vue 3、Vue Router、Pinia、Vue CLI 与
+              Webpack，无法直接复制页面与生命周期代码。
+            </p>
+            <p>
+              <strong>判断。</strong>
+              可以迁移的是配置、模板、参考图、任务状态和结果复用等业务规则；原生保存、分享、Bridge
+              与 Ionic 生命周期不属于 Web
+              端能力。图片和视频的配置、参考图数量、请求参数、并发数量与预览方式也不同，不适合强行共用一套表单状态。
+            </p>
+            <p>
+              <strong>行动。</strong> 在 Web
+              端建立统一入口以及图片、视频和历史页面，接入参考图、提示词辅助、模板选择、任务创建与轮询、结果预览、历史查看和提示词复用。共享通用编辑与预览组件，同时让图片和视频工作区分别维护各自的表单和任务边界。
+            </p>
+            <p>
+              <strong>结果与边界。</strong>
+              页面结构、定向检查、生产构建、多语言预渲染和响应式调整已完成。完整图片与视频生成、动态价格、余额不足和不同浏览器媒体行为仍需要真实账号与后端环境继续联调，因此没有把“构建通过”写成完整业务链路已经验证。
+            </p>
+            <h3>02 / 异步任务：生成过程不是一个组件内的 Loading</h3>
+            <p>
+              <strong>问题。</strong>
+              图片和视频生成都需要经历“提交参数—创建任务—持续查询状态—取得媒体结果”。如果只在组件里保存一个
+              <code>loading</code>，页面隐藏、网络中断、用户切换或旧响应晚到时，任务状态很容易失真。
+            </p>
+            <p>
+              <strong>判断。</strong>
+              任务状态需要独立于单个按钮，统一处理创建、轮询、失败、恢复和清理；旧页面实例和旧请求不能覆盖用户当前看到的任务。
+            </p>
+            <p>
+              <strong>行动。</strong>
+              将任务创建与状态查询集中管理，区分生成失败和轮询中断，处理页面隐藏后的暂停、恢复后的继续查询、用户切换后的清理，以及旧请求响应丢弃。生成结果再交给图片缩放、视频预览和历史记录处理。
+            </p>
+            <p>
+              <strong>结果与边界。</strong>
+              页面已能稳定表达等待、失败、中断和完成等不同状态，代码通过构建与定向检查。长时间任务、服务异常和轮询恢复仍保留为真实环境验证项。
+            </p>
+            <h3>03 / 跨路由状态：返回后恢复的是同一份草稿</h3>
+            <p>
+              <strong>问题。</strong> 用户从角色创建页进入 AI
+              图片页时，原页面没有持续挂载；直接跳转会丢失名称、标签和文案，返回后也可能把旧结果写入新的草稿。
+            </p>
+            <p>
+              <strong>判断。</strong>
+              不能用全局长期状态粗暴保存所有表单，也不能假设返回时原组件仍在。草稿需要按用户隔离，并用一次性令牌确认“返回结果”和“当前草稿”确实属于同一次流程。
+            </p>
+            <p>
+              <strong>行动。</strong>
+              离开前保存角色草稿并生成一次性令牌；图片生成完成后保存用户选中的结果；返回时同时校验用户与令牌，再恢复原表单，并把图片回填到对应封面与头像位置。
+            </p>
+            <p>
+              <strong>结果与边界。</strong>
+              跨路由恢复、用户隔离和旧结果保护已完成代码与构建验证。图片回填后的最终角色创建仍需要真实后端链路继续确认。
+            </p>
+            <h3>04 / Ionic 缓存页：首帧问题要找到真正参与转场的页面</h3>
+            <p>
+              <strong>问题。</strong> 在 iOS
+              边缘侧滑返回时，缓存的内容页第一帧会短暂出现卡片拼接和头部闪黑；媒体预览返回后，提示词已经回填，页面却仍停留在之前的滚动位置。
+            </p>
+            <p>
+              <strong>判断。</strong> Ionic 中仍留在 DOM 的页面不等于已经可见，路由 watcher
+              也可能晚于系统交互式返回的首个可见帧。真正参与返回动画的是外层路由页面，而不是视觉上最终出现的叶子组件。
+            </p>
+            <p>
+              <strong>行动。</strong> 将媒体页收敛为真实 Router
+              返回栈；等待缓存页面移除隐藏状态后再瞬时定位；通过真实 DOM
+              祖先链找到进入转场的外层页面，在框架开始交互式返回前同步校准内容，并让头部只读取一份页面模式状态。
+            </p>
+            <p>
+              <strong>结果与边界。</strong> 相关场景通过生产构建、运行态探针、独立只读检查和 iPhone
+              真机验证。后续整体回归仍需留意取消侧滑、快速往返和 Android WebView 差异。
+            </p>
+            <h3>05 / 聊天语音：会话权限、消息资格和播放生命周期是三层边界</h3>
+            <p>
+              <strong>问题。</strong>
+              一个语音按钮同时受到会话是否开放、消息是否存在可朗读对白、签名与购买限制、音频缓存以及
+              App 进入后台等因素影响。把这些判断都放在按钮显示条件里，会留下绕过 UI
+              的无效请求和后台继续播放等问题。
+            </p>
+            <p>
+              <strong>判断。</strong>
+              会话开关决定功能是否开放；消息内容规则决定当前消息是否展示入口；请求层仍要校验消息、文本和重复操作。角色稳定标识、业务消息标识和音频元素的运行时身份也不能互相替代。
+            </p>
+            <p>
+              <strong>行动。</strong>
+              严格读取会话级开关，提取对白并把旁白作为语境；纯旁白隐藏入口，流式文本完成后再估算时长；购买动作复用既有弹窗；播放器使用真实音频元素处理互斥，并通过
+              Capacitor App 生命周期在切后台或锁屏时停止播放。
+            </p>
+            <p>
+              <strong>结果与边界。</strong> 定向测试、生产构建和 iOS
+              真机场景验证通过，包括对白识别、开场消息、播放互斥和后台中断。不同系统版本、签名过期和真实付费限制账号仍需继续回归。
+            </p>
+            <h3>06 / 配置与权益：静态模板、动态额度和用户余额不能混在一起</h3>
+            <p>
+              <strong>问题。</strong>
+              页面反复切换时会重复加载模板配置；生成后的动态额度可能被延迟响应覆盖。签到与订阅页面中，“是否为会员”和“属于哪个会员档位”也曾被混成一个布尔判断。
+            </p>
+            <p>
+              <strong>判断。</strong>
+              静态模板适合会话复用，动态额度需要生成后校准；缓存必须按用户、语言和页面隔离。权益显示应先确认权威数据源，再由多个入口共同消费同一套规则。
+            </p>
+            <p>
+              <strong>行动。</strong> 减少没有业务职责的嵌套路由容器；用 Promise
+              复用进行中的配置请求；只允许动态额度字段后台更新，并保护已经发生的本地扣减。同时把会员商品与每日权益的映射集中维护，避免多个页面分别写死数值。
+            </p>
+            <p>
+              <strong>结果与边界。</strong>
+              生产构建、缓存边界与资源引用检查已完成。最终奖励仍应以后端实际返回为权威来源；多会员状态和双平台真机矩阵保留为后续验证项。
+            </p>
+            <h2 id="ai-chat-app--5">形成的方法</h2>
+            <ol>
+              <li>
+                <strong>先画链路。</strong> AI
+                媒体问题按“输入—请求—任务—状态—结果—展示”逐层确认，不从最后一张错误图片直接猜前端根因。
+              </li>
+              <li>
+                <strong>先找状态所有者。</strong>
+                页面缓存、跨路由草稿、会话开关和播放器互斥分别由不同层负责，不能用一个全局布尔值替代。
+              </li>
+              <li>
+                <strong>区分业务身份与运行时身份。</strong>
+                角色、消息、任务和音频元素服务于不同生命周期，缺少其中一种标识时不能拿另一种勉强代替。
+              </li>
+              <li>
+                <strong>迁移规则，不复制平台实现。</strong> 跨端迁移保留业务语义，同时让
+                Web、Android 与 iOS 使用各自稳定的能力。
+              </li>
+              <li>
+                <strong>验证结果分层记录。</strong>
+                构建、定向测试、运行态探针和真机验证分别证明不同事情；未覆盖场景单独列出。
+              </li>
+            </ol>
+            <h2 id="ai-chat-app--6">相关笔记</h2>
+            <ul>
+              <li>
+                <a href="#ai-media-task-evidence-chain"
+                  >AI 图片与视频任务异常时，怎样建立一条完整证据链</a
+                >
+              </li>
+              <li>
+                <a href="#ionic-cached-tabs-scroll-container"
+                  >Ionic 缓存 Tab 中，怎样找到当前真正的滚动容器</a
+                >
+              </li>
+              <li>
+                <a href="#ionic-capacitor-platform-back"
+                  >Ionic + Capacitor 项目中，Android 和 iOS 的返回行为有什么区别</a
+                >
+              </li>
+              <li>
+                <a href="#internship-notes-for-resume"
+                  >如何整理一次实习问题，让它以后能写进简历和面试</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div class="finish">
+            <a href="#works">← 全部项目</a><button class="top">回到顶部 ↑</button>
+          </div>
+          <div class="next">
+            <small>相关笔记</small
+            ><a href="#first-internship-collaboration"
+              >进入第一份开发实习后，我对真实项目协作的理解 →</a
+            >
+          </div>
+        </article>
+        <aside>
+          <span class="tile cover-slot ai-chat-app"></span>
+          <div class="rail">
+            <div class="tools">
+              <strong>项目目录</strong
+              ><button class="type" aria-label="放大正文" aria-pressed="false">A＋</button>
+            </div>
+            <a href="#ai-chat-app--1">公开范围</a><a href="#ai-chat-app--2">项目概览</a
+            ><a href="#ai-chat-app--3">工作范围</a><a href="#ai-chat-app--4">代表性案例</a
+            ><a href="#ai-chat-app--5">形成的方法</a><a href="#ai-chat-app--6">相关笔记</a>
+            <div class="linked">
+              <small>相关笔记</small
+              ><a href="#first-internship-collaboration"
+                >进入第一份开发实习后，我对真实项目协作的理解 →</a
+              >
+            </div>
+            <button class="top">回到顶部 ↑</button>
+          </div>
+        </aside>
+      </div>
+    </main>
+    <main id="galilieo-portfolio" class="read" data-area="works" hidden>
+      <div class="reader">
+        <article>
+          <a class="back" href="#works">← 全部项目</a>
+          <div class="by"><strong>个人网站</strong>2026　持续维护</div>
+          <h1>Galilieo Atlas</h1>
+          <div class="byline">
+            个人站点 / 前端工程<span>Astro · TypeScript · Markdown / MDX · CSS</span>
+          </div>
+          <details class="mobile">
+            <summary>目录</summary>
+            <a href="#galilieo-portfolio--1">为什么维护这个站点</a
+            ><a href="#galilieo-portfolio--2">当前完成度</a
+            ><a href="#galilieo-portfolio--3">近期维护</a>
+          </details>
+          <div class="text">
+            <h2 id="galilieo-portfolio--1">为什么维护这个站点</h2>
+            <p>
+              把零散的实习复盘、项目设计取舍和排障记录收拢到同一个地方，方便自己回查，也对外展示已经核实的工程实践。
+            </p>
+            <h2 id="galilieo-portfolio--2">当前完成度</h2>
+            <p>
+              当前版本已经具备项目与文章详情、归档、RSS、sitemap、双主题、响应式布局、无 JavaScript
+              回退和 Nginx 静态部署说明。
+            </p>
+            <h2 id="galilieo-portfolio--3">近期维护</h2>
+            <p>
+              2026 年 11 月优化了文章首屏和资源加载。文章标题在小屏上更早出现，封面增加了 AVIF 与
+              WebP 支持，自托管字体改为按需加载。发布后检查了公网字体响应，并补齐了 Nginx 的 WOFF2
+              类型映射。
+            </p>
+            <p>
+              这次发布的检查过程整理在<a href="#static-site-release-resource-checks"
+                >《首页已经返回 200，静态站还要验什么》</a
+              >。
+            </p>
+          </div>
+          <div class="finish">
+            <a href="#works">← 全部项目</a><button class="top">回到顶部 ↑</button>
+          </div>
+          <div class="next">
+            <small>相关笔记</small
+            ><a href="#static-site-release-resource-checks">首页已经返回 200，静态站还要验什么 →</a>
+          </div>
+        </article>
+        <aside>
+          <span class="tile cover-slot galilieo-portfolio"></span>
+          <div class="rail">
+            <div class="tools">
+              <strong>项目目录</strong
+              ><button class="type" aria-label="放大正文" aria-pressed="false">A＋</button>
+            </div>
+            <a href="#galilieo-portfolio--1">为什么维护这个站点</a
+            ><a href="#galilieo-portfolio--2">当前完成度</a
+            ><a href="#galilieo-portfolio--3">近期维护</a>
+            <div class="linked">
+              <small>相关笔记</small
+              ><a href="#static-site-release-resource-checks"
+                >首页已经返回 200，静态站还要验什么 →</a
+              >
+            </div>
+            <button class="top">回到顶部 ↑</button>
+          </div>
+        </aside>
+      </div>
+    </main>
+    <main id="ai-native-builder" class="read" data-area="blog" hidden>
+      <div class="reader">
+        <article>
+          <a class="back" href="#blog">← 开发笔记</a>
+          <div class="by"><strong>个人随笔</strong>2026.12.30</div>
+          <h1>AI-Native Builder：当项目可以自己跑，我想把时间留给谁</h1>
+          <div class="byline">
+            <img src="../../src/assets/images/profile/galilieo-avatar.webp" alt="" />Galilieo<span
+              >AI 原生 · 个人发展 · Agent</span
+            >
+          </div>
+          <details class="mobile">
+            <summary>目录</summary>
+            <a href="#ai-native-builder--1">一门要学五年的本事</a
+            ><a href="#ai-native-builder--2">我也不打算把“会用 AI”当成终身职业</a
+            ><a href="#ai-native-builder--3">如果第三年才有回报</a
+            ><a href="#ai-native-builder--4">省下来的四天归谁</a
+            ><a href="#ai-native-builder--5">项目可以继续跑</a>
+          </details>
+          <div class="text">
+            <p>最开始，我只是想让项目在我离开电脑以后也能继续往前走。</p>
+            <p>
+              理想中的流程很简单。我在手机上告诉云端 Agent
+              想改什么。它去读代码、修改、跑检查。有问题就停下来问我，没问题就给我一个能打开的预览。我试一下，再决定要不要合并。
+            </p>
+            <p>
+              后来我发现一个有点好笑的地方。刚想象完这个场景，我就开始琢磨，既然一个项目可以这样跑，同时开三个呢？
+            </p>
+            <p>我差点忘了，我也可以早点收工。</p>
+            <h2 id="ai-native-builder--1">一门要学五年的本事</h2>
+            <p>
+              学软件工程时，我常想，哪门技术值得我花几年时间学深？这个问题背后有个很朴素的愿望。等我花了这么多时间，应该就能靠它吃很久的饭。
+            </p>
+            <p>
+              现在我会把两件事分开想。五年后，亲手做成这件事可能依然很难。可到那时，别人想得到同样的结果，还需要花多大代价？
+            </p>
+            <p>
+              看 xQc 用 AI
+              做游戏时，最打动我的是他很快就能走进自己想象的地图里。地图对一局游戏来说会不会太大？让角色从这一头跑到另一头，心里就有数了。过去为了回答这个很具体的问题，我可能先得去学引擎、找素材、调控制器。也许还没跑上第一圈，兴趣就消耗完了。
+            </p>
+            <p>
+              即便从原型到能交付的游戏还有很长的路，能提早跑上这一圈，对我已经很有吸引力。它让我有机会先接触一件事，再决定愿意为它走多远。
+            </p>
+            <h2 id="ai-native-builder--2">我也不打算把“会用 AI”当成终身职业</h2>
+            <p>
+              写代码交给 AI
+              之后，我很容易觉得自己应该去做架构。再往上，还有需求分析、产品判断、组织协作。可每往上挪一步，我都得问自己一次，凭什么确信这一步永远得由人来做？
+            </p>
+            <p>
+              我现在愿意花时间研究怎么整理上下文、拆任务、让几个 Agent
+              配合。假如下一代工具能把这些事情安排得更好，我希望自己能痛快地删掉那套精心设计的流程。它帮我解决过问题，这段投入就已经有了回报。
+            </p>
+            <p>
+              这也是我喜欢 AI-Native Builder
+              这个称呼的原因。今天我从软件出发。明天如果对机器人感兴趣，我可以先在仿真里试着让机械臂抓起一样东西。也许我会因为它总在某个角度抓不稳，心甘情愿花几个月研究控制理论。也许玩到这里就够了。
+            </p>
+            <p>有一天，连这个称呼都可以放下。</p>
+            <h2 id="ai-native-builder--3">如果第三年才有回报</h2>
+            <p>假设要用接下来三年的大部分晚上和周末钻研一门技术，我会先问自己一个问题。</p>
+            <p><strong>如果第三年市场已经不愿意为这门手艺多付钱，前两年我得到了什么？</strong></p>
+            <p>
+              可能第一年我就靠它找到了一份更好的工作。也可能它没让我多赚一分钱，但我每周都盼着星期六上午，想弄明白上次卡住的地方。两种答案我都喜欢。
+            </p>
+            <p>
+              我会犹豫的是另一种情况。过程让我很痛苦，眼下也用不上，唯一支撑我坚持下去的，是几年后也许能拿到的一份高薪。那份工资还没到手，那些周末却是真的过去了。
+            </p>
+            <h2 id="ai-native-builder--4">省下来的四天归谁</h2>
+            <p>
+              我想取得更好的工作机会，想靠技术进步多赚一点钱。可有一道很简单的算术题，光看技术进步算不出答案。
+            </p>
+            <p>
+              原来五天的工作，现在一天就能做完。我可能因此拿到更高的报酬，可能多出四天自己安排，也可能从此每周都要交五份活，工资照旧。
+            </p>
+            <p>
+              所以除了问“我现在能做多少事”，我也想看看，原来腾不出来的那个晚上，现在能不能由我自己安排。
+            </p>
+            <h2 id="ai-native-builder--5">项目可以继续跑</h2>
+            <p>
+              有时把目光放远一点，想到人工智能将来会走到哪里，想到一个普通人能在其中起多大作用，我反倒有点释然。就算有一天
+              AI 几秒钟就能解开一道困扰我很久的题，我终于想通它的那个下午，依然过得很开心。
+            </p>
+            <p>
+              我还是会追新模型，试新工具，偶尔兴奋得一口气开三个项目。也希望有些晚上，我能关掉电脑，和朋友吃饭，散散步，回去睡个好觉。第二天醒来，再看看昨晚那次构建跑得怎么样。
+            </p>
+            <p><strong>我希望技术进步最终能够让我活得更自由，而不仅仅是让我更有竞争力。</strong></p>
+          </div>
+          <div class="finish">
+            <a href="#blog">← 开发笔记</a><button class="top">回到顶部 ↑</button>
+          </div>
+          <div class="next">
+            <small>继续阅读</small
+            ><a href="#langgraph-approval-replay">只点了一次批准，LangGraph 为什么发了两封邮件 →</a>
+          </div>
+        </article>
+        <aside>
+          <div class="whale cover-slot"></div>
+          <div class="rail">
+            <div class="tools">
+              <strong>文章目录</strong
+              ><button class="type" aria-label="放大正文" aria-pressed="false">A＋</button>
+            </div>
+            <a href="#ai-native-builder--1">一门要学五年的本事</a
+            ><a href="#ai-native-builder--2">我也不打算把“会用 AI”当成终身职业</a
+            ><a href="#ai-native-builder--3">如果第三年才有回报</a
+            ><a href="#ai-native-builder--4">省下来的四天归谁</a
+            ><a href="#ai-native-builder--5">项目可以继续跑</a>
+            <div class="linked">
+              <small>更多内容</small><a href="#articles">按年月查看文章 →</a>
+            </div>
+            <button class="top">回到顶部 ↑</button>
+          </div>
+        </aside>
+      </div>
+    </main>
+    <main id="langgraph-approval-replay" class="read" data-area="blog" hidden>
+      <div class="reader">
+        <article>
+          <a class="back" href="#blog">← 开发笔记</a>
+          <div class="by"><strong>AI 应用学习</strong>2026.12.30</div>
+          <h1>只点了一次批准，LangGraph 为什么发了两封邮件</h1>
+          <div class="byline">
+            <img src="../../src/assets/images/profile/galilieo-avatar.webp" alt="" />Galilieo<span
+              >LangGraph · Agent · 幂等性</span
+            >
+          </div>
+          <details class="mobile">
+            <summary>目录</summary>
+            <a href="#langgraph-approval-replay--1">顺着恢复动作走一遍</a
+            ><a href="#langgraph-approval-replay--2">让等待节点只等一个结果</a
+            ><a href="#langgraph-approval-replay--3">一个容易漏掉的测试</a>
+          </details>
+          <div class="text">
+            <p>
+              假设一个助手可以起草公告。发给全员之前，审核人先收到一封提醒邮件，打开页面点批准。很自然会把逻辑写在同一个节点里。
+            </p>
+            <div class="code">
+              <div><span>PYTHON</span><button class="copy">复制代码</button></div>
+              <pre tabindex="0"><code>def review(state):
+    send_review_email(state["draft_id"])
+    approved = interrupt({"preview": state["preview"]})
+    return {"approved": approved}
+</code></pre>
+            </div>
+            <p>这段示意代码有个陷阱。审核人只点一次批准，也可能收到两封提醒。</p>
+            <h2 id="langgraph-approval-replay--1">顺着恢复动作走一遍</h2>
+            <p>
+              第一次运行，节点发出提醒，执行到
+              <code>interrupt()</code> 时暂停。服务把中断信息交给前端，等待审核。
+            </p>
+            <p>
+              之后，服务使用同一条线程的 <code>thread_id</code>，向图传入
+              <code>Command(resume=True)</code>。LangGraph
+              会从被中断节点的开头重新执行。于是提醒又发了一次。走到对应的
+              <code>interrupt()</code> 调用时，代码才拿到传入的 <code>True</code>。
+            </p>
+            <p>
+              两封邮件的时间差通常能提供线索。如果第二封恰好在批准时出现，可以先查节点执行记录，再看前端有没有重复提交。
+            </p>
+            <h2 id="langgraph-approval-replay--2">让等待节点只等一个结果</h2>
+            <p>下面是拆分后的等待节点。它只展示一个已保存的提案，并接收决定。</p>
+            <div class="code">
+              <div><span>PYTHON</span><button class="copy">复制代码</button></div>
+              <pre tabindex="0"><code>from langgraph.types import interrupt
+
+def await_review(state):
+    decision = interrupt({
+        "proposal_id": state["proposal_id"],
+        "version": state["version"],
+        "preview": state["preview"],
+    })
+    return {"decision": decision}
+</code></pre>
+            </div>
+            <p>
+              前一个节点负责保存提案和提醒任务。给提醒任务设一个唯一键，例如“提案
+              ID、版本、提醒类型”的组合。重跑时复用已有记录。跨请求等待还需要持久化的
+              checkpointer，以及能在恢复请求中找回的线程标识。
+            </p>
+            <p>
+              后一个节点负责执行。它从服务端重新读取审批记录，检查审核人权限、提案版本和当前状态。前端返回的布尔值本身不能充当授权凭证。
+            </p>
+            <h2 id="langgraph-approval-replay--3">一个容易漏掉的测试</h2>
+            <p>
+              先打开第 3
+              版公告的审批页，暂时别点按钮。另开一个窗口，把收件人从测试组改成全员，保存为第 4
+              版。现在回到旧页面点击批准。
+            </p>
+            <p>
+              我希望看到的是第 3 版已经过期，第 4
+              版仍待审核，发送队列里没有全员邮件。可以在同一个数据库事务中按版本和待审状态更新记录，只有更新成功才写入发送任务。
+            </p>
+            <p>
+              最后还有一次故障值得模拟。邮件服务已经接收请求，发送进程却在保存回执前退出。数据库唯一键只能阻止重复建任务。要避免投递两次，还要看邮件服务是否支持幂等键或按请求编号核对投递结果。无法确认时，先把任务留给核对流程。
+            </p>
+            <p>
+              参考
+              <a
+                rel="noopener"
+                target="_blank"
+                href="https://docs.langchain.com/oss/python/langgraph/interrupts"
+                >LangGraph 的中断与恢复文档</a
+              >。
+            </p>
+          </div>
+          <div class="finish">
+            <a href="#blog">← 开发笔记</a><button class="top">回到顶部 ↑</button>
+          </div>
+          <div class="next">
+            <small>继续阅读</small
+            ><a href="#sql">两个 Worker 同时取任务，SKIP LOCKED 管到哪一步 →</a>
+          </div>
+        </article>
+        <aside>
+          <img loading="lazy" alt="" src="../../src/assets/images/covers/scene-crossing.webp" />
+          <div class="rail">
+            <div class="tools">
+              <strong>文章目录</strong
+              ><button class="type" aria-label="放大正文" aria-pressed="false">A＋</button>
+            </div>
+            <a href="#langgraph-approval-replay--1">顺着恢复动作走一遍</a
+            ><a href="#langgraph-approval-replay--2">让等待节点只等一个结果</a
+            ><a href="#langgraph-approval-replay--3">一个容易漏掉的测试</a>
+            <div class="linked">
+              <small>更多内容</small><a href="#articles">按年月查看文章 →</a>
+            </div>
+            <button class="top">回到顶部 ↑</button>
+          </div>
+        </aside>
+      </div>
+    </main>
+    <main id="prompt-cache-prefix" class="read" data-area="blog" hidden>
+      <div class="reader">
+        <article>
+          <a class="back" href="#blog">← 开发笔记</a>
+          <div class="by"><strong>AI 应用学习</strong>2026.12.30</div>
+          <h1>提示词只改了一个时间戳，缓存为什么掉了</h1>
+          <div class="byline">
+            <img src="../../src/assets/images/profile/galilieo-avatar.webp" alt="" />Galilieo<span
+              >Prompt Caching · 大模型 · 性能优化</span
+            >
+          </div>
+          <details class="mobile">
+            <summary>目录</summary>
+            <a href="#prompt-cache-prefix--1">找到第一次分叉</a
+            ><a href="#prompt-cache-prefix--2">做一组能说明问题的对照</a
+            ><a href="#prompt-cache-prefix--3">如果 A 组也没命中</a>
+          </details>
+          <div class="text">
+            <p>
+              假设有一个文档问答助手。两次请求读的是同一份长手册，第二次只换了最后一个问题。按理说，大段手册都能复用。可翻到服务端的用量记录，缓存命中的输入却很少。
+            </p>
+            <p>我会先往请求开头看。那里经常有一行看似无害的文字，告诉模型现在几点了。</p>
+            <h2 id="prompt-cache-prefix--1">找到第一次分叉</h2>
+            <p>下面是两次请求的简化示意。竖线表示内容边界，实际匹配要看模型接收到的 token 序列。</p>
+            <div class="code">
+              <div><span>TEXT</span><button class="copy">复制代码</button></div>
+              <pre tabindex="0"><code>A   规则 | 10:01 | 工具定义 | 手册第 1 至 80 页 | 如何退货？
+B   规则 | 10:02 | 工具定义 | 手册第 1 至 80 页 | 运费谁付？
+</code></pre>
+            </div>
+            <p>
+              对按连续前缀匹配的缓存来说，第二段时间一变，后面那份相同的手册也落在了可复用前缀之外。原因在于处理手册时，模型已经读过前面的时间。同一段文字处在不同上下文里，中间计算结果可能不同。
+            </p>
+            <p>
+              只在确实需要时间时提供它，并把这类动态数据放在合适的靠后位置，可以让两次请求共享更长的开头。
+            </p>
+            <div class="code">
+              <div><span>TEXT</span><button class="copy">复制代码</button></div>
+              <pre tabindex="0"><code>A   规则 | 工具定义 | 手册第 1 至 80 页 | 10:01 | 如何退货？
+B   规则 | 工具定义 | 手册第 1 至 80 页 | 10:02 | 运费谁付？
+</code></pre>
+            </div>
+            <p>
+              这张图表示逻辑顺序。具体 API
+              可能自行排列工具、系统指令和消息。调整时要保留指令的权限层级，尤其别把用户提供的材料塞进系统指令。
+            </p>
+            <h2 id="prompt-cache-prefix--2">做一组能说明问题的对照</h2>
+            <p>
+              选一份超过服务商缓存门槛的公开文档，固定模型版本、工具列表和缓存配置。每组先发一次请求预热，再在有效期内发第二次。若服务需要显式设置缓存断点，先按文档配置好。
+            </p>
+            <table>
+              <thead>
+                <tr>
+                  <th>组别</th>
+                  <th>第二次请求改动</th>
+                  <th>想验证什么</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>A</td>
+                  <td>只换末尾问题</td>
+                  <td>稳定前缀能否被复用</td>
+                </tr>
+                <tr>
+                  <td>B</td>
+                  <td>在手册前更新时间</td>
+                  <td>提前分叉的代价</td>
+                </tr>
+                <tr>
+                  <td>C</td>
+                  <td>在手册后更新时间</td>
+                  <td>手册能否重新进入可复用范围</td>
+                </tr>
+              </tbody>
+            </table>
+            <p>
+              先看返回的缓存读取 token 数，再看首个输出 token
+              的等待时间。前者能帮助定位缓存，后者还会受到排队和网络影响。生成很长的答案时，哪怕输入已经大量命中，等完整答案出来仍然可能很慢。
+            </p>
+            <h2 id="prompt-cache-prefix--3">如果 A 组也没命中</h2>
+            <p>
+              我会先对比两次实际发出的请求，检查工具顺序、自动插入的日期和每轮重写的历史摘要。日志里只记字段顺序、长度和差异位置就够了，不必把整份手册和聊天内容写进去。
+            </p>
+            <p>
+              如果输入确实稳定，再核对服务商的最小长度、缓存范围、有效期和路由条件。相同前缀给了系统复用的机会，具体能复用多少，还得看服务返回的记录。
+            </p>
+            <p>
+              参考
+              <a
+                rel="noopener"
+                target="_blank"
+                href="https://platform.openai.com/docs/guides/prompt-caching"
+                >OpenAI 的 Prompt Caching 文档</a
+              >。
+            </p>
+          </div>
+          <div class="finish">
+            <a href="#blog">← 开发笔记</a><button class="top">回到顶部 ↑</button>
+          </div>
+          <div class="next">
+            <small>继续阅读</small
+            ><a href="#static-site-release-resource-checks">首页已经返回 200，静态站还要验什么 →</a>
+          </div>
+        </article>
+        <aside>
+          <img loading="lazy" alt="" src="../../src/assets/images/covers/scene-rainwindow.webp" />
+          <div class="rail">
+            <div class="tools">
+              <strong>文章目录</strong
+              ><button class="type" aria-label="放大正文" aria-pressed="false">A＋</button>
+            </div>
+            <a href="#prompt-cache-prefix--1">找到第一次分叉</a
+            ><a href="#prompt-cache-prefix--2">做一组能说明问题的对照</a
+            ><a href="#prompt-cache-prefix--3">如果 A 组也没命中</a>
+            <div class="linked">
+              <small>更多内容</small><a href="#articles">按年月查看文章 →</a>
+            </div>
+            <button class="top">回到顶部 ↑</button>
+          </div>
+        </aside>
+      </div>
+    </main>
+    <main id="static-site-release-resource-checks" class="read" data-area="blog" hidden>
+      <div class="reader">
+        <article>
+          <a class="back" href="#blog">← 开发笔记</a>
+          <div class="by"><strong>工程笔记</strong>2026.12.30</div>
+          <h1>首页已经返回 200，静态站还要验什么</h1>
+          <div class="byline">
+            <img src="../../src/assets/images/profile/galilieo-avatar.webp" alt="" />Galilieo<span
+              >静态站 · 部署 · Nginx</span
+            >
+          </div>
+          <details class="mobile">
+            <summary>目录</summary>
+            <a href="#static-site-release-resource-checks--1">首页 200 只覆盖了一个请求</a
+            ><a href="#static-site-release-resource-checks--2">从 HTML 追到真实资源</a
+            ><a href="#static-site-release-resource-checks--3">把验证拆成三个能回答的问题</a>
+          </details>
+          <div class="text">
+            <h2 id="static-site-release-resource-checks--1">首页 200 只覆盖了一个请求</h2>
+            <p>
+              Atlas 把页面、样式和自托管字体一起构建，再由 Nginx 提供静态文件。2026 年 11
+              月的更新上线后，公网首页能打开，字体文件也能取到。但打开网络面板检查，WOFF2
+              的响应类型是 <code>application/octet-stream</code>。
+            </p>
+            <p>
+              构建工具已经生成了字体文件。具体怎样把它交给浏览器，由线上 Nginx
+              的类型映射决定。这是我后来把资源响应头加入发布检查的原因。
+            </p>
+            <h2 id="static-site-release-resource-checks--2">从 HTML 追到真实资源</h2>
+            <p>
+              先打开一个正文页，找出 HTML 实际引用的字体、样式或封面
+              URL，再看公网响应。对于字体，我检查状态、内容类型，以及手机宽度下正文是否按预期换行。即使目录里有一个同名资源，手工拼出的
+              URL 也可能避开真实页面经过的缓存和代理。
+            </p>
+            <p>
+              可以直接检查资源响应头。把 <code>WOFF2_URL</code> 设为刚从页面里找到的公网字体地址：
+            </p>
+            <div class="code">
+              <div><span>BASH</span><button class="copy">复制代码</button></div>
+              <pre tabindex="0"><code>curl -fsSI "$WOFF2_URL"
+</code></pre>
+            </div>
+            <p>
+              这次修复在 Nginx 中登记了 WOFF2 类型。配置检查和 reload 完成后，再请求同一个
+              URL，确认返回 <code>Content-Type: font/woff2</code>。如果 HEAD
+              响应和页面表现不一致，再用浏览器网络面板核对实际的 GET 请求。
+            </p>
+            <h2 id="static-site-release-resource-checks--3">把验证拆成三个能回答的问题</h2>
+            <ol>
+              <li><strong>构建成功了吗？</strong> 运行项目的统一验证，确认路由和资源完整生成。</li>
+              <li>
+                <strong>实际部署了哪一版？</strong> 对照提交、产物和线上 release，记录回滚目标。
+              </li>
+              <li>
+                <strong>访客拿到了什么？</strong>
+                抽查首页、文章、字体和未知路由，并在浏览器里复查核心页面。
+              </li>
+            </ol>
+            <p>
+              构建结果、发布版本和公网响应各自留一条记录。下一次遇到资源异常，就可以先确认它发生在哪一段，再决定修配置、刷新缓存，还是切回上一版。
+            </p>
+            <p>
+              这次使用的类型映射也补到了
+              <a
+                rel="noopener"
+                target="_blank"
+                href="https://github.com/Galilieo/galilieo-atlas/blob/06e858172679b85115d51387f4484315d9b19631/nginx.conf.example"
+                >Atlas 的 Nginx 配置示例</a
+              >。
+            </p>
+          </div>
+          <div class="finish">
+            <a href="#blog">← 开发笔记</a><button class="top">回到顶部 ↑</button>
+          </div>
+          <div class="next">
+            <small>继续阅读</small
+            ><a href="#ionic-cached-navigation-and-refresh"
+              >Ionic 缓存页面里，URL 变化、页面显示和数据刷新为什么是三件事 →</a
+            >
+          </div>
+        </article>
+        <aside>
+          <img loading="lazy" alt="" src="../../src/assets/images/covers/scene-skyline.webp" />
+          <div class="rail">
+            <div class="tools">
+              <strong>文章目录</strong
+              ><button class="type" aria-label="放大正文" aria-pressed="false">A＋</button>
+            </div>
+            <a href="#static-site-release-resource-checks--1">首页 200 只覆盖了一个请求</a
+            ><a href="#static-site-release-resource-checks--2">从 HTML 追到真实资源</a
+            ><a href="#static-site-release-resource-checks--3">把验证拆成三个能回答的问题</a>
+            <div class="linked">
+              <small>相关项目</small><a href="#galilieo-portfolio">Galilieo Atlas →</a>
+            </div>
+            <button class="top">回到顶部 ↑</button>
+          </div>
+        </aside>
+      </div>
+    </main>
+    <main id="ionic-cached-navigation-and-refresh" class="read" data-area="blog" hidden>
+      <div class="reader">
+        <article>
+          <a class="back" href="#blog">← 开发笔记</a>
+          <div class="by"><strong>前端与移动端</strong>2026.08.27</div>
+          <h1>Ionic 缓存页面里，URL 变化、页面显示和数据刷新为什么是三件事</h1>
+          <div class="byline">
+            <img src="../../src/assets/images/profile/galilieo-avatar.webp" alt="" />Galilieo<span
+              >Ionic · 状态管理 · 问题排查</span
+            >
+          </div>
+          <details class="mobile">
+            <summary>目录</summary>
+            <a href="#ionic-cached-navigation-and-refresh--1">URL 已经变化，目标页面却没有出现</a
+            ><a href="#ionic-cached-navigation-and-refresh--2"
+              >Router Outlet 不只是一个普通占位容器</a
+            ><a href="#ionic-cached-navigation-and-refresh--3">页面返回不等于组件重新挂载</a
+            ><a href="#ionic-cached-navigation-and-refresh--4">用一次性来源标记保护连续浏览</a
+            ><a href="#ionic-cached-navigation-and-refresh--5">全局刷新广播为什么会制造无关请求</a
+            ><a href="#ionic-cached-navigation-and-refresh--6">乐观移除还要防止迟到响应</a
+            ><a href="#ionic-cached-navigation-and-refresh--7">当前验证边界</a
+            ><a href="#ionic-cached-navigation-and-refresh--8">这次留下的页面模型</a>
+          </details>
+          <div class="text">
+            <h2 id="ionic-cached-navigation-and-refresh--1">URL 已经变化，目标页面却没有出现</h2>
+            <p>
+              个人页中的生成相册需要打开图片或视频预览。点击事件能够触发，地址栏也已经进入目标路径，但画面仍然停留在原页面。
+            </p>
+            <p>
+              如果只看
+              URL，这很像路由没有渲染成功；如果只看点击事件，又容易继续检查遮挡、事件冒泡和媒体数据。
+            </p>
+            <p>
+              继续梳理页面结构后，真正的问题是：个人页和生成模块位于不同的 Ionic Router Outlet
+              中。目标预览原本只注册在生成模块的嵌套路由下，从个人页跨模块跳转时，地址可以变化，当前可见
+              Outlet 却没有对应页面可以呈现。
+            </p>
+            <p>这说明在 Ionic 应用里，需要把三件事分开：</p>
+            <ol>
+              <li>路由地址是否已经变化；</li>
+              <li>哪个 Router Outlet 拥有目标页面；</li>
+              <li>当前可见页面是否真的完成了进入。</li>
+            </ol>
+            <h2 id="ionic-cached-navigation-and-refresh--2">
+              Router Outlet 不只是一个普通占位容器
+            </h2>
+            <p>
+              普通 Vue Router 项目里，我容易把嵌套路由理解成 URL 和组件层级。Ionic Router Outlet
+              还承担了页面栈、转场和缓存职责。
+            </p>
+            <p>一个页面属于哪个 Outlet，会影响：</p>
+            <ul>
+              <li>它能否从当前模块被显示；</li>
+              <li>返回时恢复哪一个页面栈；</li>
+              <li>页面离开后是否仍保留实例；</li>
+              <li>哪些 Ionic 生命周期会再次触发。</li>
+            </ul>
+            <p>
+              因此跨模块预览不能只复用某个模块内部的子路由。最终做法是为个人页相册增加一个双方都能访问的根级预览入口；生成模块内部仍保留原来的嵌套路由，不为了修复跨模块入口破坏已有导航。
+            </p>
+            <p>
+              预览组件根据来源决定显示内容，但路由归属由进入路径决定。这样既能从个人页正常显示，也能让生成模块继续沿用自己的页面栈。
+            </p>
+            <h2 id="ionic-cached-navigation-and-refresh--3">页面返回不等于组件重新挂载</h2>
+            <p>
+              预览能够打开后，另一个问题随之出现：返回个人页时，相册有时重新请求第一页，导致列表闪动、滚动位置变化和媒体重新加载。
+            </p>
+            <p>
+              Ionic 会缓存页面，离开页面不代表组件销毁。返回时
+              <code>onMounted</code> 往往不会再次执行，但 Ionic 的页面进入生命周期会重新触发。
+            </p>
+            <p>
+              这意味着数据刷新不能只依赖 Vue
+              挂载，也不能简单地在每次页面进入时全部重拉。因为“重新进入”可能代表不同用户意图：
+            </p>
+            <ul>
+              <li>从生成页面回来，用户希望看到刚产生的新内容；</li>
+              <li>从预览页返回，用户希望继续停在原来的列表位置；</li>
+              <li>切换账号后返回，必须重新加载新的用户数据；</li>
+              <li>在其他页面完成删除、收藏或喜欢操作后，只需要更新受影响的列表。</li>
+            </ul>
+            <p>同一个生命周期入口，需要根据返回来源选择不同策略。</p>
+            <h2 id="ionic-cached-navigation-and-refresh--4">用一次性来源标记保护连续浏览</h2>
+            <p>
+              从相册进入预览时，我记录一个一次性的来源标记。预览返回个人页后，只跳过这一次相册首屏刷新，并立即消费标记。
+            </p>
+            <p>流程可以写成：</p>
+            <div class="code">
+              <div><span>TEXT</span><button class="copy">复制代码</button></div>
+              <pre tabindex="0"><code>相册进入预览
+  -> 记录单次预览返回标记
+    -> 打开根级预览
+      -> 返回个人页
+        -> 页面进入生命周期触发
+          -> 消费标记并保留当前相册
+</code></pre>
+            </div>
+            <p>其他方式进入个人页时，仍然按正常规则刷新用户资料、背景和相册。</p>
+            <p>
+              一次性标记的关键是范围要窄。它只表达“这一次返回需要保留浏览现场”，不能演变成关闭个人页全部刷新能力的长期开关。
+            </p>
+            <h2 id="ionic-cached-navigation-and-refresh--5">全局刷新广播为什么会制造无关请求</h2>
+            <p>
+              个人页同时包含多个懒加载列表。收藏或喜欢状态变化后，如果调用“刷新所有列表”的全局函数，已经挂载的列表可能一起请求；抓包时还会看到与当前操作无关的数据类型，很难确认真正的刷新目标。
+            </p>
+            <p>
+              更麻烦的是，当前列表刚完成本地移除，服务端短时间内仍可能返回旧数据。立即全量回拉会把刚移除的卡片重新插回，用户看起来像需要操作两次。
+            </p>
+            <p>最终我把刷新意图收窄到目标实例：</p>
+            <ul>
+              <li>收藏变化只刷新收藏列表；</li>
+              <li>喜欢变化只刷新喜欢列表；</li>
+              <li>未打开的懒加载 Tab 不提前请求，首次进入时自然加载最新数据；</li>
+              <li>角色创建或删除等真正影响多处的事件，才继续使用全局刷新。</li>
+            </ul>
+            <p>
+              组件通过一个受控的公开方法提供重新加载能力，父级只调用当前业务需要的实例。这样调用代码本身就表达了“哪份数据发生了变化”。
+            </p>
+            <h2 id="ionic-cached-navigation-and-refresh--6">乐观移除还要防止迟到响应</h2>
+            <p>
+              相册删除又增加了一层异步边界：删除成功后，当前页面可以立即移除媒体，但之前已经发出的分页请求可能稍后返回，把旧记录重新合并进列表。
+            </p>
+            <p>
+              因此跨页面同步不能只发一个“删除成功”事件，还需要在当前用户作用域下记录已经删除的稳定业务标识。分页响应到达时再次过滤这些记录，避免迟到数据复活。
+            </p>
+            <p>
+              这里的稳定标识必须来自真实任务身份，不能使用 CDN
+              地址等展示字段代替。展示地址可能变化或重复，业务删除需要服务端认可的唯一标识。
+            </p>
+            <p>
+              这套处理同时覆盖两个页面：一个页面完成删除，另一个已缓存页面收到通知后也移除相同记录；后续分页合并继续尊重本地删除状态。
+            </p>
+            <h2 id="ionic-cached-navigation-and-refresh--7">当前验证边界</h2>
+            <p>
+              自动化回归还要先确认脚本是否真的执行到了目标动作。后台动画调度和脚本自身异常都可能制造“没有跳转”的假象，因此无头浏览器结果只作为线索，最终仍需在真实浏览器或模拟器中复现。
+            </p>
+            <p>这组调整已经确认：</p>
+            <ul>
+              <li>个人页图片能够进入根级预览并正常返回；</li>
+              <li>跨模块路由不再只改变 URL；</li>
+              <li>从预览返回时可以保留已有相册数据；</li>
+              <li>列表刷新能够按目标实例收窄；</li>
+              <li>构建与静态检查通过。</li>
+            </ul>
+            <p>
+              当时仍未完整覆盖所有视频预览、Android WebView
+              和不同安全区场景，因此不能把“路由结构正确”写成“双端全部通过”。
+            </p>
+            <h2 id="ionic-cached-navigation-and-refresh--8">这次留下的页面模型</h2>
+            <p>以后处理 Ionic 缓存页面，我会把问题拆成四层：</p>
+            <div class="code">
+              <div><span>TEXT</span><button class="copy">复制代码</button></div>
+              <pre tabindex="0"><code>URL 表达的目标
+  -> Router Outlet 拥有的页面栈
+    -> 当前可见页面的 Ionic 生命周期
+      -> 这次进入真正需要刷新的数据
+</code></pre>
+            </div>
+            <p>
+              URL、页面显示和数据刷新彼此相关，却不是同一件事。只有把它们分别建模，跨模块导航和返回后的连续体验才能同时稳定。
+            </p>
+          </div>
+          <div class="finish">
+            <a href="#blog">← 开发笔记</a><button class="top">回到顶部 ↑</button>
+          </div>
+          <div class="next">
+            <small>继续阅读</small
+            ><a href="#learn-after-fixing-bugs">修复 Bug 之后，怎样真正吃透相关代码 →</a>
+          </div>
+        </article>
+        <aside>
+          <div class="rail">
+            <div class="tools">
+              <strong>文章目录</strong
+              ><button class="type" aria-label="放大正文" aria-pressed="false">A＋</button>
+            </div>
+            <a href="#ionic-cached-navigation-and-refresh--1">URL 已经变化，目标页面却没有出现</a
+            ><a href="#ionic-cached-navigation-and-refresh--2"
+              >Router Outlet 不只是一个普通占位容器</a
+            ><a href="#ionic-cached-navigation-and-refresh--3">页面返回不等于组件重新挂载</a
+            ><a href="#ionic-cached-navigation-and-refresh--4">用一次性来源标记保护连续浏览</a
+            ><a href="#ionic-cached-navigation-and-refresh--5">全局刷新广播为什么会制造无关请求</a
+            ><a href="#ionic-cached-navigation-and-refresh--6">乐观移除还要防止迟到响应</a
+            ><a href="#ionic-cached-navigation-and-refresh--7">当前验证边界</a
+            ><a href="#ionic-cached-navigation-and-refresh--8">这次留下的页面模型</a>
+            <div class="linked">
+              <small>相关项目</small><a href="#ai-chat-app">AI Chat App →</a>
+            </div>
+            <button class="top">回到顶部 ↑</button>
+          </div>
+        </aside>
+      </div>
+    </main>
+    <main id="learn-after-fixing-bugs" class="read" data-area="blog" hidden>
+      <div class="reader">
+        <article>
+          <a class="back" href="#blog">← 开发笔记</a>
+          <div class="by"><strong>工程笔记</strong>2026.08.27</div>
+          <h1>修复 Bug 之后，怎样真正吃透相关代码</h1>
+          <div class="byline">
+            <img src="../../src/assets/images/profile/galilieo-avatar.webp" alt="" />Galilieo<span
+              >问题排查 · 状态管理 · 工程实践</span
+            >
+          </div>
+          <details class="mobile">
+            <summary>目录</summary>
+            <a href="#learn-after-fixing-bugs--1">修好之后，最容易丢掉的是“为什么”</a
+            ><a href="#learn-after-fixing-bugs--2">第一步：给每个值标出来源和时间</a
+            ><a href="#learn-after-fixing-bugs--3">第二步：把两个状态源的优先级画出来</a
+            ><a href="#learn-after-fixing-bugs--4">第三步：用正常路径寻找第一次分叉</a
+            ><a href="#learn-after-fixing-bugs--5">第四步：把框架和验证脚本也当成边界</a
+            ><a href="#learn-after-fixing-bugs--6">修复后还会补做什么</a
+            ><a href="#learn-after-fixing-bugs--7">验证仍然要保留边界</a>
+          </details>
+          <div class="text">
+            <h2 id="learn-after-fixing-bugs--1">修好之后，最容易丢掉的是“为什么”</h2>
+            <p>一个 Bug 能够复现、修复并通过构建，不代表我已经理解了相关代码。</p>
+            <p>
+              如果只记住最后改了哪一行，下次遇到相似问题时，我仍然可能从界面表现开始试错。更值得留下的是：这个值原本从哪里来，哪一层第一次偏离，为什么另一个看起来合理的方向并不是根因。
+            </p>
+            <p>最近几次状态问题给了我很直接的提醒：</p>
+            <ul>
+              <li>生成结果预览显示了输入框现在的内容，而不是创建任务时的提示词；</li>
+              <li>新会话已经写进状态仓库，地址栏却仍保留旧会话标识；</li>
+              <li>页面已经开始离场，旧视图却根据新路由重新计算了自己的顶部状态；</li>
+              <li>自动化脚本报告“没有进入预览”，实际抛错的却是脚本里一行无关的调试代码。</li>
+            </ul>
+            <p>
+              它们的表面现象不同，继续追下去都在问同一件事：<strong
+                >页面现在使用的值，究竟是不是这项业务事实的正确来源？</strong
+              >
+            </p>
+            <h2 id="learn-after-fixing-bugs--2">第一步：给每个值标出来源和时间</h2>
+            <p>
+              前端状态经常不止一份。输入框、组件属性、页面状态、全局仓库、URL、服务端记录和本地持久化里，都可能保存看起来相同的字符串或标识。
+            </p>
+            <p>我先把它们分成三类：</p>
+            <ol>
+              <li><strong>当前值</strong>：用户此刻在输入框或页面上看到的内容；</li>
+              <li><strong>事实快照</strong>：创建任务、发送消息或完成操作时实际使用的值；</li>
+              <li><strong>恢复标识</strong>：页面重新进入后，用来找到同一项业务数据的稳定身份。</li>
+            </ol>
+            <p>
+              例如生成图片时，用户可能在任务提交后继续选择其他模板。输入框会变化，但已经生成的结果不能跟着变化。结果卡需要携带任务创建时保存的提示词快照，预览也应该读取这份快照，而不是在字段为空时回退到当前输入框。
+            </p>
+            <p>
+              修复本身并不复杂，重要的是把“生成结果属于哪次请求”重新写清楚。否则今天污染的是预览文案，明天还可能污染“复用提示词”等后续操作。
+            </p>
+            <h2 id="learn-after-fixing-bugs--3">第二步：把两个状态源的优先级画出来</h2>
+            <p>有些问题不是值缺失，而是两份状态都存在，却没有同步。</p>
+            <p>
+              聊天页面的会话身份同时保存在 URL 和状态仓库中。旧会话进入页面时，URL
+              是可靠的恢复入口；新会话创建成功后，仓库会得到新标识。如果此时只更新仓库，地址栏仍然指向旧会话，离开页面再返回时，页面就可能按
+              URL 的高优先级重新加载旧内容。
+            </p>
+            <p>这类问题可以先写成一条很短的优先级关系：</p>
+            <div class="code">
+              <div><span>TEXT</span><button class="copy">复制代码</button></div>
+              <pre tabindex="0"><code>页面恢复时：URL 会话标识 > 仓库当前会话
+新建成功后：新会话事实 -> 仓库 + URL 同步
+</code></pre>
+            </div>
+            <p>
+              当两份状态确实都承担职责时，不应该靠“以后大概会刷新”维持一致。需要在业务事实变化的那个时刻，显式同步两边；同时清理只属于旧会话的临时标记。
+            </p>
+            <p>
+              画出优先级后，我也更容易判断应该用新增历史记录还是替换当前地址。若只是把当前页面从“待创建”变成“已创建”，替换地址通常比再压入一层相同页面更符合返回语义。
+            </p>
+            <h2 id="learn-after-fixing-bugs--4">第三步：用正常路径寻找第一次分叉</h2>
+            <p>
+              异常入口很复杂时，一个表现正常的入口往往是最好的对照组。我不需要把两条链路重新讲一遍，只比较相同数据从哪里开始使用了不同字段、哪一步之后才出现连锁偏差。
+            </p>
+            <p>
+              这个对照能把修改位置留在第一处分叉，而不是一路追到最终的预览组件。它也能保护已经正常的入口，避免修复范围继续扩大。
+            </p>
+            <h2 id="learn-after-fixing-bugs--5">第四步：把框架和验证脚本也当成边界</h2>
+            <p>
+              如果现有证据指向路由缓存、组件生命周期或测试环境，我会再读相关源码，并检查脚本是否真的执行到了目标动作。源码可以证伪一个看似合理的框架假设；脚本日志也可能只说明验证过程提前失败，不能直接证明业务代码有问题。
+            </p>
+            <p>
+              这里不需要为每个误判再写一篇案例。我要确认的只有两件事：状态依赖是否属于当前组件，以及现有证据能不能覆盖我准备写下的结论。
+            </p>
+            <h2 id="learn-after-fixing-bugs--6">修复后还会补做什么</h2>
+            <p>一个问题修好后，我会用下面几步确认自己是否理解了它：</p>
+            <div class="code">
+              <div><span>TEXT</span><button class="copy">复制代码</button></div>
+              <pre tabindex="0"><code>写出用户现象
+  -> 列出这个值的全部来源
+    -> 标出每份状态的更新时间和优先级
+      -> 找一个正常入口做对照
+        -> 定位第一次分叉
+          -> 排除框架与测试环境的假象
+            -> 记录验证边界
+</code></pre>
+            </div>
+            <p>
+              最后再用一句不依赖文件名的话解释根因。如果只能说“改了某个组件里的判断”，通常还没有吃透；如果能说明“预览读取了当前输入，而业务需要请求快照”，这条经验才有机会迁移到下一次问题。
+            </p>
+            <h2 id="learn-after-fixing-bugs--7">验证仍然要保留边界</h2>
+            <p>
+              这几类问题中，有的完成了浏览器场景回归，有的通过了生产构建和定向检查，也有的仍需要真实设备或后端环境确认。
+            </p>
+            <p>
+              我不会因为找到统一的方法，就把所有案例写成同一种完成状态。理解代码也包括理解证据能证明到哪里：源码能够排除错误假设，构建能够证明打包链路，浏览器能够证明页面时序，真机和真实账号才能覆盖系统能力与完整业务结果。
+            </p>
+            <p>修复 Bug 是交付的终点之一，但它也可以是重新理解系统的起点。</p>
+          </div>
+          <div class="finish">
+            <a href="#blog">← 开发笔记</a><button class="top">回到顶部 ↑</button>
+          </div>
+          <div class="next">
+            <small>继续阅读</small
+            ><a href="#purchase-eligibility-entitlement-orchestration"
+              >付费页面里，入口参数为什么不能代替真实权益状态 →</a
+            >
+          </div>
+        </article>
+        <aside>
+          <div class="rail">
+            <div class="tools">
+              <strong>文章目录</strong
+              ><button class="type" aria-label="放大正文" aria-pressed="false">A＋</button>
+            </div>
+            <a href="#learn-after-fixing-bugs--1">修好之后，最容易丢掉的是“为什么”</a
+            ><a href="#learn-after-fixing-bugs--2">第一步：给每个值标出来源和时间</a
+            ><a href="#learn-after-fixing-bugs--3">第二步：把两个状态源的优先级画出来</a
+            ><a href="#learn-after-fixing-bugs--4">第三步：用正常路径寻找第一次分叉</a
+            ><a href="#learn-after-fixing-bugs--5">第四步：把框架和验证脚本也当成边界</a
+            ><a href="#learn-after-fixing-bugs--6">修复后还会补做什么</a
+            ><a href="#learn-after-fixing-bugs--7">验证仍然要保留边界</a>
+            <div class="linked">
+              <small>更多内容</small><a href="#articles">按年月查看文章 →</a>
+            </div>
+            <button class="top">回到顶部 ↑</button>
+          </div>
+        </aside>
+      </div>
+    </main>
+    <main id="purchase-eligibility-entitlement-orchestration" class="read" data-area="blog" hidden>
+      <div class="reader">
+        <article>
+          <a class="back" href="#blog">← 开发笔记</a>
+          <div class="by"><strong>工程笔记</strong>2026.08.27</div>
+          <h1>付费页面里，入口参数为什么不能代替真实权益状态</h1>
+          <div class="byline">
+            <img src="../../src/assets/images/profile/galilieo-avatar.webp" alt="" />Galilieo<span
+              >状态管理 · 问题排查</span
+            >
+          </div>
+          <details class="mobile">
+            <summary>目录</summary>
+            <a href="#purchase-eligibility-entitlement-orchestration--1"
+              >一个顺手判断，埋下了状态错位</a
+            ><a href="#purchase-eligibility-entitlement-orchestration--2"
+              >入口意图和业务事实不是同一种状态</a
+            ><a href="#purchase-eligibility-entitlement-orchestration--3">三种路径足以暴露问题</a
+            ><a href="#purchase-eligibility-entitlement-orchestration--4"
+              >页面需要允许“暂时不知道”</a
+            ><a href="#purchase-eligibility-entitlement-orchestration--5"
+              >先确认事实，再消费入口意图</a
+            ><a href="#purchase-eligibility-entitlement-orchestration--6"
+              >交易回调也不能直接充当最终权益</a
+            ><a href="#purchase-eligibility-entitlement-orchestration--7">验证时不要只点一条入口</a
+            ><a href="#purchase-eligibility-entitlement-orchestration--8">这次修复留下的判断</a>
+          </details>
+          <div class="text">
+            <h2 id="purchase-eligibility-entitlement-orchestration--1">
+              一个顺手判断，埋下了状态错位
+            </h2>
+            <p>
+              付费页面可以从多个位置打开。为了让页面知道应该先展示哪块内容，入口会携带一个简单参数。
+            </p>
+            <p>
+              这个参数最初只负责界面定位，后来却被顺手拿来判断用户有没有有效权益：某个入口默认按未开通处理，另一个入口默认按已开通处理。
+            </p>
+            <p>
+              在单一路径里，它看起来没有问题。一旦用户身份、数据刷新时机和进入页面的方式没有刚好对上，页面就会出现矛盾：用户的真实权益没有变化，界面却因为入口不同给出了不同答案。
+            </p>
+            <p>
+              这次排查让我先改掉了一个错误前提：<strong
+                >路由记录的是用户怎样来到这里，不是用户拥有什么。</strong
+              >
+            </p>
+            <h2 id="purchase-eligibility-entitlement-orchestration--2">
+              入口意图和业务事实不是同一种状态
+            </h2>
+            <p>路由参数适合表达一次性的导航意图，例如：</p>
+            <ul>
+              <li>从哪个页面进入；</li>
+              <li>希望优先看到哪个区域；</li>
+              <li>是否需要在加载完成后执行一次界面动作。</li>
+            </ul>
+            <p>权益状态回答的是另一组问题：</p>
+            <ul>
+              <li>当前账号是否已经登录；</li>
+              <li>服务端是否确认权益有效；</li>
+              <li>本地拿到的数据是否仍在有效期内；</li>
+              <li>最近一次交易结果是否已经完成校验。</li>
+            </ul>
+            <p>
+              两者的生命周期也不同。导航意图通常在页面打开后就可以消费，权益状态却可能在登录、交易、恢复购买或重新拉取账号信息后变化。
+            </p>
+            <p>
+              如果把短期入口参数当成长期业务事实，页面第一次打开也许正确，之后的刷新、回退和账号切换都会留下隐患。
+            </p>
+            <h2 id="purchase-eligibility-entitlement-orchestration--3">三种路径足以暴露问题</h2>
+            <p>我用三条简单路径检查原来的判断：</p>
+            <ol>
+              <li>用户直接打开页面，没有携带任何入口参数；</li>
+              <li>已有有效权益的用户从普通提示入口进入；</li>
+              <li>用户停留在页面期间，权益状态完成刷新，但路由没有变化。</li>
+            </ol>
+            <p>原逻辑在这些路径中会得到不一致的界面状态。问题不在某个按钮，而在状态来源选错了。</p>
+            <p>
+              因此，后续修复没有继续增加入口分支，而是先确定唯一的权威来源：页面只能根据已经校验的账号权益决定业务状态。入口参数仍然保留，但只负责界面落点。
+            </p>
+            <h2 id="purchase-eligibility-entitlement-orchestration--4">页面需要允许“暂时不知道”</h2>
+            <p>权益请求是异步的。页面刚挂载时，前端可能还没有答案。</p>
+            <p>如果只使用一个布尔值，<code>false</code> 很容易同时表示：</p>
+            <ul>
+              <li>已确认没有有效权益；</li>
+              <li>请求尚未开始；</li>
+              <li>请求仍在进行；</li>
+              <li>请求失败，暂时无法确认。</li>
+            </ul>
+            <p>这些情况在界面上不应该得到同一种结果。我把状态拆成了更明确的阶段：</p>
+            <div class="code">
+              <div><span>TEXT</span><button class="copy">复制代码</button></div>
+              <pre tabindex="0"><code>UNKNOWN
+  -> LOADING
+  -> ACTIVE | INACTIVE | ERROR
+</code></pre>
+            </div>
+            <p>
+              <code>UNKNOWN</code> 和
+              <code>LOADING</code> 期间，页面保持中性加载状态；只有拿到有效响应后，才进入
+              <code>ACTIVE</code> 或
+              <code>INACTIVE</code>。请求失败则显示可重试状态，而不是猜一个看似安全的默认值。
+            </p>
+            <p>
+              这一步避免了页面在网络较慢时先闪出错误内容，也避免把“查询失败”误写成“用户没有权益”。
+            </p>
+            <h2 id="purchase-eligibility-entitlement-orchestration--5">
+              先确认事实，再消费入口意图
+            </h2>
+            <p>调整后的页面初始化顺序变成：</p>
+            <div class="code">
+              <div><span>TEXT</span><button class="copy">复制代码</button></div>
+              <pre tabindex="0"><code>进入页面
+  -> 读取导航意图
+  -> 查询当前账号权益
+  -> 根据权威结果确定业务状态
+  -> 在允许的范围内应用导航意图
+</code></pre>
+            </div>
+            <p>可以把最后一步理解成一个小的选择函数：</p>
+            <div class="code">
+              <div><span>TEXT</span><button class="copy">复制代码</button></div>
+              <pre tabindex="0"><code>selectInitialView({ entitlement, intent })
+</code></pre>
+            </div>
+            <p>它只做几件事：</p>
+            <ul>
+              <li>已确认的权益结果优先；</li>
+              <li>导航意图只能选择当前用户可以访问的界面；</li>
+              <li>缺少入口参数时使用稳定的默认页面；</li>
+              <li>权益刷新后重新计算，而不是沿用旧入口留下的结果。</li>
+            </ul>
+            <p>这样处理后，入口仍然可以改善体验，却没有权限修改业务事实。</p>
+            <h2 id="purchase-eligibility-entitlement-orchestration--6">
+              交易回调也不能直接充当最终权益
+            </h2>
+            <p>类似的混用还会出现在交易完成之后。</p>
+            <p>
+              客户端收到成功回调，能证明某一步交易流程已经完成，但它不一定等于账号权益已经刷新。网络延迟、服务端校验和跨设备同步都可能让两者短暂错开。
+            </p>
+            <p>更稳妥的链路是：</p>
+            <div class="code">
+              <div><span>TEXT</span><button class="copy">复制代码</button></div>
+              <pre tabindex="0"><code>客户端收到结果
+  -> 请求服务端校验或刷新账号状态
+  -> 获取新的权益数据
+  -> 更新页面
+</code></pre>
+            </div>
+            <p>
+              客户端回调负责触发刷新，服务端确认的数据负责决定最终界面。这样即使页面被关闭后重新打开，也不会依赖上一次组件留下的临时变量。
+            </p>
+            <h2 id="purchase-eligibility-entitlement-orchestration--7">验证时不要只点一条入口</h2>
+            <p>这类问题很容易在单一路径中“看起来已经修好”。我的回归清单至少覆盖：</p>
+            <ul>
+              <li>无入口参数时直接打开；</li>
+              <li>从不同页面进入同一付费页；</li>
+              <li>请求较慢和请求失败；</li>
+              <li>页面停留期间重新拉取权益；</li>
+              <li>交易完成后刷新账号状态；</li>
+              <li>退出登录或切换账号后重新进入。</li>
+            </ul>
+            <p>
+              纯状态选择可以用测试固定输入输出，路由与页面表现需要浏览器回归，真实交易和账号同步则要在对应环境中继续确认。
+            </p>
+            <p>
+              这几个层次不能互相代替。构建通过只能说明代码可以打包，模拟回调也不能证明真实账号已经获得权益。
+            </p>
+            <h2 id="purchase-eligibility-entitlement-orchestration--8">这次修复留下的判断</h2>
+            <p>
+              以后再看到 <code>source</code>、<code>action</code> 或
+              <code>from</code> 一类入口字段，我会先问它究竟是命令还是事实。
+            </p>
+            <p>
+              如果它只说明“这次从哪里进入”或“希望页面做什么”，就不应该参与长期业务状态判断。账号权益、权限和交易结果都需要稳定、可刷新并且能够在页面重建后重新取得的权威来源。
+            </p>
+            <p>入口参数可以影响体验，但不能替用户身份和真实权益作决定。</p>
+          </div>
+          <div class="finish">
+            <a href="#blog">← 开发笔记</a><button class="top">回到顶部 ↑</button>
+          </div>
+          <div class="next">
+            <small>继续阅读</small
+            ><a href="#recoverable-async-tasks-need-server-id"
+              >一个一直显示“生成中”的任务，为什么不能直接重新提交 →</a
+            >
+          </div>
+        </article>
+        <aside>
+          <img loading="lazy" alt="" src="../../src/assets/images/covers/scene-fujigate.webp" />
+          <div class="rail">
+            <div class="tools">
+              <strong>文章目录</strong
+              ><button class="type" aria-label="放大正文" aria-pressed="false">A＋</button>
+            </div>
+            <a href="#purchase-eligibility-entitlement-orchestration--1"
+              >一个顺手判断，埋下了状态错位</a
+            ><a href="#purchase-eligibility-entitlement-orchestration--2"
+              >入口意图和业务事实不是同一种状态</a
+            ><a href="#purchase-eligibility-entitlement-orchestration--3">三种路径足以暴露问题</a
+            ><a href="#purchase-eligibility-entitlement-orchestration--4"
+              >页面需要允许“暂时不知道”</a
+            ><a href="#purchase-eligibility-entitlement-orchestration--5"
+              >先确认事实，再消费入口意图</a
+            ><a href="#purchase-eligibility-entitlement-orchestration--6"
+              >交易回调也不能直接充当最终权益</a
+            ><a href="#purchase-eligibility-entitlement-orchestration--7">验证时不要只点一条入口</a
+            ><a href="#purchase-eligibility-entitlement-orchestration--8">这次修复留下的判断</a>
+            <div class="linked">
+              <small>更多内容</small><a href="#articles">按年月查看文章 →</a>
+            </div>
+            <button class="top">回到顶部 ↑</button>
+          </div>
+        </aside>
+      </div>
+    </main>
+    <main id="recoverable-async-tasks-need-server-id" class="read" data-area="blog" hidden>
+      <div class="reader">
+        <article>
+          <a class="back" href="#blog">← 开发笔记</a>
+          <div class="by"><strong>工程笔记</strong>2026.08.27</div>
+          <h1>一个一直显示“生成中”的任务，为什么不能直接重新提交</h1>
+          <div class="byline">
+            <img src="../../src/assets/images/profile/galilieo-avatar.webp" alt="" />Galilieo<span
+              >AI 应用 · 异步任务 · 状态管理</span
+            >
+          </div>
+          <details class="mobile">
+            <summary>目录</summary>
+            <a href="#recoverable-async-tasks-need-server-id--1"
+              >页面记住了任务，不代表任务可以恢复</a
+            ><a href="#recoverable-async-tasks-need-server-id--2"
+              ><code>SUBMITTING</code> 和 <code>PROCESSING</code> 的恢复能力不同</a
+            ><a href="#recoverable-async-tasks-need-server-id--3">为什么不能自动重新提交</a
+            ><a href="#recoverable-async-tasks-need-server-id--4"
+              >清理任务时，还要同步清理选择状态</a
+            ><a href="#recoverable-async-tasks-need-server-id--5"
+              >一个 Retry 文案，底层仍然需要多条路径</a
+            ><a href="#recoverable-async-tasks-need-server-id--6">视觉占位也不能改变任务事实</a
+            ><a href="#recoverable-async-tasks-need-server-id--7">这次验证能够证明什么</a
+            ><a href="#recoverable-async-tasks-need-server-id--8"
+              >持久化异步任务时，我现在会保存什么</a
+            >
+          </details>
+          <div class="text">
+            <h2 id="recoverable-async-tasks-need-server-id--1">
+              页面记住了任务，不代表任务可以恢复
+            </h2>
+            <p>
+              AI
+              图片和视频通常不是一次请求就返回最终资源。前端先创建本地任务，向服务端提交生成请求，拿到任务标识后再持续查询状态。
+            </p>
+            <p>
+              为了让用户刷新页面后仍能看到进度，任务列表会写入本地存储。问题也出在这里：有些任务在请求刚发出、服务端还没有返回任务标识时，页面就被刷新了。
+            </p>
+            <p>
+              重新进入后，前端恢复了这条本地记录。它的状态仍然是“提交中”，界面也继续显示生成动画，但已经没有任何标识可以向服务端查询。
+            </p>
+            <p>
+              用户看到的是一个永远生成中的任务。真正缺失的不是进度更新，而是恢复这项任务所需的身份。
+            </p>
+            <p>
+              这里讨论的是刷新后的恢复语义，不是生成结果为什么出错。输入与输出错配的排查过程，我另外整理在<a
+                href="#ai-media-task-evidence-chain"
+                >《AI 图片与视频任务异常时，怎样建立一条完整证据链》</a
+              >中。
+            </p>
+            <h2 id="recoverable-async-tasks-need-server-id--2">
+              <code>SUBMITTING</code> 和 <code>PROCESSING</code> 的恢复能力不同
+            </h2>
+            <p>页面上，两种状态都可以显示为“生成中”：</p>
+            <div class="code">
+              <div><span>TEXT</span><button class="copy">复制代码</button></div>
+              <pre tabindex="0"><code>SUBMITTING
+  本地任务已创建
+  服务端请求尚未返回
+  还没有稳定 taskId
+
+PROCESSING
+  服务端任务已创建
+  已取得 taskId
+  可以继续查询进度
+</code></pre>
+            </div>
+            <p>如果只保存一个视觉状态枚举，刷新后就无法区分它们的恢复能力。</p>
+            <p>可恢复任务至少需要两项事实：</p>
+            <ol>
+              <li>服务端已经接受这次任务；</li>
+              <li>前端持有能够继续查询同一任务的稳定标识。</li>
+            </ol>
+            <p>
+              <code>PROCESSING</code> 通常满足这两个条件；没有任务标识的
+              <code>SUBMITTING</code>
+              只是一份页面快照。它能证明用户曾经点击过生成，却不能证明服务端是否已经创建任务，更不能证明应该向哪里恢复轮询。
+            </p>
+            <h2 id="recoverable-async-tasks-need-server-id--3">为什么不能自动重新提交</h2>
+            <p>最直接的想法是：既然没有任务标识，就用本地数据再发一次生成请求。</p>
+            <p>这个方案有几个风险：</p>
+            <ul>
+              <li>原请求可能已经到达服务端，只是响应没有返回前页面被关闭；</li>
+              <li>本地快照不一定保存完整且仍然有效的请求参数；</li>
+              <li>自动重放可能创建第二个付费任务；</li>
+              <li>用户并没有再次确认生成，页面却在恢复时主动产生消耗；</li>
+              <li>两次任务晚到后，结果和当前选中状态还可能互相覆盖。</li>
+            </ul>
+            <p>
+              因此，无法安全续查不等于可以安全重放。涉及额度或付费资源时，自动重新提交尤其危险。
+            </p>
+            <p>
+              最终策略更保守：恢复会话时移除没有任务标识的提交中记录；处理中任务只有携带稳定任务标识时才保留并恢复查询。
+            </p>
+            <p>这会让一条不完整的本地卡片消失，但不会替用户制造一个无法确认是否重复的任务。</p>
+            <h2 id="recoverable-async-tasks-need-server-id--4">清理任务时，还要同步清理选择状态</h2>
+            <p>列表删除无效记录后，页面可能仍然保存着当前选中任务的标识。</p>
+            <p>如果这项状态没有一起校正，会出现另一类问题：</p>
+            <ul>
+              <li>详情区尝试读取已经不存在的任务；</li>
+              <li>操作按钮根据旧任务状态继续启用；</li>
+              <li>新任务进入后仍被旧选择挡住；</li>
+              <li>页面看起来为空，内部却没有真正回到空状态。</li>
+            </ul>
+            <p>因此恢复流程不是简单过滤数组，还需要重新校验：</p>
+            <div class="code">
+              <div><span>TEXT</span><button class="copy">复制代码</button></div>
+              <pre tabindex="0"><code>恢复本地任务
+  -> 删除不可续查记录
+    -> 保留终态任务与可查询任务
+      -> 检查 selectedTaskId 是否仍存在
+        -> 不存在则清理或选择安全默认项
+</code></pre>
+            </div>
+            <p>持久化列表和当前选择属于同一份状态契约，不能只修其中一边。</p>
+            <h2 id="recoverable-async-tasks-need-server-id--5">
+              一个 Retry 文案，底层仍然需要多条路径
+            </h2>
+            <p>任务恢复问题也让我重新检查了错误卡片。</p>
+            <p>
+              从用户视角看，最终结果不可用时只需要一个明确的 Retry 入口；但底层至少有三种不同含义：
+            </p>
+            <ul>
+              <li>生成任务明确失败：重新创建任务；</li>
+              <li>查询过程临时中断：继续查询原任务；</li>
+              <li>任务已经完成，但媒体节点加载失败：只重建媒体展示。</li>
+            </ul>
+            <p>
+              如果为了统一界面，把三种情况都处理成“重新生成”，就会让网络波动和媒体错误产生不必要的重复任务。相反，如果让页面同时显示多个技术按钮，用户又需要理解轮询和媒体节点的内部差异。
+            </p>
+            <p>
+              更合适的方式是统一外层交互，在点击后根据真实错误类型分发到不同恢复动作。统一的是用户看到的入口，不是抹平状态语义。
+            </p>
+            <h2 id="recoverable-async-tasks-need-server-id--6">视觉占位也不能改变任务事实</h2>
+            <p>
+              生成失败后，卡片上半部分可能只剩一块空白。用推荐图片自动填充，看起来可以让页面更完整，却会混淆“失败任务”“推荐素材”和“真实生成结果”。
+            </p>
+            <p>如果推荐图进入选中状态，页面还可能误以为已经存在可回填的有效结果。</p>
+            <p>因此失败卡可以增加不参与业务的视觉占位，但它必须满足：</p>
+            <ul>
+              <li>不是生成结果；</li>
+              <li>不能被选中；</li>
+              <li>不改变当前任务状态；</li>
+              <li>不自动启用后续确认操作；</li>
+              <li>Retry 仍然沿用原来的错误恢复语义。</li>
+            </ul>
+            <p>视觉兜底负责减少空白，任务状态仍然只由真实结果决定。</p>
+            <h2 id="recoverable-async-tasks-need-server-id--7">这次验证能够证明什么</h2>
+            <p>
+              这项调整完成了状态恢复逻辑检查、定向静态检查和生产构建；错误卡的单一恢复入口也在浏览器中确认。
+            </p>
+            <p>
+              为了避免创建付费任务，当时没有专门点击真实 Generate 或可能重新创建任务的
+              Retry。因此，验证边界需要保留：
+            </p>
+            <ul>
+              <li>可以证明不可恢复的本地记录会在恢复阶段被清理；</li>
+              <li>可以证明可查询任务仍保留任务标识；</li>
+              <li>可以证明界面按错误类型分发恢复动作；</li>
+              <li>不能仅凭构建证明真实生成、额度扣减和服务端轮询全部正常。</li>
+            </ul>
+            <h2 id="recoverable-async-tasks-need-server-id--8">
+              持久化异步任务时，我现在会保存什么
+            </h2>
+            <p>以后设计可恢复任务，我会至少检查这些字段：</p>
+            <div class="code">
+              <div><span>TEXT</span><button class="copy">复制代码</button></div>
+              <pre tabindex="0"><code>本地 clientId
+服务端 taskId
+任务阶段
+原始请求的必要摘要
+创建时间与用户作用域
+最后一次查询状态
+错误类型
+是否允许安全重试
+</code></pre>
+            </div>
+            <p>其中最重要的不是字段数量，而是明确每一种状态在刷新后能做什么。</p>
+            <p>
+              <strong
+                >持久化视觉状态，只能恢复画面；持久化服务端身份，才能恢复同一项异步工作。</strong
+              >
+            </p>
+          </div>
+          <div class="finish">
+            <a href="#blog">← 开发笔记</a><button class="top">回到顶部 ↑</button>
+          </div>
+          <div class="next">
+            <small>继续阅读</small
+            ><a href="#video-element-box-vs-object-fit"
+              >为什么 object-fit: contain 仍然会让视频控制条被裁切 →</a
+            >
+          </div>
+        </article>
+        <aside>
+          <img loading="lazy" alt="" src="../../src/assets/images/covers/scene-turbine.webp" />
+          <div class="rail">
+            <div class="tools">
+              <strong>文章目录</strong
+              ><button class="type" aria-label="放大正文" aria-pressed="false">A＋</button>
+            </div>
+            <a href="#recoverable-async-tasks-need-server-id--1"
+              >页面记住了任务，不代表任务可以恢复</a
+            ><a href="#recoverable-async-tasks-need-server-id--2"
+              ><code>SUBMITTING</code> 和 <code>PROCESSING</code> 的恢复能力不同</a
+            ><a href="#recoverable-async-tasks-need-server-id--3">为什么不能自动重新提交</a
+            ><a href="#recoverable-async-tasks-need-server-id--4"
+              >清理任务时，还要同步清理选择状态</a
+            ><a href="#recoverable-async-tasks-need-server-id--5"
+              >一个 Retry 文案，底层仍然需要多条路径</a
+            ><a href="#recoverable-async-tasks-need-server-id--6">视觉占位也不能改变任务事实</a
+            ><a href="#recoverable-async-tasks-need-server-id--7">这次验证能够证明什么</a
+            ><a href="#recoverable-async-tasks-need-server-id--8"
+              >持久化异步任务时，我现在会保存什么</a
+            >
+            <div class="linked">
+              <small>更多内容</small><a href="#articles">按年月查看文章 →</a>
+            </div>
+            <button class="top">回到顶部 ↑</button>
+          </div>
+        </aside>
+      </div>
+    </main>
+    <main id="video-element-box-vs-object-fit" class="read" data-area="blog" hidden>
+      <div class="reader">
+        <article>
+          <a class="back" href="#blog">← 开发笔记</a>
+          <div class="by"><strong>前端与移动端</strong>2026.08.27</div>
+          <h1>为什么 object-fit: contain 仍然会让视频控制条被裁切</h1>
+          <div class="byline">
+            <img src="../../src/assets/images/profile/galilieo-avatar.webp" alt="" />Galilieo<span
+              >CSS · 问题排查</span
+            >
+          </div>
+          <details class="mobile">
+            <summary>目录</summary>
+            <a href="#video-element-box-vs-object-fit--1"
+              >看起来已经 <code>contain</code>，视频为什么还会溢出</a
+            ><a href="#video-element-box-vs-object-fit--2"
+              ><code>object-fit</code> 控制的是内容，不是元素盒子</a
+            ><a href="#video-element-box-vs-object-fit--3">截图只能说明结果，尺寸链才能说明根因</a
+            ><a href="#video-element-box-vs-object-fit--4">让视频元素真正受媒体舞台约束</a
+            ><a href="#video-element-box-vs-object-fit--5">只约束视频还不够，剩余空间也要稳定</a
+            ><a href="#video-element-box-vs-object-fit--6">原生控制条还带来平台差异</a
+            ><a href="#video-element-box-vs-object-fit--7">我现在怎样排查媒体裁切</a>
+          </details>
+          <div class="text">
+            <h2 id="video-element-box-vs-object-fit--1">
+              看起来已经 <code>contain</code>，视频为什么还会溢出
+            </h2>
+            <p>
+              在一个带
+              Header、媒体舞台和底部操作区的全屏预览里，普通窗口下视频显示正常；窗口高度降低、横屏使用，或者底部提示词变长后，视频底部的原生控制条会被裁掉。
+            </p>
+            <p>页面已经设置了：</p>
+            <div class="code">
+              <div><span>CSS</span><button class="copy">复制代码</button></div>
+              <pre tabindex="0"><code>video {
+  object-fit: contain;
+}
+</code></pre>
+            </div>
+            <p>因此我最初会自然地怀疑：是不是 Footer 太高、Padding 太大，或者视频比例计算不对。</p>
+            <p>
+              继续测量 DOM 后，问题才变得明确。父级媒体舞台已经获得了正确的 Grid 高度，但
+              <code>&#x3C;video></code> 元素自己的盒子比舞台更高，底部大约超出 36px。舞台又设置了
+              <code>overflow: hidden</code>，原生控制条刚好落在被裁切的区域。
+            </p>
+            <p><code>object-fit</code> 并没有失效。它只是解决了另一个问题。</p>
+            <h2 id="video-element-box-vs-object-fit--2">
+              <code>object-fit</code> 控制的是内容，不是元素盒子
+            </h2>
+            <p>调试图片和视频时，很容易把“媒体内容”和“媒体元素”当成同一层。</p>
+            <p>实际上需要分开看：</p>
+            <ul>
+              <li>Grid 或 Flex 决定父级可以分配多少空间；</li>
+              <li>
+                <code>width</code>、<code>height</code>、<code>max-width</code> 和
+                <code>max-height</code> 决定媒体元素盒子的大小；
+              </li>
+              <li><code>object-fit</code> 决定图片或视频内容怎样放进这个盒子；</li>
+              <li><code>overflow</code> 决定盒子超出父级后是否还能看见。</li>
+            </ul>
+            <p>
+              <code>object-fit: contain</code> 能保证视频画面在
+              <code>&#x3C;video></code> 盒子里保持比例，却不会主动把这个盒子缩到父容器以内。
+            </p>
+            <p>
+              如果元素仍然受到视频固有尺寸或旧高度规则影响，它完全可能先长得比父级更高，再在自己的盒子里正确地
+              <code>contain</code>。此时画面比例没问题，控制条仍然在父级外面。
+            </p>
+            <h2 id="video-element-box-vs-object-fit--3">截图只能说明结果，尺寸链才能说明根因</h2>
+            <p>这次我没有继续凭截图微调间距，而是同时记录了几个值：</p>
+            <div class="code">
+              <div><span>TEXT</span><button class="copy">复制代码</button></div>
+              <pre tabindex="0"><code>媒体舞台：top / bottom / height
+video 元素：top / bottom / height
+Footer：top
+父级 overflow
+</code></pre>
+            </div>
+            <p>修复前可以得到一条很清楚的关系：</p>
+            <div class="code">
+              <div><span>TEXT</span><button class="copy">复制代码</button></div>
+              <pre tabindex="0"><code>video bottom > stage bottom
+stage bottom = footer top
+overflow = hidden
+</code></pre>
+            </div>
+            <p>因此控制条裁切不是“看起来像溢出”，而是视频元素盒子真实越过了媒体舞台边界。</p>
+            <p>
+              这类数值还有一个好处：修改后可以用同一组指标验证，而不只是比较两张截图是否更顺眼。
+            </p>
+            <h2 id="video-element-box-vs-object-fit--4">让视频元素真正受媒体舞台约束</h2>
+            <p>
+              最终处理方式是把视频定位在舞台内部，让四个方向都以父级边界为约束，再使用最大宽高保持比例：
+            </p>
+            <div class="code">
+              <div><span>CSS</span><button class="copy">复制代码</button></div>
+              <pre tabindex="0"><code>.media-stage video {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 100%;
+  object-fit: contain;
+}
+</code></pre>
+            </div>
+            <p>这里每个属性承担的职责不同：</p>
+            <ul>
+              <li>
+                <code>position: absolute</code> 与 <code>inset: 0</code> 把可用边界交给媒体舞台；
+              </li>
+              <li><code>margin: auto</code> 让不足一边尺寸的视频保持居中；</li>
+              <li><code>max-width</code> 和 <code>max-height</code> 限制元素盒子本身；</li>
+              <li><code>width: auto</code> 与 <code>height: auto</code> 保留原始比例；</li>
+              <li><code>object-fit: contain</code> 继续处理盒子内部的媒体内容。</li>
+            </ul>
+            <p>修改后再次测量，视频底部与舞台底部对齐，溢出归零，原生控制条也完整进入可见区域。</p>
+            <h2 id="video-element-box-vs-object-fit--5">只约束视频还不够，剩余空间也要稳定</h2>
+            <p>
+              低高度窗口里，媒体舞台并不是唯一会失控的区域。底部提示词如果无限增长，仍然会持续挤压视频；操作按钮如果跟着文本换行，也可能离开视口。
+            </p>
+            <p>因此我同时补了几条响应式边界：</p>
+            <ul>
+              <li>低高度窗口压缩 Header 与 Footer 的非必要留白；</li>
+              <li>长提示词设置最大高度，并在自己的区域内滚动；</li>
+              <li>窄屏竖向排列提示词与操作按钮；</li>
+              <li>宽度足够时保持并排，避免无意义地增加 Footer 高度；</li>
+              <li>图片 Lightbox 继续使用原有布局，不让视频修复扩散到另一种媒体模式。</li>
+            </ul>
+            <p>
+              这些调整不是为了把所有元素都缩小，而是让每一层都知道自己的最大范围。父级空间、媒体盒子和文本区域同时受约束后，布局才不会把压力集中到视频控制条上。
+            </p>
+            <h2 id="video-element-box-vs-object-fit--6">原生控制条还带来平台差异</h2>
+            <p>
+              浏览器原生视频控制条并不是一套完全统一的 UI。不同浏览器、移动端 WebView
+              和编码比例可能影响它的高度、首帧尺寸和显示方式。
+            </p>
+            <p>
+              这次浏览器验证能够证明：在当前测试窗口中，视频元素不再越过媒体舞台，控制条完整可见。但它不能自动证明
+              Safari、Android WebView 和所有远程视频比例都没有差异。
+            </p>
+            <p>因此验证结果要拆开写：</p>
+            <ul>
+              <li>DOM 尺寸链已经证明元素盒子溢出归零；</li>
+              <li>目标浏览器中的低高度与横屏场景已经通过；</li>
+              <li>其他浏览器的原生控制条仍需要单独回归。</li>
+            </ul>
+            <h2 id="video-element-box-vs-object-fit--7">我现在怎样排查媒体裁切</h2>
+            <p>以后再遇到图片或视频显示不完整，我会先按下面的顺序检查：</p>
+            <div class="code">
+              <div><span>TEXT</span><button class="copy">复制代码</button></div>
+              <pre tabindex="0"><code>父级分配空间
+  -> 媒体元素真实盒子
+    -> 固有尺寸（intrinsic size）
+      -> width / height / max-* 约束
+        -> object-fit
+          -> overflow
+            -> Footer 与相邻区域位置
+</code></pre>
+            </div>
+            <p>
+              如果只盯着
+              <code>object-fit</code
+              >，很容易一直调整画面填充方式，却没有发现真正越界的是元素盒子本身。
+            </p>
+            <p>
+              这次问题留下的判断很简单：<strong
+                >媒体内容保持比例，不等于媒体元素已经服从容器尺寸。</strong
+              >
+            </p>
+          </div>
+          <div class="finish">
+            <a href="#blog">← 开发笔记</a><button class="top">回到顶部 ↑</button>
+          </div>
+          <div class="next">
+            <small>继续阅读</small
+            ><a href="#ai-creation-web-migration"
+              >把 AI 生图与生视频迁到 Web 时，真正需要迁移的是什么 →</a
+            >
+          </div>
+        </article>
+        <aside>
+          <img loading="lazy" alt="" src="../../src/assets/images/covers/scene-deepblue.webp" />
+          <div class="rail">
+            <div class="tools">
+              <strong>文章目录</strong
+              ><button class="type" aria-label="放大正文" aria-pressed="false">A＋</button>
+            </div>
+            <a href="#video-element-box-vs-object-fit--1"
+              >看起来已经 <code>contain</code>，视频为什么还会溢出</a
+            ><a href="#video-element-box-vs-object-fit--2"
+              ><code>object-fit</code> 控制的是内容，不是元素盒子</a
+            ><a href="#video-element-box-vs-object-fit--3">截图只能说明结果，尺寸链才能说明根因</a
+            ><a href="#video-element-box-vs-object-fit--4">让视频元素真正受媒体舞台约束</a
+            ><a href="#video-element-box-vs-object-fit--5">只约束视频还不够，剩余空间也要稳定</a
+            ><a href="#video-element-box-vs-object-fit--6">原生控制条还带来平台差异</a
+            ><a href="#video-element-box-vs-object-fit--7">我现在怎样排查媒体裁切</a>
+            <div class="linked">
+              <small>相关项目</small><a href="#ai-chat-app">AI Chat App →</a>
+            </div>
+            <button class="top">回到顶部 ↑</button>
+          </div>
+        </aside>
+      </div>
+    </main>
+    <main id="ai-creation-web-migration" class="read" data-area="blog" hidden>
+      <div class="reader">
+        <article>
+          <a class="back" href="#blog">← 开发笔记</a>
+          <div class="by"><strong>前端与移动端</strong>2026.08.04</div>
+          <h1>把 AI 生图与生视频迁到 Web 时，真正需要迁移的是什么</h1>
+          <div class="byline">
+            <img src="../../src/assets/images/profile/galilieo-avatar.webp" alt="" />Galilieo<span
+              >AI 应用 · Vue 3 · 异步任务</span
+            >
+          </div>
+          <details class="mobile">
+            <summary>目录</summary>
+            <a href="#ai-creation-web-migration--1">一开始，我以为主要工作是把移动端页面搬到 Web</a
+            ><a href="#ai-creation-web-migration--2">先建立完整链路，再决定组件怎样拆</a
+            ><a href="#ai-creation-web-migration--3">图片和视频有公共外壳，但不是同一张表单</a
+            ><a href="#ai-creation-web-migration--4">异步生成不是一个 <code>loading</code> 布尔值</a
+            ><a href="#ai-creation-web-migration--5">跨路由草稿是另一个状态所有权问题</a
+            ><a href="#ai-creation-web-migration--6">账户余额、基础消耗和画质价格不能混用</a
+            ><a href="#ai-creation-web-migration--7">验证要诚实覆盖当前阶段</a
+            ><a href="#ai-creation-web-migration--8">这次迁移留下的判断</a>
+          </details>
+          <div class="text">
+            <h2 id="ai-creation-web-migration--1">一开始，我以为主要工作是把移动端页面搬到 Web</h2>
+            <p>
+              移动端已经有自定义生图和生视频能力，Web
+              端要补上同样的入口。表面看，这像是把页面结构、表单和接口调用重新实现一遍。
+            </p>
+            <p>
+              真正开始梳理后，我发现两个项目的运行模型差异很大。移动端依赖
+              Ionic、Capacitor、原生保存与分享能力，Web 端使用 Vue 3、Vue Router、Pinia、Vue CLI 和
+              Webpack。页面生命周期、媒体能力、路由返回和资源处理都不能直接照搬。
+            </p>
+            <p>因此我先把原功能拆成两类：</p>
+            <ul>
+              <li>
+                可以复用的业务规则：配置加载、模板、参考图、提示词、任务状态、结果预览和历史记录；
+              </li>
+              <li>平台专属实现：原生保存、分享、App Bridge、Ionic 生命周期和移动端插件。</li>
+            </ul>
+            <p>
+              这一步决定了后续的边界。Web
+              页面需要保持用户目标一致，但不需要假装自己仍处在原生容器里。
+            </p>
+            <h2 id="ai-creation-web-migration--2">先建立完整链路，再决定组件怎样拆</h2>
+            <p>我把 Web 端能力画成一条完整流程：</p>
+            <div class="code">
+              <div><span>TEXT</span><button class="copy">复制代码</button></div>
+              <pre tabindex="0"><code>进入图片或视频工作区
+  -> 加载配置与快速模板
+    -> 填写提示词或使用提示词辅助
+      -> 上传参考图
+        -> 选择模板、风格或画质
+          -> 创建生成任务
+            -> 持续查询任务状态
+              -> 展示图片或视频结果
+                -> 预览、查看历史或复用提示词
+</code></pre>
+            </div>
+            <p>
+              如果只按页面截图拆组件，很容易把最重要的任务状态散落在按钮、表单和结果列表里。链路画清后，组件职责才更容易确定：编辑器收集输入，上传器管理参考图，任务管理器负责异步状态，预览组件负责媒体展示和资源释放，历史页面只消费已经完成的结果。
+            </p>
+            <h2 id="ai-creation-web-migration--3">图片和视频有公共外壳，但不是同一张表单</h2>
+            <p>
+              图片与视频都需要提示词、模板、参考图和生成按钮，看起来很适合完全复用。继续对比后，差异比共同点更影响状态设计：
+            </p>
+            <ul>
+              <li>配置来源与模板结构不同；</li>
+              <li>参考图数量不同；</li>
+              <li>图片有风格、画质与分辨率价格；</li>
+              <li>视频模板可能需要单图或首尾两图；</li>
+              <li>并发任务数量和预览方式不同；</li>
+              <li>请求参数与结果媒体类型不同。</li>
+            </ul>
+            <p>
+              最终我保留共享的提示词编辑、参考图上传和结果预览能力，让图片和视频工作区分别维护自己的配置与校验。这样没有把相似
+              UI 误认为相同业务状态，也避免在一个巨大的表单里堆叠大量类型判断。
+            </p>
+            <h2 id="ai-creation-web-migration--4">异步生成不是一个 <code>loading</code> 布尔值</h2>
+            <p>
+              图片与视频都不是请求结束后立刻得到最终资源。页面先创建任务，再根据任务标识持续查询状态，最后才能拿到媒体结果。
+            </p>
+            <p>
+              这意味着任务可能跨过页面隐藏、网络中断和用户切换。旧请求也可能晚于新任务返回。如果只在组件里写一个
+              <code>loading</code>，页面重新进入后就不知道应该继续等待、重新请求还是清理状态。
+            </p>
+            <p>我把任务流程集中到统一管理层，负责：</p>
+            <ul>
+              <li>创建任务并记录当前实例；</li>
+              <li>查询进度和最终结果；</li>
+              <li>区分生成失败与查询中断；</li>
+              <li>页面隐藏时暂停，恢复后继续；</li>
+              <li>网络中断后保留可恢复状态；</li>
+              <li>用户切换后清理旧任务；</li>
+              <li>丢弃已经失效的旧响应。</li>
+            </ul>
+            <p>
+              任务状态稳定后，页面只需要把结果交给图片缩放或视频预览，而不需要自己理解所有异步边界。
+            </p>
+            <h2 id="ai-creation-web-migration--5">跨路由草稿是另一个状态所有权问题</h2>
+            <p>
+              角色创建页中，用户已经填写名称、性别、标签和介绍，然后点击“使用 AI
+              生成图片”。如果直接跳转到图片工作区，原页面没有持续挂载，返回后表单会恢复成默认状态。
+            </p>
+            <p>
+              简单把整个表单放进全局 store
+              也不够。用户可能在生成期间切换账号，或者开始新的草稿；旧图片结果不能覆盖当前内容。
+            </p>
+            <p>最终流程是：</p>
+            <div class="code">
+              <div><span>TEXT</span><button class="copy">复制代码</button></div>
+              <pre tabindex="0"><code>离开角色创建页
+  -> 保存当前用户的草稿
+    -> 生成一次性草稿令牌
+      -> 进入图片工作区
+        -> 生成并选择图片
+          -> 返回角色创建页
+            -> 校验用户与令牌
+              -> 恢复表单并回填图片
+</code></pre>
+            </div>
+            <p>
+              用户标识解决跨账号污染，一次性令牌解决旧结果覆盖新草稿。它们都属于流程身份，不应该由组件是否还在
+              DOM 中决定。
+            </p>
+            <h2 id="ai-creation-web-migration--6">账户余额、基础消耗和画质价格不能混用</h2>
+            <p>
+              页面同时展示账户余额和生成消耗。图片配置中还可能有基础价格与不同分辨率价格。如果都笼统地叫“站内额度”，很容易在模板或校验中拿错字段。
+            </p>
+            <p>
+              我把三种语义分开：用户账户中的真实余额、当前生成方案的基础消耗、具体画质选项的价格。余额不足时可以打开已有额度购买入口，但购买完成后不自动重新提交任务，避免重复生成或重复扣费。
+            </p>
+            <p>
+              这里让我再次意识到，字段值相同不代表语义相同。前端状态应该按照数据职责命名和传递，而不是只按照页面上显示的数字组织。
+            </p>
+            <h2 id="ai-creation-web-migration--7">验证要诚实覆盖当前阶段</h2>
+            <p>
+              这一轮完成了页面结构、参考图、提示词辅助、模板选择、任务状态、预览、历史、跨路由草稿、多语言和响应式处理，也通过了定向检查与生产构建。
+            </p>
+            <p>仍需要真实账号和后端环境继续验证：</p>
+            <ul>
+              <li>完整图片与视频生成；</li>
+              <li>长时间任务、服务错误和查询恢复；</li>
+              <li>余额不足与购买后的刷新；</li>
+              <li>不同会员或活动下的动态价格；</li>
+              <li>Safari、Chrome 和移动端浏览器的视频差异；</li>
+              <li>多语言真实排版与阿拉伯语 RTL；</li>
+              <li>图片回填后的最终角色创建。</li>
+            </ul>
+            <p>因此当前结论是“Web 端结构与任务链路已经建立”，而不是“所有生产场景已经完成联调”。</p>
+            <h2 id="ai-creation-web-migration--8">这次迁移留下的判断</h2>
+            <p>
+              跨端迁移的核心不是复制原平台的页面，而是识别哪些业务语义必须保留，哪些能力应该由目标平台重新表达。
+            </p>
+            <p>
+              以后再处理类似任务，我会先拆分业务规则、平台能力、异步状态和跨页面身份，再决定组件与
+              store。这样能够更早发现那些从截图里看不出来、却会在真实流程中丢失的状态。
+            </p>
+          </div>
+          <div class="finish">
+            <a href="#blog">← 开发笔记</a><button class="top">回到顶部 ↑</button>
+          </div>
+          <div class="next">
+            <small>继续阅读</small
+            ><a href="#chat-tts-three-boundaries">一个聊天 TTS 按钮，为什么要拆成三层边界 →</a>
+          </div>
+        </article>
+        <aside>
+          <div class="rail">
+            <div class="tools">
+              <strong>文章目录</strong
+              ><button class="type" aria-label="放大正文" aria-pressed="false">A＋</button>
+            </div>
+            <a href="#ai-creation-web-migration--1">一开始，我以为主要工作是把移动端页面搬到 Web</a
+            ><a href="#ai-creation-web-migration--2">先建立完整链路，再决定组件怎样拆</a
+            ><a href="#ai-creation-web-migration--3">图片和视频有公共外壳，但不是同一张表单</a
+            ><a href="#ai-creation-web-migration--4">异步生成不是一个 <code>loading</code> 布尔值</a
+            ><a href="#ai-creation-web-migration--5">跨路由草稿是另一个状态所有权问题</a
+            ><a href="#ai-creation-web-migration--6">账户余额、基础消耗和画质价格不能混用</a
+            ><a href="#ai-creation-web-migration--7">验证要诚实覆盖当前阶段</a
+            ><a href="#ai-creation-web-migration--8">这次迁移留下的判断</a>
+            <div class="linked">
+              <small>相关项目</small><a href="#ai-chat-app">AI Chat App →</a>
+            </div>
+            <button class="top">回到顶部 ↑</button>
+          </div>
+        </aside>
+      </div>
+    </main>
+    <main id="chat-tts-three-boundaries" class="read" data-area="blog" hidden>
+      <div class="reader">
+        <article>
+          <a class="back" href="#blog">← 开发笔记</a>
+          <div class="by"><strong>前端与移动端</strong>2026.08.04</div>
+          <h1>一个聊天 TTS 按钮，为什么要拆成三层边界</h1>
+          <div class="byline">
+            <img src="../../src/assets/images/profile/galilieo-avatar.webp" alt="" />Galilieo<span
+              >Ionic · Vue 3 · TTS</span
+            >
+          </div>
+          <details class="mobile">
+            <summary>目录</summary>
+            <a href="#chat-tts-three-boundaries--1">页面上只有一个按钮，背后却不是一个状态</a
+            ><a href="#chat-tts-three-boundaries--2">第一层：会话字段决定功能是否开放</a
+            ><a href="#chat-tts-three-boundaries--3">第二层：消息是否适合朗读，是另一条规则</a
+            ><a href="#chat-tts-three-boundaries--4">角色、消息和播放器需要不同身份</a
+            ><a href="#chat-tts-three-boundaries--5">购买动作应该复用已有业务入口</a
+            ><a href="#chat-tts-three-boundaries--6">页面离开和 App 进入后台不是同一件事</a
+            ><a href="#chat-tts-three-boundaries--7">分层验证服务链路，也要保持发布边界</a
+            ><a href="#chat-tts-three-boundaries--8">验证结果与剩余边界</a
+            ><a href="#chat-tts-three-boundaries--9">这次问题留下的判断</a>
+          </details>
+          <div class="text">
+            <h2 id="chat-tts-three-boundaries--1">页面上只有一个按钮，背后却不是一个状态</h2>
+            <p>
+              聊天消息旁边的语音按钮看起来很简单：点击后生成音频，再播放或暂停。实际联调时，问题分散在多个层次：有些会话没有开放语音，有些消息只有旁白没有对白，流式文本尚未结束，签名服务可能要求购买，缓存消息可能没有完整业务标识，App
+              进入后台后页面也不一定卸载。
+            </p>
+            <p>
+              如果把这些条件都压进按钮的
+              <code>v-if</code>，界面可能看起来正确，请求和播放器仍然会留下绕过路径。
+            </p>
+            <p>我最后把 TTS 拆成三层：</p>
+            <ol>
+              <li>会话权限：当前对话是否开放 TTS；</li>
+              <li>消息资格：这条消息是否存在真正需要朗读的内容；</li>
+              <li>请求与播放安全：点击后是否具备有效标识、文本和可控的播放器生命周期。</li>
+            </ol>
+            <h2 id="chat-tts-three-boundaries--2">第一层：会话字段决定功能是否开放</h2>
+            <p>
+              后端在创建会话时返回一个布尔开关。前端需要把它保存到会话记录，再从当前会话传递到消息组件。
+            </p>
+            <p>
+              这里使用严格布尔判断：只有明确为 <code>true</code> 才开放；字段缺失、<code
+                >false</code
+              >
+              或其他类型都按关闭处理。这样可以避免旧会话或异常响应意外显示功能。
+            </p>
+            <p>
+              按钮和隐藏音频元素受这个开关控制，但请求处理函数仍会再次检查。UI
+              条件只负责展示，不能作为唯一的权限保护；旧状态、手动事件或异步更新都可能绕过它。
+            </p>
+            <h2 id="chat-tts-three-boundaries--3">第二层：消息是否适合朗读，是另一条规则</h2>
+            <p>
+              产品规则确认后，纯旁白不生成语音，包含有效对白的消息才显示入口。会话开放不代表每一条消息都适合
+              TTS。
+            </p>
+            <p>项目内容使用半角双引号标记对白。我把消息拆成：</p>
+            <div class="code">
+              <div><span>TEXT</span><button class="copy">复制代码</button></div>
+              <pre tabindex="0"><code>text    -> 真正朗读的对白
+context -> 去掉对白后的动作、旁白和场景
+</code></pre>
+            </div>
+            <p>
+              <code>context</code>
+              只给语音服务提供语气参考，不应该被读出来；没有对白时，前端隐藏按钮并在请求层阻止空文本。
+            </p>
+            <p>
+              流式消息还增加了一个时机问题。文本没有完成时，估算函数可能只能返回一个很短的兜底秒数；最终内容到达后重新估算，用户会看到数字跳变。处理方式是流式阶段不持久化兜底值，等消息稳定后再计算和保存。
+            </p>
+            <h2 id="chat-tts-three-boundaries--4">角色、消息和播放器需要不同身份</h2>
+            <p>联调过程中，我逐渐确认了三个容易混用的标识：</p>
+            <ul>
+              <li>角色稳定标识：决定同一角色长期复用哪一种声音；</li>
+              <li>业务消息标识：用于签名、缓存和消息级请求；</li>
+              <li>音频元素：决定浏览器里当前真正播放的是哪一个实例。</li>
+            </ul>
+            <p>
+              早期播放器用业务消息标识派发互斥事件。部分缓存音频没有完整消息标识，结果是两条音频都能播放，却无法互相通知暂停。
+            </p>
+            <p>
+              我没有为缓存消息伪造业务
+              ID，而是让播放器使用真实音频元素作为运行时身份：当前元素继续播放，其他元素立即暂停；不携带播放源的全局事件仍表示“暂停全部”。
+            </p>
+            <p>
+              业务身份保持业务含义，运行时身份由真实对象承担，修改范围更小，也不会影响消息持久化和接口参数。
+            </p>
+            <h2 id="chat-tts-three-boundaries--5">购买动作应该复用已有业务入口</h2>
+            <p>
+              生成音频前的签名响应可能带回购买动作。前端不需要再做一套新的弹窗，只需把不同动作映射到项目已有的额度或订阅入口。
+            </p>
+            <p>
+              这类响应也再次说明，TTS
+              不是一个纯媒体接口。会话权限、余额、订阅、签名有效期和生成服务共同决定最终结果。组件只处理按钮展示，动作分发和请求安全应该留在已有业务层。
+            </p>
+            <h2 id="chat-tts-three-boundaries--6">页面离开和 App 进入后台不是同一件事</h2>
+            <p>
+              原页面已经在正常离开时停止音频，但 iOS 锁屏或 App 切到后台时，Ionic
+              缓存页仍然存在，页面离开生命周期不会稳定触发，音频会继续播放。
+            </p>
+            <p>
+              最终在 Capacitor 全局 App 生命周期中监听活跃状态：当 App
+              进入非活跃状态时，暂停缓存聊天页中的音频，并同步播放器状态。返回前台后不自动继续播放，用户可以主动重新开始。
+            </p>
+            <p>
+              这个问题的根因不在
+              <code>&#x3C;audio></code> 的暂停方法，而在于最初选择了错误的生命周期信号。
+            </p>
+            <h2 id="chat-tts-three-boundaries--7">分层验证服务链路，也要保持发布边界</h2>
+            <p>
+              联调早期，正式应用链路尚未完全可用。我把验证拆成服务可达、请求认证、语音生成和 iOS
+              WebView 播放四个层次，根据每一层的响应继续缩小问题范围。
+            </p>
+            <p>
+              技术验证不能绕过正式应用服务的权限与额度控制，也不能把服务间配置带进客户端源码。验证完成后，前端只保留已经确认的文本拆分、语言映射、声音复用和播放器能力，网络入口仍由正式发布架构负责。
+            </p>
+            <h2 id="chat-tts-three-boundaries--8">验证结果与剩余边界</h2>
+            <p>目前已经验证：</p>
+            <ul>
+              <li>会话关闭时不展示也不能触发请求；</li>
+              <li>纯旁白不显示入口，旁白加对白仍可朗读；</li>
+              <li>流式完成后重新估算时长；</li>
+              <li>开场消息具备有效标识时可以生成；</li>
+              <li>同一角色复用稳定声音；</li>
+              <li>多条缓存音频保持互斥；</li>
+              <li>iOS 切后台或锁屏时停止播放；</li>
+              <li>定向测试与生产构建通过。</li>
+            </ul>
+            <p>仍需继续覆盖：</p>
+            <ul>
+              <li>不同 Android 与 iOS 版本的完整真机矩阵；</li>
+              <li>真实付费限制账号的购买流程；</li>
+              <li>签名过期、连续点击和快速切换角色；</li>
+              <li>后端调整对白格式后的兼容范围。</li>
+            </ul>
+            <h2 id="chat-tts-three-boundaries--9">这次问题留下的判断</h2>
+            <p>
+              会话是否开放、消息是否适合朗读、请求是否安全，是三个不同层次。把它们分开后，按钮展示、内容规则和播放器生命周期各自拥有清楚的职责。
+            </p>
+            <p>
+              以后看到一个“点击后没反应”的媒体按钮，我不会只检查组件状态。更完整的排查应该同时包含功能权限、内容资格、服务链路、运行时身份和
+              App 生命周期。
+            </p>
+          </div>
+          <div class="finish">
+            <a href="#blog">← 开发笔记</a><button class="top">回到顶部 ↑</button>
+          </div>
+          <div class="next">
+            <small>继续阅读</small
+            ><a href="#first-internship-collaboration"
+              >进入第一份开发实习后，我对真实项目协作的理解 →</a
+            >
+          </div>
+        </article>
+        <aside>
+          <img loading="lazy" alt="" src="../../src/assets/images/covers/scene-stardust.webp" />
+          <div class="rail">
+            <div class="tools">
+              <strong>文章目录</strong
+              ><button class="type" aria-label="放大正文" aria-pressed="false">A＋</button>
+            </div>
+            <a href="#chat-tts-three-boundaries--1">页面上只有一个按钮，背后却不是一个状态</a
+            ><a href="#chat-tts-three-boundaries--2">第一层：会话字段决定功能是否开放</a
+            ><a href="#chat-tts-three-boundaries--3">第二层：消息是否适合朗读，是另一条规则</a
+            ><a href="#chat-tts-three-boundaries--4">角色、消息和播放器需要不同身份</a
+            ><a href="#chat-tts-three-boundaries--5">购买动作应该复用已有业务入口</a
+            ><a href="#chat-tts-three-boundaries--6">页面离开和 App 进入后台不是同一件事</a
+            ><a href="#chat-tts-three-boundaries--7">分层验证服务链路，也要保持发布边界</a
+            ><a href="#chat-tts-three-boundaries--8">验证结果与剩余边界</a
+            ><a href="#chat-tts-three-boundaries--9">这次问题留下的判断</a>
+            <div class="linked">
+              <small>相关项目</small><a href="#ai-chat-app">AI Chat App →</a>
+            </div>
+            <button class="top">回到顶部 ↑</button>
+          </div>
+        </aside>
+      </div>
+    </main>
+    <main id="first-internship-collaboration" class="read" data-area="blog" hidden>
+      <div class="reader">
+        <article>
+          <a class="back" href="#blog">← 开发笔记</a>
+          <div class="by"><strong>实习复盘</strong>2026.08.04</div>
+          <h1>进入第一份开发实习后，我对真实项目协作的理解</h1>
+          <div class="byline">
+            <img src="../../src/assets/images/profile/galilieo-avatar.webp" alt="" />Galilieo<span
+              >实习 · 协作 · 工程实践</span
+            >
+          </div>
+          <details class="mobile">
+            <summary>目录</summary>
+            <a href="#first-internship-collaboration--1">刚开始时，我更关注自己改了多少代码</a
+            ><a href="#first-internship-collaboration--2">整合代码不等于拥有来源分支的实现</a
+            ><a href="#first-internship-collaboration--3"
+              >产品规则不清楚时，技术上能修也不应该先修</a
+            ><a href="#first-internship-collaboration--4">构建通过和真实可用之间还有很长一段路</a
+            ><a href="#first-internship-collaboration--5">真实协作还包括知道什么时候不要扩大范围</a
+            ><a href="#first-internship-collaboration--6">我现在怎样记录一项实习工作</a
+            ><a href="#first-internship-collaboration--7">到目前为止，我对协作最直接的理解</a>
+          </details>
+          <div class="text">
+            <h2 id="first-internship-collaboration--1">刚开始时，我更关注自己改了多少代码</h2>
+            <p>
+              进入第一份开发实习后，我最先接触的是环境搭建、页面维护和 Bug
+              修复。那时我会下意识把一天的工作理解成文件数量、提交数量和功能列表：改了几个页面、跑了几次构建、提交了多少代码。
+            </p>
+            <p>
+              继续参与跨平台项目后，我发现这些数字很难说明真正的工作。一次提交可能只是把来源分支合入当前版本，主要代码来自其他同事；一个只改几行的修复，也可能需要先弄清
+              Ionic
+              缓存、系统手势和原生生命周期。协作中的可信度来自边界清楚，而不是把所有变化都算成自己的成果。
+            </p>
+            <h2 id="first-internship-collaboration--2">整合代码不等于拥有来源分支的实现</h2>
+            <p>
+              多人项目经常需要把公共功能、平台适配和当前任务放到同一分支。合并完成后，Git diff
+              会同时出现许多文件，但这不代表这些功能都由执行合并的人开发。
+            </p>
+            <p>我现在会先区分三类内容：</p>
+            <ol>
+              <li>来源分支已经完成的功能，我负责的是整合与冲突处理；</li>
+              <li>为当前平台补充的适配，我负责实现和验证；</li>
+              <li>工作区里原本存在的本地修改，与当前任务无关，需要保持原样。</li>
+            </ol>
+            <p>
+              提交前，我会检查父提交、改动范围和工作区状态，精确暂存业务文件。这样既能保护同事的成果，也能避免把本地配置、锁文件或个人计划带入公司提交。
+            </p>
+            <p>
+              这种区分同样适用于作品集。公开描述里可以写“参与整合并保护平台差异”，却不能把来源分支中的广告、埋点、插件或其他同事完成的功能都写成个人实现。
+            </p>
+            <h2 id="first-internship-collaboration--3">产品规则不清楚时，技术上能修也不应该先修</h2>
+            <p>一些问题从页面看像是 Bug，继续沟通后才发现它们取决于产品规则。</p>
+            <p>
+              聊天语音就是一个例子。纯旁白没有生成结果，最初可以从多个方向处理：修改文本提取、继续向后端请求、增加失败提示，或者直接隐藏入口。最后确认产品规则是“纯旁白不生成语音”，前端的职责才变得清楚：会话级开关决定功能是否开放，消息内容决定当前入口是否出现，请求层继续保留安全校验。
+            </p>
+            <p>
+              签到奖励也类似。页面上只是一个数字，但它可能表示非会员宣传值、不同订阅档位的每日权益，或接口返回的实际领取结果。如果没有先确认数据来源，直接把数字写进两个组件，只会制造下一次不一致。
+            </p>
+            <p>
+              我逐渐接受了一件事：暂停修改并等待规则确认，不代表没有推进。只要已经把问题、数据来源和可选方案整理清楚，这本身就是协作的一部分。
+            </p>
+            <h2 id="first-internship-collaboration--4">构建通过和真实可用之间还有很长一段路</h2>
+            <p>跨平台项目里，代码验证和场景验证证明的是不同事情。</p>
+            <p>
+              生产构建通过，可以说明类型、依赖和打包链路没有被破坏；定向测试可以证明某些纯逻辑和状态分支；浏览器探针能观察
+              DOM、路由和样式时序；iPhone 或 Android 真机才能确认系统手势、WebView
+              媒体播放、安全区与 App 生命周期。
+            </p>
+            <p>
+              我曾经遇到页面代码已经更新，但真机仍运行旧 Web
+              Bundle。只看构建输出会误以为修复无效，检查打包复制时间后才发现原生工程没有加载最新资源。
+            </p>
+            <p>所以现在的复盘会明确写：</p>
+            <ul>
+              <li>哪些只通过代码与构建验证；</li>
+              <li>哪些已经在浏览器运行态复现；</li>
+              <li>哪些经过 iOS 或 Android 真机确认；</li>
+              <li>哪些仍需要真实账号、后端环境或更多系统版本。</li>
+            </ul>
+            <p>把未验证项写出来不会削弱结果，它能防止下一位协作者把阶段性完成误认为完整闭环。</p>
+            <h2 id="first-internship-collaboration--5">真实协作还包括知道什么时候不要扩大范围</h2>
+            <p>
+              项目里经常存在与当前任务无关的基线问题，例如全量测试引用了已经删除的示例页面，或
+              ESLint 配置本身无法加载。它们确实需要处理，但不适合在每一次业务修复里顺手修改。
+            </p>
+            <p>
+              我会先用定向测试、构建和静态检查验证当前范围，再把基线阻塞单独记录。如果为了让“全量通过”看起来更完整而同时改测试配置、路由和业务页面，审查者就很难判断真正的修复是什么，回滚也会变得困难。
+            </p>
+            <p>
+              范围控制不是只改最少的行数。一个缓存页面问题可能需要增加状态门禁、请求版本或生命周期清理；只要这些修改都服务于同一个根因，它仍然是聚焦的。相反，顺手重构无关模块，即使代码更漂亮，也会增加协作成本。
+            </p>
+            <h2 id="first-internship-collaboration--6">我现在怎样记录一项实习工作</h2>
+            <p>整理一项工作时，我会尽量留下六部分：</p>
+            <ol>
+              <li>用户看到了什么问题；</li>
+              <li>当前页面、平台和数据有哪些约束；</li>
+              <li>我收集了哪些证据，又排除了哪些方向；</li>
+              <li>最终选择了什么方案，为什么没有采用其他方案；</li>
+              <li>代码、构建、浏览器和真机分别验证了什么；</li>
+              <li>哪些结果仍由后端、产品或后续回归确认。</li>
+            </ol>
+            <p>
+              这套方法帮助我在团队交接、简历和面试之间保持同一份事实。日报可以保留当天过程，项目页展示公开案例，技术文章再讲完整机制；三者不需要复制同一段文字。
+            </p>
+            <h2 id="first-internship-collaboration--7">到目前为止，我对协作最直接的理解</h2>
+            <p>
+              真实项目协作不是一个人把所有问题都解决，而是让每个问题有清楚的归属、证据和下一步。知道代码来自哪里，知道当前结论能证明到哪一层，知道什么时候需要产品确认，知道哪些文件不应该进入提交，这些事情和写出功能同样重要。
+            </p>
+            <p>我仍在学习如何更快地沟通和估算，但至少已经不再把“提交完成”自动等同于“工作完成”。</p>
+          </div>
+          <div class="finish">
+            <a href="#blog">← 开发笔记</a><button class="top">回到顶部 ↑</button>
+          </div>
+          <div class="next">
+            <small>继续阅读</small
+            ><a href="#capacitor-android-media-save-debugging"
+              >一个两行修复，为什么从 Vue 一直追到了 Android 原生插件？ →</a
+            >
+          </div>
+        </article>
+        <aside>
+          <div class="rail">
+            <div class="tools">
+              <strong>文章目录</strong
+              ><button class="type" aria-label="放大正文" aria-pressed="false">A＋</button>
+            </div>
+            <a href="#first-internship-collaboration--1">刚开始时，我更关注自己改了多少代码</a
+            ><a href="#first-internship-collaboration--2">整合代码不等于拥有来源分支的实现</a
+            ><a href="#first-internship-collaboration--3"
+              >产品规则不清楚时，技术上能修也不应该先修</a
+            ><a href="#first-internship-collaboration--4">构建通过和真实可用之间还有很长一段路</a
+            ><a href="#first-internship-collaboration--5">真实协作还包括知道什么时候不要扩大范围</a
+            ><a href="#first-internship-collaboration--6">我现在怎样记录一项实习工作</a
+            ><a href="#first-internship-collaboration--7">到目前为止，我对协作最直接的理解</a>
+            <div class="linked">
+              <small>相关项目</small><a href="#ai-chat-app">AI Chat App →</a>
+            </div>
+            <button class="top">回到顶部 ↑</button>
+          </div>
+        </aside>
+      </div>
+    </main>
+    <main id="capacitor-android-media-save-debugging" class="read" data-area="blog" hidden>
+      <div class="reader">
+        <article>
+          <a class="back" href="#blog">← 开发笔记</a>
+          <div class="by"><strong>前端与移动端</strong>2026.07.17</div>
+          <h1>一个两行修复，为什么从 Vue 一直追到了 Android 原生插件？</h1>
+          <div class="byline">
+            <img src="../../src/assets/images/profile/galilieo-avatar.webp" alt="" />Galilieo<span
+              >Vue 3 · Capacitor · Android · 问题排查</span
+            >
+          </div>
+          <details class="mobile">
+            <summary>目录</summary>
+            <a href="#capacitor-android-media-save-debugging--1">三个看起来矛盾的现象</a
+            ><a href="#capacitor-android-media-save-debugging--2">正常路径就是现成的对照组</a
+            ><a href="#capacitor-android-media-save-debugging--3">旧链路首先暴露了视频问题</a
+            ><a href="#capacitor-android-media-save-debugging--4"
+              ><code>registerPlugin()</code> 只创建了代理</a
+            ><a href="#capacitor-android-media-save-debugging--5">正常插件已经完成了 Android 适配</a
+            ><a href="#capacitor-android-media-save-debugging--6">Git 历史补上了缺失的一半</a
+            ><a href="#capacitor-android-media-save-debugging--7">为什么没有恢复旧插件</a
+            ><a href="#capacitor-android-media-save-debugging--8">验证的不只是“能够保存”</a
+            ><a href="#capacitor-android-media-save-debugging--9">这次真正留下的方法</a>
+          </details>
+          <div class="text">
+            <p>这次 Bug 最后只改了两处调用。</p>
+            <p>
+              难的不是怎么改，而是先确认为什么只应该改这两处。问题同时经过 Vue 页面、JavaScript
+              工具函数、Capacitor 插件和 Android 原生代码，中间还夹着一段已经被遗忘的 Git
+              历史。如果只看最终
+              diff，它很像一次普通的函数替换；如果没有前面的证据，这个替换其实只是猜测。
+            </p>
+            <h2 id="capacitor-android-media-save-debugging--1">三个看起来矛盾的现象</h2>
+            <p>Android 端最初有四个表现：</p>
+            <ul>
+              <li>在角色相册中长按图片或视频，点击 Save 后保存失败；</li>
+              <li>同一个长按菜单中的 Delete 可以正常执行；</li>
+              <li>点击媒体进入预览页后，再点击 Save，却可以正常保存；</li>
+              <li>另一个生成结果页面中的图片和视频也无法保存。</li>
+            </ul>
+            <p>
+              第一反应很容易落到权限、媒体 URL 或 Android
+              存储上。但“同一个媒体在预览页可以保存”改变了排查方向。
+            </p>
+            <p>
+              Delete
+              正常，说明长按识别、菜单和当前媒体对象没有整体失效。媒体能够显示并进入预览，说明 URL
+              至少不是普遍为空。预览页又能写入相册，说明 Android
+              的保存权限和相册能力也没有整体失效。
+            </p>
+            <p>剩下更值得怀疑的是：这些入口并没有走同一条保存链路。</p>
+            <h2 id="capacitor-android-media-save-debugging--2">正常路径就是现成的对照组</h2>
+            <p>我从用户实际点击的 Save 往下追，得到三条路径：</p>
+            <div class="code">
+              <div><span>TEXT</span><button class="copy">复制代码</button></div>
+              <pre tabindex="0"><code>角色相册长按保存
+→ handleAlbumItemSave
+→ savePicture(url)
+→ 失败
+</code></pre>
+            </div>
+            <div class="code">
+              <div><span>TEXT</span><button class="copy">复制代码</button></div>
+              <pre tabindex="0"><code>角色相册预览保存
+→ SaveImg
+→ saveImageToGallery(url, isVideo)
+→ 成功
+</code></pre>
+            </div>
+            <div class="code">
+              <div><span>TEXT</span><button class="copy">复制代码</button></div>
+              <pre tabindex="0"><code>生成结果保存
+→ saveMedia
+→ savePicture(url)
+→ 失败
+</code></pre>
+            </div>
+            <p>把结果放在一起，第一次分叉已经很清楚：</p>
+            <table>
+              <thead>
+                <tr>
+                  <th>保存入口</th>
+                  <th>保存方法</th>
+                  <th>结果</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>角色相册长按</td>
+                  <td><code>savePicture</code></td>
+                  <td>失败</td>
+                </tr>
+                <tr>
+                  <td>角色相册预览</td>
+                  <td><code>saveImageToGallery</code></td>
+                  <td>成功</td>
+                </tr>
+                <tr>
+                  <td>生成结果页面</td>
+                  <td><code>savePicture</code></td>
+                  <td>失败</td>
+                </tr>
+              </tbody>
+            </table>
+            <p>
+              所有失败入口都经过 <code>savePicture</code>，正常入口则经过
+              <code>saveImageToGallery</code>。
+            </p>
+            <p>
+              这一步让我没有继续扩大搜索范围。权限、下载和 MediaStore
+              仍然可能参与问题，但应该先看两个函数到底有什么不同。
+            </p>
+            <h2 id="capacitor-android-media-save-debugging--3">旧链路首先暴露了视频问题</h2>
+            <p><code>saveImageToGallery</code> 明确接收媒体类型：</p>
+            <div class="code">
+              <div><span>TS</span><button class="copy">复制代码</button></div>
+              <pre
+                tabindex="0"
+              ><code>export const saveImageToGallery = async (photo: string, isVideo: boolean) => {
+  return isVideo
+    ? ChatSavePhoto.downloadVideo({ url: photo })
+    : ChatSavePhoto.savePhoto({ url: photo })
+}
+</code></pre>
+            </div>
+            <p>图片和视频从这里开始就是两条原生路径。</p>
+            <p>
+              <code>savePicture</code> 的做法不同。它先通过
+              <code>CapacitorHttp</code> 下载网络资源，再把结果交给另一个保存方法：
+            </p>
+            <div class="code">
+              <div><span>TS</span><button class="copy">复制代码</button></div>
+              <pre tabindex="0"><code>export const savePicture = async (webUrl: string) => {
+  const response = await CapacitorHttp.get({
+    url: webUrl,
+    responseType: 'blob',
+  })
+
+  await savePhotoOnline(response.data)
+}
+</code></pre>
+            </div>
+            <p>继续向下看，文件名被固定成了 JPG：</p>
+            <div class="code">
+              <div><span>TS</span><button class="copy">复制代码</button></div>
+              <pre tabindex="0"><code>await SaveImage.saveBase64({
+  data: base64Data,
+  fileName: `${Date.now()}.jpg`,
+})
+</code></pre>
+            </div>
+            <p>
+              这条链路没有 <code>isVideo</code>、视频 MIME Type 或
+              <code>.mp4</code> 扩展名。即使原生插件仍然可用，它也不应该承担视频保存。
+            </p>
+            <p>
+              这能解释视频失败，却还不能解释图片为什么也失败。下一步必须确认
+              <code>SaveImage</code> 在 Android 中到底是什么。
+            </p>
+            <h2 id="capacitor-android-media-save-debugging--4">
+              <code>registerPlugin()</code> 只创建了代理
+            </h2>
+            <p>前端仍然保留着插件声明：</p>
+            <div class="code">
+              <div><span>TS</span><button class="copy">复制代码</button></div>
+              <pre tabindex="0"><code>const SaveImage = registerPlugin('SaveImage')
+</code></pre>
+            </div>
+            <p>这行代码很容易制造一种错觉：插件已经注册，所以 Android 应该能够调用它。</p>
+            <p>
+              但 Capacitor 的 <code>registerPlugin()</code> 只会在 JavaScript 层创建代理。Android
+              端还需要存在名称对应的原生实现，例如：
+            </p>
+            <div class="code">
+              <div><span>JAVA</span><button class="copy">复制代码</button></div>
+              <pre tabindex="0"><code>@CapacitorPlugin(name = "SaveImage")
+public class SaveImagePlugin extends Plugin {
+    // ...
+}
+</code></pre>
+            </div>
+            <p>我先查看当前 Android 插件列表：</p>
+            <div class="code">
+              <div><span>BASH</span><button class="copy">复制代码</button></div>
+              <pre tabindex="0"><code>npx cap ls android
+</code></pre>
+            </div>
+            <p>
+              结果中能找到 <code>chat-savephoto</code>，找不到 <code>SaveImage</code>。继续搜索
+              Android 原生工程，也没有对应的插件类和注册代码。
+            </p>
+            <p>于是图片失败的链路闭合了：</p>
+            <div class="code">
+              <div><span>TEXT</span><button class="copy">复制代码</button></div>
+              <pre tabindex="0"><code>savePicture(url)
+→ SaveImage.saveBase64(...)
+→ JavaScript 代理存在
+→ Android 原生实现不存在
+→ 运行时失败
+</code></pre>
+            </div>
+            <p>
+              这类问题可以绕过前端静态检查。import 正常、函数存在、TypeScript
+              不报错、生产构建通过，都不能证明目标平台真的实现了这个插件。只有调用进入原生桥时，缺失才会暴露。
+            </p>
+            <h2 id="capacitor-android-media-save-debugging--5">正常插件已经完成了 Android 适配</h2>
+            <p>
+              插件列表只能证明 <code>ChatSavePhoto</code> 已被 Android
+              识别，我又继续查看了它的原生实现。
+            </p>
+            <p>
+              图片保存会下载 URL，根据文件内容识别 JPEG、PNG、GIF 或 WebP，设置对应的 MIME Type
+              和扩展名，再写入 <code>MediaStore.Images</code>。视频保存使用 <code>.mp4</code> 和
+              <code>video/mp4</code>，写入 <code>MediaStore.Video</code>。
+            </p>
+            <p>
+              它也处理了 Android 版本差异：Android 10 及以上使用
+              MediaStore，更低版本写入公共目录后通知媒体扫描器刷新。
+            </p>
+            <p>
+              因此，<code>saveImageToGallery</code> 不是一个只适用于 iOS
+              的前端包装。它背后的插件已经同时具备 Android
+              图片和视频保存能力。角色相册预览页的真机结果又提供了直接证据：这条链路在当前应用中确实可以工作。
+            </p>
+            <h2 id="capacitor-android-media-save-debugging--6">Git 历史补上了缺失的一半</h2>
+            <p>
+              当前状态已经足够解释
+              Bug，但还解释不了“为什么项目里会同时存在一条有效链路和一条失效链路”。
+            </p>
+            <p>
+              查看 Git 历史后，我发现旧 Android 工程曾经有 <code>SaveImagePlugin</code>，<code
+                >savePicture()</code
+              >
+              在那个阶段并不是死代码。后来 Android
+              工程调整包路径和原生目录，旧插件被删除，新入口没有重新注册它；前端包装函数却继续保留。
+            </p>
+            <p>之后公共代码中出现了平台判断：</p>
+            <div class="code">
+              <div><span>TS</span><button class="copy">复制代码</button></div>
+              <pre tabindex="0"><code>if (Capacitor.getPlatform() === 'ios') {
+  return saveImageToGallery(url, isVideo)
+}
+
+return savePicture(url)
+</code></pre>
+            </div>
+            <p>
+              这段代码在 iOS 上只会执行 <code>saveImageToGallery</code>，不会进入 Android
+              的旧路径。只验证 iOS 时，自然看不到 <code>SaveImage</code> 已经从 Android
+              原生工程消失。
+            </p>
+            <p>等公共代码进入 Android 分支，旧路径再次被实际执行，问题才暴露出来。</p>
+            <p>
+              所以这不是 Git
+              冲突解决错误。代码没有丢失，也没有残留冲突标记。真正失效的是一条历史假设：公共代码仍然认为
+              Android 保留着旧保存插件，而 Android 原生工程早已换了实现。
+            </p>
+            <div class="code">
+              <div><span>TEXT</span><button class="copy">复制代码</button></div>
+              <pre tabindex="0"><code>Merge 成功
+≠ 平台假设仍然成立
+</code></pre>
+            </div>
+            <p>Git 能合并文本，不能替我们验证插件、权限和平台生命周期。</p>
+            <h2 id="capacitor-android-media-save-debugging--7">为什么没有恢复旧插件</h2>
+            <p>定位完成后有两个选择。</p>
+            <p>
+              第一个选择是恢复 <code>SaveImagePlugin</code>。这样可以继续兼容
+              <code>savePicture()</code>，但需要重新处理 Base64 解码、存储权限、MediaStore、Android
+              版本差异和错误回调。更麻烦的是，这条链路固定使用
+              <code>.jpg</code>，恢复后仍然不能自然支持视频。
+            </p>
+            <p>
+              第二个选择是复用 <code>ChatSavePhoto</code>。它已经支持 Android 和
+              iOS，也已经区分图片与视频；当前预览入口和 Android 真机都证明它可用。
+            </p>
+            <p>
+              两者相比，恢复旧插件是在重新维护一套重复能力。复用现有插件只需要修正调用入口，风险更小，也不会扩大到原生工程。
+            </p>
+            <p>最终，两处失败代码统一为：</p>
+            <div class="code">
+              <div><span>TS</span><button class="copy">复制代码</button></div>
+              <pre tabindex="0"><code>const result = await saveImageToGallery(url, isVideo)
+</code></pre>
+            </div>
+            <p>
+              同时删除对应文件中不再使用的 <code>savePicture</code> import
+              和平台判断。没有修改生成接口、媒体 URL、删除、分享、预览或 Android 原生插件。
+            </p>
+            <h2 id="capacitor-android-media-save-debugging--8">验证的不只是“能够保存”</h2>
+            <p>修改后，我重新检查了几层结果：</p>
+            <ul>
+              <li>两个失败入口都不再调用 <code>savePicture</code>；</li>
+              <li>图片和视频仍然传入正确的 <code>isVideo</code>；</li>
+              <li>生产构建通过，diff 没有无关格式变化；</li>
+              <li>Android 真机重新执行原复现路径，保存恢复正常；</li>
+              <li>删除、生成、分享和预览逻辑没有被这次修改触碰。</li>
+            </ul>
+            <p>
+              项目原有的 lint
+              配置还有独立问题。这次没有顺手修它，因为它既不影响根因判断，也不属于媒体保存的修改范围。存量项目里，验证边界和修改边界同样重要。
+            </p>
+            <h2 id="capacitor-android-media-save-debugging--9">这次真正留下的方法</h2>
+            <p>
+              这个 Bug
+              没有复杂算法，最终改动也很小。它值得记录，是因为排查过程可以迁移到其他混合应用问题。
+            </p>
+            <p>
+              以后再遇到“一处正常、一处失败”，我会先画出两条路径，找到第一次分叉，而不是先列出所有可能原因。涉及
+              Capacitor 时，我也不会再把 JavaScript 中的
+              <code>registerPlugin()</code>
+              当成原生能力存在的证明，而会继续核对平台插件列表、原生类、方法实现和真机行为。
+            </p>
+            <p>
+              跨平台合并也需要同样的检查。合并完成后，文件、相册、相机、权限、分享、支付、推送和系统返回等平台能力，不能只依赖前端构建验证。
+            </p>
+            <p>
+              最后只改两处并不意味着前面的排查多余。恰恰是因为正常路径、插件状态和 Git
+              历史都指向同一个结论，才可以确定不需要恢复旧插件，也不需要扩大修改范围。
+            </p>
+          </div>
+          <div class="finish">
+            <a href="#blog">← 开发笔记</a><button class="top">回到顶部 ↑</button>
+          </div>
+          <div class="next">
+            <small>继续阅读</small
+            ><a href="#ai-media-task-evidence-chain"
+              >AI 图片与视频任务异常时，怎样建立一条完整证据链 →</a
+            >
+          </div>
+        </article>
+        <aside>
+          <div class="rail">
+            <div class="tools">
+              <strong>文章目录</strong
+              ><button class="type" aria-label="放大正文" aria-pressed="false">A＋</button>
+            </div>
+            <a href="#capacitor-android-media-save-debugging--1">三个看起来矛盾的现象</a
+            ><a href="#capacitor-android-media-save-debugging--2">正常路径就是现成的对照组</a
+            ><a href="#capacitor-android-media-save-debugging--3">旧链路首先暴露了视频问题</a
+            ><a href="#capacitor-android-media-save-debugging--4"
+              ><code>registerPlugin()</code> 只创建了代理</a
+            ><a href="#capacitor-android-media-save-debugging--5">正常插件已经完成了 Android 适配</a
+            ><a href="#capacitor-android-media-save-debugging--6">Git 历史补上了缺失的一半</a
+            ><a href="#capacitor-android-media-save-debugging--7">为什么没有恢复旧插件</a
+            ><a href="#capacitor-android-media-save-debugging--8">验证的不只是“能够保存”</a
+            ><a href="#capacitor-android-media-save-debugging--9">这次真正留下的方法</a>
+            <div class="linked">
+              <small>相关项目</small><a href="#ai-chat-app">AI Chat App →</a>
+            </div>
+            <button class="top">回到顶部 ↑</button>
+          </div>
+        </aside>
+      </div>
+    </main>
+    <main id="ai-media-task-evidence-chain" class="read" data-area="blog" hidden>
+      <div class="reader">
+        <article>
+          <a class="back" href="#blog">← 开发笔记</a>
+          <div class="by"><strong>工程笔记</strong>2026.07.13</div>
+          <h1>AI 图片与视频任务异常时，怎样建立一条完整证据链</h1>
+          <div class="byline">
+            <img src="../../src/assets/images/profile/galilieo-avatar.webp" alt="" />Galilieo<span
+              >AI 应用 · 异步任务 · 问题排查</span
+            >
+          </div>
+          <details class="mobile">
+            <summary>目录</summary>
+            <a href="#ai-media-task-evidence-chain--1">最终结果错误，不代表最后一层代码有问题</a
+            ><a href="#ai-media-task-evidence-chain--2">先画出完整链路</a
+            ><a href="#ai-media-task-evidence-chain--3">WebView 请求要用真实传输日志确认</a
+            ><a href="#ai-media-task-evidence-chain--4">用 taskId 绑定输入和输出</a
+            ><a href="#ai-media-task-evidence-chain--5">封面异常为什么不是第二个独立 Bug</a
+            ><a href="#ai-media-task-evidence-chain--6">另一类封面问题：视频首帧还没准备好</a
+            ><a href="#ai-media-task-evidence-chain--7">style 字段还暴露了 label 与 value 的边界</a
+            ><a href="#ai-media-task-evidence-chain--8">App 内相册和系统相册是两条链路</a
+            ><a href="#ai-media-task-evidence-chain--9">外部 Web 页面也要先确认归属</a
+            ><a href="#ai-media-task-evidence-chain--10">一套可以复用的排查顺序</a>
+          </details>
+          <div class="text">
+            <h2 id="ai-media-task-evidence-chain--1">最终结果错误，不代表最后一层代码有问题</h2>
+            <p>
+              聊天页选择角色的非首张图片生成视频后，最终视频和封面仍然使用角色首图。页面上看到的是两个异常：视频内容不对，封面也不对。
+            </p>
+            <p>
+              如果只看
+              UI，很容易同时去修改选图状态、视频封面和生成请求。但异步生成链路中，最终结果已经经过多个系统：页面状态、请求封装、后端任务创建、异步队列、外部生成服务、状态轮询和前端展示。任何一层都可能覆盖输入。
+            </p>
+            <p>
+              这类问题最重要的不是尽快找到一段可改的代码，而是用同一个任务把输入和输出对应起来。
+            </p>
+            <h2 id="ai-media-task-evidence-chain--2">先画出完整链路</h2>
+            <p>我先把视频生成过程拆成：</p>
+            <div class="code">
+              <div><span>TEXT</span><button class="copy">复制代码</button></div>
+              <pre tabindex="0"><code>用户选择角色图片
+  -> 前端解析图片 URL
+    -> createGenerateImageTask payload
+      -> taskId
+        -> getGenerateImageTaskStatus
+          -> 最终 mp4
+            -> 视频首帧封面
+</code></pre>
+            </div>
+            <p>每一层都需要回答两个问题：这一层收到了什么，以及传给下一层的是什么。</p>
+            <p>页面展示异常只能证明链路末端有问题，不能直接证明是哪一层第一次偏离。</p>
+            <h2 id="ai-media-task-evidence-chain--3">WebView 请求要用真实传输日志确认</h2>
+            <p>
+              在 Chrome DevTools Network 中，我能看到模板查询、任务状态和最终 mp4，但创建任务的 POST
+              payload 并不总是稳定出现。原因是项目使用 Capacitor 原生
+              HTTP，请求不完全等同于页面内普通 <code>fetch</code>。
+            </p>
+            <p>
+              因此我改用 Android Studio Logcat 查看
+              <code>CapacitorHttp.request</code>，确认创建任务时实际传入了：
+            </p>
+            <ul>
+              <li>当前用户选择的图片 URL；</li>
+              <li><code>type: video</code>；</li>
+              <li>当前角色标识；</li>
+              <li>当前视频模板标识。</li>
+            </ul>
+            <p>
+              随后直接打开请求中的图片 URL，确认资源内容确实是非首张图片。到这里，前端选图状态、URL
+              解析和创建任务传参都有了可验证证据。
+            </p>
+            <h2 id="ai-media-task-evidence-chain--4">用 taskId 绑定输入和输出</h2>
+            <p>只分别截一张请求日志和一段错误视频仍然不够，因为并发任务可能让证据错配。</p>
+            <p>
+              我连续复现了两个独立任务，保存各自的
+              taskId，再查询对应状态和最终资源。两个任务都完成到
+              100%，返回不同的视频地址，但视频内容都使用角色首图。
+            </p>
+            <p>这组结果把问题边界进一步缩小：</p>
+            <ul>
+              <li>前端请求中的图片正确；</li>
+              <li>异步任务正常创建并完成；</li>
+              <li>最终资源确实来自对应任务；</li>
+              <li>错误已经存在于生成完成的视频内部。</li>
+            </ul>
+            <p>
+              因此不应该在没有新证据时继续修改前端选图逻辑。更可能的方向是后端创建任务后的参数处理、队列数据传递、模板任务处理或调用最终生成服务时重新选择了角色首图。
+            </p>
+            <p>
+              这里的“更可能”仍然只是基于证据的范围判断，不能写成已经确认的后端根因。只有服务端日志或代码能证明是否使用了
+              <code>character.cover</code>、<code>photos[0]</code> 或其他默认字段。
+            </p>
+            <h2 id="ai-media-task-evidence-chain--5">封面异常为什么不是第二个独立 Bug</h2>
+            <p>
+              任务状态接口没有稳定返回独立封面。前端在缺少 cover
+              时，会从最终视频中提取首帧作为封面。
+            </p>
+            <p>因此链路实际上是：</p>
+            <div class="code">
+              <div><span>TEXT</span><button class="copy">复制代码</button></div>
+              <pre tabindex="0"><code>最终视频错误使用角色首图
+  -> 视频首帧也是角色首图
+    -> 前端提取出的封面仍然是角色首图
+</code></pre>
+            </div>
+            <p>
+              这说明封面和视频内容异常大概率是同一个上游问题产生的两个表现。若此时单独替换前端
+              poster，只会让列表看起来正确，播放后仍然是错误内容。
+            </p>
+            <h2 id="ai-media-task-evidence-chain--6">另一类封面问题：视频首帧还没准备好</h2>
+            <p>
+              在 OC
+              生成视频卡片中，我也遇到过“生成完成后封面短暂空白”。这次链路不同：最终视频本身正确，只是
+              iOS WebView 加载 metadata、解码首帧需要时间。
+            </p>
+            <p>处理方式是在任务结果中建立封面优先级：</p>
+            <ol>
+              <li>
+                后端返回的 <code>poster</code>、<code>cover</code>、<code>thumbnail</code> 等字段；
+              </li>
+              <li>本次视频任务使用的参考图；</li>
+              <li>请求参数中的图片字段。</li>
+            </ol>
+            <p>
+              卡片先显示临时封面，<code>&#x3C;video></code> 在后面加载；收到
+              <code>loadeddata</code> 或开始播放后，再标记首帧 ready 并撤掉覆盖图。
+            </p>
+            <p>
+              同时，视频任务的最终结果只接受 <code>video</code>、<code>url</code> 或
+              <code>mp4</code>，不再把
+              <code>result.image</code>
+              当成视频地址。这样后端未来同时返回封面图与视频时，前端不会误把图片字段当成最终媒体。
+            </p>
+            <p>
+              这是一项展示体验优化，不会让后端生成更快，也不会改变
+              taskId、轮询或扣费链路。复盘中必须把“生成慢”和“首帧显示慢”分开。
+            </p>
+            <h2 id="ai-media-task-evidence-chain--7">style 字段还暴露了 label 与 value 的边界</h2>
+            <p>
+              另一次 OC 生图测试中，前端请求已经带上
+              <code>style</code
+              >，生成结果却和所选风格关联不明显。继续对比后发现，问题可能不是字段缺失，而是前端把本地化展示文案当成了接口值。
+            </p>
+            <p>一个选择项通常至少包含两种语义：</p>
+            <div class="code">
+              <div><span>JS</span><button class="copy">复制代码</button></div>
+              <pre tabindex="0"><code>{
+  label: '动漫风',
+  value: 'anime'
+}
+</code></pre>
+            </div>
+            <p>
+              <code>label</code> 服务于用户和 i18n，<code>value</code>
+              服务于稳定协议。如果把翻译后的 label
+              直接传给后端，页面看起来选中了正确风格，后端却可能无法映射到对应 prompt。
+            </p>
+            <p>
+              在拿到后端支持的枚举表之前，我没有直接修改字段。更合理的协作方式是先确认接口契约，再保持
+              UI 文案不变，只调整稳定 value。
+            </p>
+            <h2 id="ai-media-task-evidence-chain--8">App 内相册和系统相册是两条链路</h2>
+            <p>排查“生成视频后没有保存到相册”时，还需要先确认“相册”指什么：</p>
+            <ul>
+              <li>手机系统相册：前端调用原生插件下载 mp4，并写入 Android MediaStore；</li>
+              <li>
+                App 内角色相册：生成任务完成后重新请求角色数据，依赖接口返回的 photos 中包含新视频。
+              </li>
+            </ul>
+            <p>两者名称相似，技术链路完全不同。</p>
+            <p>
+              在 App 内角色相册的问题中，前端已经完成任务创建、状态轮询、聊天消息展示和
+              <code>refreshCharacterPhotos()</code
+              >，但刷新后的接口数据仍然没有新视频。此时用前端本地补数据可以暂时改变
+              UI，却会掩盖服务端没有挂载媒体的真实问题。
+            </p>
+            <p>
+              继续排查时应该对比 iOS 与 Android 的 payload、header、bundle、source version
+              和接口响应，并让后端检查任务完成后的写入日志。
+            </p>
+            <h2 id="ai-media-task-evidence-chain--9">外部 Web 页面也要先确认归属</h2>
+            <p>
+              自定义生图和生视频页面中有少量按钮没有本地化。主应用语言包里已经存在对应翻译，但继续检查入口后发现，实际页面由外部
+              Web 链接承载，主应用只负责传递 language、cover、character 和 userId 等参数。
+            </p>
+            <p>
+              这时继续修改主应用 locale
+              不会影响外部页面。最终处理不是“修一段看起来相关的代码”，而是确认主应用传参正常，把问题记录给真正维护页面的一方。
+            </p>
+            <h2 id="ai-media-task-evidence-chain--10">一套可以复用的排查顺序</h2>
+            <p>以后遇到 AI 异步生成问题，我会按下面的顺序收集证据：</p>
+            <ol>
+              <li>固定复现步骤，保存用户当前选择；</li>
+              <li>确认实际发出的原生或 Web 请求 payload；</li>
+              <li>验证 URL 指向的资源内容，而不只看字符串；</li>
+              <li>保存 taskId，用它关联轮询和最终资源；</li>
+              <li>区分任务失败、资源错误和前端展示错误；</li>
+              <li>区分后端确认事实与前端基于现象的推测；</li>
+              <li>只有确认问题所在层级后，再选择修改代码或转交协作方。</li>
+            </ol>
+            <p>这条流程会比直接试改更慢几分钟，却能显著减少误改正常逻辑、制造第二个问题的风险。</p>
+          </div>
+          <div class="finish">
+            <a href="#blog">← 开发笔记</a><button class="top">回到顶部 ↑</button>
+          </div>
+          <div class="next">
+            <small>继续阅读</small
+            ><a href="#internship-notes-for-resume"
+              >如何整理一次实习问题，让它以后能写进简历和面试 →</a
+            >
+          </div>
+        </article>
+        <aside>
+          <div class="rail">
+            <div class="tools">
+              <strong>文章目录</strong
+              ><button class="type" aria-label="放大正文" aria-pressed="false">A＋</button>
+            </div>
+            <a href="#ai-media-task-evidence-chain--1">最终结果错误，不代表最后一层代码有问题</a
+            ><a href="#ai-media-task-evidence-chain--2">先画出完整链路</a
+            ><a href="#ai-media-task-evidence-chain--3">WebView 请求要用真实传输日志确认</a
+            ><a href="#ai-media-task-evidence-chain--4">用 taskId 绑定输入和输出</a
+            ><a href="#ai-media-task-evidence-chain--5">封面异常为什么不是第二个独立 Bug</a
+            ><a href="#ai-media-task-evidence-chain--6">另一类封面问题：视频首帧还没准备好</a
+            ><a href="#ai-media-task-evidence-chain--7">style 字段还暴露了 label 与 value 的边界</a
+            ><a href="#ai-media-task-evidence-chain--8">App 内相册和系统相册是两条链路</a
+            ><a href="#ai-media-task-evidence-chain--9">外部 Web 页面也要先确认归属</a
+            ><a href="#ai-media-task-evidence-chain--10">一套可以复用的排查顺序</a>
+            <div class="linked">
+              <small>更多内容</small><a href="#articles">按年月查看文章 →</a>
+            </div>
+            <button class="top">回到顶部 ↑</button>
+          </div>
+        </aside>
+      </div>
+    </main>
+    <main id="internship-notes-for-resume" class="read" data-area="blog" hidden>
+      <div class="reader">
+        <article>
+          <a class="back" href="#blog">← 开发笔记</a>
+          <div class="by"><strong>工程笔记</strong>2026.07.13</div>
+          <h1>如何整理一次实习问题，让它以后能写进简历和面试</h1>
+          <div class="byline">
+            <img src="../../src/assets/images/profile/galilieo-avatar.webp" alt="" />Galilieo<span
+              >实习 · 问题排查</span
+            >
+          </div>
+          <details class="mobile">
+            <summary>目录</summary>
+            <a href="#internship-notes-for-resume--1">日报记录了过程，但面试需要一条主线</a
+            ><a href="#internship-notes-for-resume--2">第一步：把“改了什么”改写成“解决了什么”</a
+            ><a href="#internship-notes-for-resume--3">第二步：保留能排除错误方向的证据</a
+            ><a href="#internship-notes-for-resume--4">第三步：记录没有采用的方案</a
+            ><a href="#internship-notes-for-resume--5">第四步：把验证分成代码验证和场景验证</a
+            ><a href="#internship-notes-for-resume--6">第五步：区分修复、阶段性优化和边界确认</a
+            ><a href="#internship-notes-for-resume--7">简历和面试分别怎么使用</a
+            ><a href="#internship-notes-for-resume--8">我现在使用的复盘模板</a>
+          </details>
+          <div class="text">
+            <h2 id="internship-notes-for-resume--1">日报记录了过程，但面试需要一条主线</h2>
+            <p>
+              实习日报很容易写成修改文件清单：调了几个样式、加了一个监听、跑了构建、修了一个真机问题。这样的记录对当天交接有用，过几周再看却很难回答三个问题：为什么这样改、如何证明判断成立、这件事体现了什么能力。
+            </p>
+            <p>整理近期移动端 WebView 问题后，我逐渐形成了一个更适合长期沉淀的结构：</p>
+            <div class="code">
+              <div><span>TEXT</span><button class="copy">复制代码</button></div>
+              <pre tabindex="0"><code>问题现象
+  -> 关键约束
+    -> 证据链
+      -> 方案取舍
+        -> 验证结果与未完成项
+</code></pre>
+            </div>
+            <p>它不是为了把普通工作包装得更复杂，而是把真正发生过的判断保留下来。</p>
+            <h2 id="internship-notes-for-resume--2">第一步：把“改了什么”改写成“解决了什么”</h2>
+            <p>
+              例如“修改
+              <code>MainFooterTabs.vue</code
+              >”只是文件事实，不能说明工作价值。更完整的描述应该是：统一接入系统回顶意图，并根据不同页面的真实滚动模型选择策略，同时过滤
+              Ionic 缓存页面中的隐藏容器。
+            </p>
+            <p>文件名可以作为证据，但不应该成为主语。主语应该是用户遇到的问题和系统受到的约束。</p>
+            <p>
+              同样，“调整模块高度”也过于模糊。真正的问题是虚拟列表的占位高度小于组件真实高度，导致下一模块提前定位。修复需要同时调整组件文档流和虚拟列表高度配置，而不是简单增加一个
+              CSS 数值。
+            </p>
+            <h2 id="internship-notes-for-resume--3">第二步：保留能排除错误方向的证据</h2>
+            <p>
+              排查异步生成视频时，页面最终展示错图，并不代表前端选图一定有问题。有效证据应该沿着同一个任务建立关联：
+            </p>
+            <div class="code">
+              <div><span>TEXT</span><button class="copy">复制代码</button></div>
+              <pre tabindex="0"><code>用户当前选择
+  -> 创建任务 payload
+    -> taskId
+      -> 任务状态
+        -> 最终资源
+          -> 页面展示
+</code></pre>
+            </div>
+            <p>
+              在移动端 WebView 中，Chrome DevTools 不一定能完整显示 Capacitor 原生 HTTP
+              请求，因此我补用 Android Studio Logcat 查看真实的
+              <code>CapacitorHttp.request</code>。确认请求中的图片 URL
+              指向用户选择的非首图后，才有依据把排查边界继续向异步队列和视频生成服务移动。
+            </p>
+            <p>
+              这类“排除了什么”很值得写进复盘。它说明我没有看到结果异常就直接改前端，而是先保护已经被证明确认正常的链路。
+            </p>
+            <h2 id="internship-notes-for-resume--4">第三步：记录没有采用的方案</h2>
+            <p>工程判断往往体现在没有做什么。</p>
+            <p>
+              视频 Feed 回顶部时，我尝试过动态时长动画，但 Swiper
+              virtual、视频暂停与播放、首帧加载会同时发生，真机出现短暂卡顿或黑屏。最终视频 Feed
+              直接跳到第一屏，普通列表仍保留平滑滚动。
+            </p>
+            <p>
+              聊天历史加载中，分批渲染和滚动锚点补偿改善了体验，但 3000 条消息压测后，根本瓶颈仍然是
+              Android WebView 中的大量
+              DOM。动态高度、多媒体消息、流式输出和底部自动滚动让虚拟列表改造具有较高风险，因此没有为了“彻底解决”而仓促重构。
+            </p>
+            <p>这些取舍比一句“优化体验”更容易在面试中展开，也能证明我理解方案成本。</p>
+            <h2 id="internship-notes-for-resume--5">第四步：把验证分成代码验证和场景验证</h2>
+            <p>构建通过只能证明代码满足构建链路，不代表真机交互正确。我的复盘会把验证拆成两层。</p>
+            <p>代码层：</p>
+            <ul>
+              <li>lint、类型检查或生产构建是否通过；</li>
+              <li>多语言 JSON 是否能够解析；</li>
+              <li>是否残留冲突标记；</li>
+              <li><code>git diff --check</code> 是否通过；</li>
+              <li>修改范围是否只包含预期文件。</li>
+            </ul>
+            <p>场景层：</p>
+            <ul>
+              <li>iOS 和 Android 是否分别验证；</li>
+              <li>不同 Tab、分类和缓存页面是否覆盖；</li>
+              <li>长列表、视频流和普通页面是否使用正确容器；</li>
+              <li>用户中断动画、重复点击和多弹窗并存是否正常；</li>
+              <li>未完成的 build 或真机测试是否明确标注。</li>
+            </ul>
+            <p>只有两层都写清楚，后续才不会把“代码没报错”误记成“问题已经完整解决”。</p>
+            <h2 id="internship-notes-for-resume--6">第五步：区分修复、阶段性优化和边界确认</h2>
+            <p>近期工作里有三种不同结果：</p>
+            <ol>
+              <li><strong>已修复</strong>：例如固定 footer 遮挡滚动内容、虚拟列表模块重叠；</li>
+              <li>
+                <strong>阶段性优化</strong>：例如聊天历史加载的锚点保持，体验改善但没有消除大量 DOM
+                的成本；
+              </li>
+              <li>
+                <strong>边界确认</strong>：例如外部 Web
+                页面未本地化、后端任务未使用请求图片，本次没有修改主应用代码。
+              </li>
+            </ol>
+            <p>
+              把三者混写成“已解决”会夸大结果，也会给后续协作制造错误预期。写清未完成项并不会削弱复盘，反而能体现问题边界意识。
+            </p>
+            <h2 id="internship-notes-for-resume--7">简历和面试分别怎么使用</h2>
+            <p>简历只需要压缩后的结果，例如：</p>
+            <blockquote>
+              <p>
+                负责 Ionic + Capacitor 移动端交互与性能问题排查，完成跨平台弹窗返回分层、缓存 Tab
+                回顶、虚拟列表高度修复，并通过真机与构建验证控制影响范围。
+              </p>
+            </blockquote>
+            <p>
+              面试时再展开其中一条完整链路：问题如何复现、最初假设是什么、怎样收集证据、为什么选择当前方案、验证覆盖了什么、还剩哪些风险。
+            </p>
+            <p>简历不是日报摘要，面试也不是提交记录朗读。两者都需要从真实过程里提取工程判断。</p>
+            <h2 id="internship-notes-for-resume--8">我现在使用的复盘模板</h2>
+            <p>以后整理一项工作时，我会尽量写全这些字段：</p>
+            <ul>
+              <li>现象与稳定复现步骤；</li>
+              <li>影响平台、页面和用户操作；</li>
+              <li>真实滚动容器、状态来源或请求链路；</li>
+              <li>已验证事实与仍然只是推测的部分；</li>
+              <li>尝试过但放弃的方案及原因；</li>
+              <li>最终修改范围；</li>
+              <li>自动化检查、真机验证和未验证项；</li>
+              <li>如果继续推进，下一位开发者需要什么证据。</li>
+            </ul>
+            <p>
+              这样整理出来的笔记既能服务团队交接，也能在几个月后帮助我准确复述自己的工作，而不是只记得“当时好像修过一个很麻烦的
+              Bug”。
+            </p>
+          </div>
+          <div class="finish">
+            <a href="#blog">← 开发笔记</a><button class="top">回到顶部 ↑</button>
+          </div>
+          <div class="next">
+            <small>继续阅读</small
+            ><a href="#ionic-capacitor-platform-back"
+              >Ionic + Capacitor 项目中，Android 和 iOS 的返回行为有什么区别 →</a
+            >
+          </div>
+        </article>
+        <aside>
+          <img loading="lazy" alt="" src="../../src/assets/images/covers/scene-window.webp" />
+          <div class="rail">
+            <div class="tools">
+              <strong>文章目录</strong
+              ><button class="type" aria-label="放大正文" aria-pressed="false">A＋</button>
+            </div>
+            <a href="#internship-notes-for-resume--1">日报记录了过程，但面试需要一条主线</a
+            ><a href="#internship-notes-for-resume--2">第一步：把“改了什么”改写成“解决了什么”</a
+            ><a href="#internship-notes-for-resume--3">第二步：保留能排除错误方向的证据</a
+            ><a href="#internship-notes-for-resume--4">第三步：记录没有采用的方案</a
+            ><a href="#internship-notes-for-resume--5">第四步：把验证分成代码验证和场景验证</a
+            ><a href="#internship-notes-for-resume--6">第五步：区分修复、阶段性优化和边界确认</a
+            ><a href="#internship-notes-for-resume--7">简历和面试分别怎么使用</a
+            ><a href="#internship-notes-for-resume--8">我现在使用的复盘模板</a>
+            <div class="linked">
+              <small>更多内容</small><a href="#articles">按年月查看文章 →</a>
+            </div>
+            <button class="top">回到顶部 ↑</button>
+          </div>
+        </aside>
+      </div>
+    </main>
+    <main id="ionic-capacitor-platform-back" class="read" data-area="blog" hidden>
+      <div class="reader">
+        <article>
+          <a class="back" href="#blog">← 开发笔记</a>
+          <div class="by"><strong>前端与移动端</strong>2026.07.13</div>
+          <h1>Ionic + Capacitor 项目中，Android 和 iOS 的返回行为有什么区别</h1>
+          <div class="byline">
+            <img src="../../src/assets/images/profile/galilieo-avatar.webp" alt="" />Galilieo<span
+              >Ionic · Android · iOS</span
+            >
+          </div>
+          <details class="mobile">
+            <summary>目录</summary>
+            <a href="#ionic-capacitor-platform-back--1">看起来相同的“返回”，背后不是同一套机制</a
+            ><a href="#ionic-capacitor-platform-back--2">Android：用优先级表达返回层级</a
+            ><a href="#ionic-capacitor-platform-back--3">iOS：页面内弹窗无法直接消费路由侧滑</a
+            ><a href="#ionic-capacitor-platform-back--4">为什么需要一个锁集合</a
+            ><a href="#ionic-capacitor-platform-back--5">弹窗内容遮挡是另一个层面的返回体验</a
+            ><a href="#ionic-capacitor-platform-back--6">跨平台代码不等于同一种处理方式</a
+            ><a href="#ionic-capacitor-platform-back--7">验证时检查什么</a
+            ><a href="#ionic-capacitor-platform-back--8">留下的方法</a>
+          </details>
+          <div class="text">
+            <h2 id="ionic-capacitor-platform-back--1">看起来相同的“返回”，背后不是同一套机制</h2>
+            <p>
+              在 Ionic + Capacitor 应用中，Android 返回键、Android 侧滑返回和 iOS
+              左边缘返回，给用户的感受都像是在“回到上一层”。但从实现上看，它们并不经过同一条链路。
+            </p>
+            <p>
+              Android 端可以通过 Ionic 的
+              <code>ionBackButton</code> 事件注册处理器，并用优先级决定谁先消费这次返回。iOS
+              左边缘返回则主要由 <code>ion-router-outlet</code> 的 swipe handler
+              控制，本质上仍然是在操作路由栈。
+            </p>
+            <p>
+              这一区别在普通路由页面中不明显，一旦页面上出现不属于路由的弹窗，问题就暴露出来了。
+            </p>
+            <p>项目里的弹窗大致有三类：</p>
+            <ul>
+              <li>由全局 <code>popupStore</code> 管理的全屏弹窗；</li>
+              <li>由页面局部 <code>ref</code> 或 store 控制的 <code>van-popup</code>；</li>
+              <li>通过外部 Web 页面承载的独立功能。</li>
+            </ul>
+            <p>
+              前两类在视觉上像新的页面层级，但没有进入 Vue
+              Router。系统只知道当前路由仍然可以返回，不知道用户眼前还有一个应该先关闭的弹窗。
+            </p>
+            <h2 id="ionic-capacitor-platform-back--2">Android：用优先级表达返回层级</h2>
+            <p>Android 端的处理可以直接围绕 <code>ionBackButton</code> 建立分层规则。</p>
+            <p>
+              我先在 <code>App.vue</code> 中注册全局处理器，优先检查
+              <code>popupStore</code>
+              的全屏弹窗栈。如果有弹窗，就关闭栈顶弹窗并消费事件；如果没有，就把处理权交给下一层。
+            </p>
+            <p>
+              页面内弹窗则通过公共的 <code>useBackButtonDismiss</code> hook
+              接入。页面只需要声明“当前是否有弹窗打开”和“如何关闭”，监听的注册、注销和事件传递由
+              hook 统一处理。
+            </p>
+            <p>最终返回顺序可以概括为：</p>
+            <div class="code">
+              <div><span>TEXT</span><button class="copy">复制代码</button></div>
+              <pre tabindex="0"><code>全局全屏弹窗
+  -> 页面内局部弹窗
+    -> Vue / Ionic 路由返回
+</code></pre>
+            </div>
+            <p>
+              这个顺序比在每个页面里单独判断更可靠。最初只处理聊天页的角色设置弹窗时，很快就发现同页反馈弹窗、分类筛选抽屉、资料编辑弹窗和
+              OC 编辑弹窗都有相同风险。把机制收敛到 hook
+              后，各页面只保留业务状态，不再重复编写系统事件代码。
+            </p>
+            <p>
+              处理全局弹窗时也不能简单地“只要有弹窗就关闭”。加载态、不可中断流程或自带关闭协议的弹窗需要单独识别，否则统一返回会破坏原有状态机。
+            </p>
+            <h2 id="ionic-capacitor-platform-back--3">iOS：页面内弹窗无法直接消费路由侧滑</h2>
+            <p>
+              iOS 左边缘返回不是 Android
+              <code>ionBackButton</code> 的另一个名字。页面内弹窗没有进入路由栈，也很难像 Android
+              那样在同一个事件管线里先消费手势。
+            </p>
+            <p>这时更稳的方案是：弹窗打开期间临时禁用底层路由的侧滑返回，弹窗关闭后再恢复。</p>
+            <p>项目中新增了 <code>useSwipeBackLock</code>，通过 Ionic 配置控制：</p>
+            <div class="code">
+              <div><span>JS</span><button class="copy">复制代码</button></div>
+              <pre tabindex="0"><code>window.Ionic?.config.set('swipeBackEnabled', false)
+</code></pre>
+            </div>
+            <p>
+              它并不是把弹窗伪装成路由，而是明确告诉路由出口：当前存在更高层级的交互，不要响应底层页面返回。
+            </p>
+            <h2 id="ionic-capacitor-platform-back--4">为什么需要一个锁集合</h2>
+            <p>
+              如果只用布尔值控制，会出现多弹窗状态互相覆盖的问题：弹窗 A 和弹窗 B
+              同时需要锁定侧滑，A 先关闭时把配置恢复了，但 B 仍然处于打开状态。
+            </p>
+            <p>因此 hook 使用 <code>Set</code> 保存锁来源：</p>
+            <ul>
+              <li>第一个锁加入时，记录并关闭原本的侧滑配置；</li>
+              <li>任意弹窗关闭时，只释放自己的锁；</li>
+              <li>集合清空后，才恢复进入锁定前的配置；</li>
+              <li>页面离开或组件卸载时自动清理，避免全局状态残留。</li>
+            </ul>
+            <p>
+              这个设计看似比一个布尔值复杂，但它解决的是全局配置和局部组件生命周期之间的所有权问题。
+            </p>
+            <h2 id="ionic-capacitor-platform-back--5">弹窗内容遮挡是另一个层面的返回体验</h2>
+            <p>
+              在创建角色标签弹窗中，我还遇到了底部内容被固定确认按钮遮挡的问题。它与返回机制不是同一个
+              bug，但都与“视觉层级和真实布局层级不一致”有关。
+            </p>
+            <p>
+              弹窗内部真正滚动的是 <code>.stacks</code>，底部
+              <code>.footer</code> 使用固定定位。如果滚动容器没有为 footer 和 iOS
+              安全区预留空间，用户看到按钮盖住内容，但浏览器已经认为列表滚到底了。
+            </p>
+            <p>最终用同一个 <code>--footer-height</code> 同步 footer 高度和滚动区域底部留白：</p>
+            <div class="code">
+              <div><span>CSS</span><button class="copy">复制代码</button></div>
+              <pre
+                tabindex="0"
+              ><code>padding-bottom: calc(var(--footer-height) + env(safe-area-inset-bottom));
+</code></pre>
+            </div>
+            <p>
+              固定元素覆盖在内容上方时，视觉遮挡不会自动转化成文档流中的空间。这个判断和弹窗返回问题有一个共同点：不能只根据用户看到的层级推断浏览器或框架理解的层级。
+            </p>
+            <h2 id="ionic-capacitor-platform-back--6">跨平台代码不等于同一种处理方式</h2>
+            <p>这次实现最后形成了两套平台策略：</p>
+            <ul>
+              <li>Android：用 <code>ionBackButton</code> 的处理器优先级逐层消费返回事件；</li>
+              <li>iOS：弹窗打开时锁定 <code>ion-router-outlet</code> 的侧滑返回能力。</li>
+            </ul>
+            <p>
+              两端的用户目标一致，都是“先处理当前弹窗，不要误退出底层页面”，但技术入口不同。强行复用同一段代码，反而会掩盖系统行为的差异。
+            </p>
+            <h2 id="ionic-capacitor-platform-back--7">验证时检查什么</h2>
+            <p>我分别验证了这些场景：</p>
+            <ul>
+              <li>全局弹窗打开时，Android 返回优先关闭弹窗；</li>
+              <li>页面内弹窗打开时，Android 返回不会退出路由；</li>
+              <li>弹窗全部关闭后，Android 路由返回仍然正常；</li>
+              <li>iOS 弹窗打开时，左边缘侧滑不会误退出页面；</li>
+              <li>iOS 弹窗关闭后，原本的侧滑返回恢复；</li>
+              <li>多个侧滑锁并存时，释放其中一个不会提前恢复全局配置；</li>
+              <li>页面卸载后没有残留监听或锁状态。</li>
+            </ul>
+            <h2 id="ionic-capacitor-platform-back--8">留下的方法</h2>
+            <p>
+              处理混合应用的返回行为时，我现在会先画清四个层次：系统输入、Ionic
+              事件、路由栈和页面内状态。只有路由栈真正变化时，才能依赖默认返回；视觉上覆盖页面的组件，需要自己声明它在返回顺序中的位置。
+            </p>
+            <p>
+              跨平台适配也不应该追求“代码看起来完全一样”。更重要的是保持交互语义一致，并让每个平台使用自己稳定、可维护的能力完成它。
+            </p>
+          </div>
+          <div class="finish">
+            <a href="#blog">← 开发笔记</a><button class="top">回到顶部 ↑</button>
+          </div>
+          <div class="next">
+            <small>继续阅读</small
+            ><a href="#webview-chat-history-scroll-anchor"
+              >3000 条聊天记录下，怎样保持历史消息加载后的阅读位置 →</a
+            >
+          </div>
+        </article>
+        <aside>
+          <div class="rail">
+            <div class="tools">
+              <strong>文章目录</strong
+              ><button class="type" aria-label="放大正文" aria-pressed="false">A＋</button>
+            </div>
+            <a href="#ionic-capacitor-platform-back--1">看起来相同的“返回”，背后不是同一套机制</a
+            ><a href="#ionic-capacitor-platform-back--2">Android：用优先级表达返回层级</a
+            ><a href="#ionic-capacitor-platform-back--3">iOS：页面内弹窗无法直接消费路由侧滑</a
+            ><a href="#ionic-capacitor-platform-back--4">为什么需要一个锁集合</a
+            ><a href="#ionic-capacitor-platform-back--5">弹窗内容遮挡是另一个层面的返回体验</a
+            ><a href="#ionic-capacitor-platform-back--6">跨平台代码不等于同一种处理方式</a
+            ><a href="#ionic-capacitor-platform-back--7">验证时检查什么</a
+            ><a href="#ionic-capacitor-platform-back--8">留下的方法</a>
+            <div class="linked">
+              <small>相关项目</small><a href="#ai-chat-app">AI Chat App →</a>
+            </div>
+            <button class="top">回到顶部 ↑</button>
+          </div>
+        </aside>
+      </div>
+    </main>
+    <main id="webview-chat-history-scroll-anchor" class="read" data-area="blog" hidden>
+      <div class="reader">
+        <article>
+          <a class="back" href="#blog">← 开发笔记</a>
+          <div class="by"><strong>前端与移动端</strong>2026.07.13</div>
+          <h1>3000 条聊天记录下，怎样保持历史消息加载后的阅读位置</h1>
+          <div class="byline">
+            <img src="../../src/assets/images/profile/galilieo-avatar.webp" alt="" />Galilieo<span
+              >Android · 性能优化 · 问题排查</span
+            >
+          </div>
+          <details class="mobile">
+            <summary>目录</summary>
+            <a href="#webview-chat-history-scroll-anchor--1"
+              >完整数据在本地，不代表可以一次渲染全部 DOM</a
+            ><a href="#webview-chat-history-scroll-anchor--2">用高度差恢复滚动锚点</a
+            ><a href="#webview-chat-history-scroll-anchor--3">初始数量和补历史数量应该分开</a
+            ><a href="#webview-chat-history-scroll-anchor--4">为什么 3000 条消息仍然会卡</a
+            ><a href="#webview-chat-history-scroll-anchor--5">为什么没有立刻改成虚拟列表</a
+            ><a href="#webview-chat-history-scroll-anchor--6">iOS 与 Android 必须分别压测</a
+            ><a href="#webview-chat-history-scroll-anchor--7">图片 pending 需要单独判断</a
+            ><a href="#webview-chat-history-scroll-anchor--8">这次优化留下的边界意识</a>
+          </details>
+          <div class="text">
+            <h2 id="webview-chat-history-scroll-anchor--1">
+              完整数据在本地，不代表可以一次渲染全部 DOM
+            </h2>
+            <p>
+              聊天详情页的完整记录已经保存在本地，页面不需要每次向服务器重新请求全部历史消息。但数据读取成本和
+              DOM 渲染成本是两回事。
+            </p>
+            <p>
+              页面通过
+              <code>visibleStartIndex</code>
+              控制当前渲染的消息区间：初次只展示最近一部分，用户上滑到顶部附近时，再把起点向前移动，交给
+              Vue 渲染更早的消息。
+            </p>
+            <div class="code">
+              <div><span>TEXT</span><button class="copy">复制代码</button></div>
+              <pre tabindex="0"><code>读取本地完整 chatList
+  -> 渲染最近一段
+    -> 用户上滑到顶部附近
+      -> visibleStartIndex 前移
+        -> Vue 插入更早的消息 DOM
+</code></pre>
+            </div>
+            <p>
+              这个方案降低了初次进入页面的压力，但带来了新的体验问题：历史 DOM
+              插入到列表顶部后，原有消息整体向下移动，用户当前阅读位置会突然跳变。
+            </p>
+            <h2 id="webview-chat-history-scroll-anchor--2">用高度差恢复滚动锚点</h2>
+            <p>
+              修复的核心不是记住某条消息的绝对
+              <code>scrollTop</code>，而是记住新内容插入前后，列表总高度增加了多少。
+            </p>
+            <p>插入前记录：</p>
+            <div class="code">
+              <div><span>JS</span><button class="copy">复制代码</button></div>
+              <pre tabindex="0"><code>const previousHeight = scroller.scrollHeight
+const previousTop = scroller.scrollTop
+</code></pre>
+            </div>
+            <p>更新 <code>visibleStartIndex</code> 并等待 Vue 完成 DOM 渲染后，再计算：</p>
+            <div class="code">
+              <div><span>JS</span><button class="copy">复制代码</button></div>
+              <pre tabindex="0"><code>const addedHeight = scroller.scrollHeight - previousHeight
+scroller.scrollTop = previousTop + addedHeight
+</code></pre>
+            </div>
+            <p>
+              如果顶部新增内容高 1200px，就把 <code>scrollTop</code> 同步增加
+              1200px。用户看到的那条消息仍然停留在接近原来的视口位置。
+            </p>
+            <p>
+              这是一种基于几何差值的滚动锚点补偿。它不要求每条消息等高，适合包含不同长度文本和多媒体内容的聊天列表。
+            </p>
+            <h2 id="webview-chat-history-scroll-anchor--3">初始数量和补历史数量应该分开</h2>
+            <p>
+              如果初始加载和每次补历史共用一个 page
+              size，调参时会互相影响：增加数量能减少触顶次数，却会让首次进入更重；减少数量能让首屏更快，却会让用户频繁看到
+              loading。
+            </p>
+            <p>因此我将两个参数拆开：</p>
+            <div class="code">
+              <div><span>JS</span><button class="copy">复制代码</button></div>
+              <pre tabindex="0"><code>const INITIAL_CHAT_PAGE_SIZE = 100
+const HISTORY_LOAD_PAGE_SIZE = 150
+</code></pre>
+            </div>
+            <p>
+              它们不是通用最佳值，只是当前压测下便于独立观察的参数。真正重要的是把“首屏成本”和“滚动过程中的批次成本”分成两个可调维度。
+            </p>
+            <p>
+              同时补充了加载早期消息的反馈和多语言文案，避免用户触顶后只看到页面短暂停顿，不知道系统正在插入历史内容。
+            </p>
+            <h2 id="webview-chat-history-scroll-anchor--4">为什么 3000 条消息仍然会卡</h2>
+            <p>
+              在 Android WebView 中构造 3000 条本地聊天记录后，分批加载、锚点补偿和 loading
+              能改善体验，却不能消除大量 DOM 的渲染成本。
+            </p>
+            <p>
+              随着用户不断向上加载，已插入页面的消息节点仍然持续增加。文本布局、图片解码、视频组件和
+              Vue 响应式更新都会叠加。这里的根本问题不是接口分页，而是长生命周期页面中的 DOM 数量。
+            </p>
+            <p>
+              因此必须准确描述当前结果：滚动跳变得到修复，加载感受得到改善，但超长聊天的性能瓶颈只是缓解，没有彻底解决。
+            </p>
+            <h2 id="webview-chat-history-scroll-anchor--5">为什么没有立刻改成虚拟列表</h2>
+            <p>
+              虚拟列表能够回收视口外节点，看起来是自然的下一步。但聊天列表比固定高度商品列表复杂得多：
+            </p>
+            <ul>
+              <li>消息高度不固定；</li>
+              <li>图片和视频加载后会二次改变高度；</li>
+              <li>AI 回复可能流式增长；</li>
+              <li>新消息到达时需要判断是否自动滚到底部；</li>
+              <li>向上补历史后需要保持阅读锚点；</li>
+              <li>消息内还有长按、预览、重试等交互。</li>
+            </ul>
+            <p>
+              虚拟化会把“DOM
+              太多”转化为“高度测量、锚点恢复和组件复用”的复杂度。如果没有足够回归时间，贸然引入可能让原本稳定的聊天交互出现更多边界问题。
+            </p>
+            <p>
+              当前更合理的结论是：阶段性优化已经降低明显跳变，虚拟列表作为后续专项评估，而不是在一次
+              Bug 修复中顺手重构。
+            </p>
+            <h2 id="webview-chat-history-scroll-anchor--6">iOS 与 Android 必须分别压测</h2>
+            <p>
+              我在 iOS 模拟器中用相同规模数据测试，没有稳定复现 Android 同款滚动跳变。这不代表
+              Android 修复无效，也不代表 iOS 永远没有性能问题。
+            </p>
+            <p>
+              WebView 内核、滚动实现、渲染时机和手势处理都可能让相同 Vue
+              代码表现不同。跨平台问题不能因为代码相似就默认同时存在，也不能因为一个平台正常就直接删除另一个平台的兼容处理。
+            </p>
+            <p>更稳的做法是使用相同测试数据、相同操作路径分别记录结果，再决定是否共享修复。</p>
+            <h2 id="webview-chat-history-scroll-anchor--7">图片 pending 需要单独判断</h2>
+            <p>
+              长聊天测试中还观察到部分图片请求长时间
+              pending。接口和文本消息基本正常，切换网络后图片资源仍然慢，因此它更接近资源服务或 CDN
+              响应问题，而不是聊天历史渲染逻辑本身。
+            </p>
+            <p>
+              前端可以优化可视区域优先级、缩略图、占位、并发控制和失败重试，但不能把资源服务器的响应时间包装成已被前端修复。
+            </p>
+            <p>把 DOM 性能和资源加载拆开记录，能避免两个同时出现的慢问题互相干扰判断。</p>
+            <h2 id="webview-chat-history-scroll-anchor--8">这次优化留下的边界意识</h2>
+            <p>
+              长列表优化不能只问“数据有多少”，还要问页面里同时保留了多少
+              DOM、每条内容何时改变高度、用户当前阅读锚点由什么维持。
+            </p>
+            <p>
+              一次可靠的阶段性修复，应当明确它解决的是哪一种体验问题，也明确没有解决什么。比起急着宣布“性能问题已完成”，我更愿意留下可复现的压测规模、现有收益和虚拟化改造的真实风险。
+            </p>
+          </div>
+          <div class="finish">
+            <a href="#blog">← 开发笔记</a><button class="top">回到顶部 ↑</button>
+          </div>
+          <div class="next">
+            <small>继续阅读</small
+            ><a href="#android-back-gesture-debugging">一次 Android 返回手势问题的完整排查过程 →</a>
+          </div>
+        </article>
+        <aside>
+          <img loading="lazy" alt="" src="../../src/assets/images/covers/scene-seashore.webp" />
+          <div class="rail">
+            <div class="tools">
+              <strong>文章目录</strong
+              ><button class="type" aria-label="放大正文" aria-pressed="false">A＋</button>
+            </div>
+            <a href="#webview-chat-history-scroll-anchor--1"
+              >完整数据在本地，不代表可以一次渲染全部 DOM</a
+            ><a href="#webview-chat-history-scroll-anchor--2">用高度差恢复滚动锚点</a
+            ><a href="#webview-chat-history-scroll-anchor--3">初始数量和补历史数量应该分开</a
+            ><a href="#webview-chat-history-scroll-anchor--4">为什么 3000 条消息仍然会卡</a
+            ><a href="#webview-chat-history-scroll-anchor--5">为什么没有立刻改成虚拟列表</a
+            ><a href="#webview-chat-history-scroll-anchor--6">iOS 与 Android 必须分别压测</a
+            ><a href="#webview-chat-history-scroll-anchor--7">图片 pending 需要单独判断</a
+            ><a href="#webview-chat-history-scroll-anchor--8">这次优化留下的边界意识</a>
+            <div class="linked">
+              <small>相关项目</small><a href="#ai-chat-app">AI Chat App →</a>
+            </div>
+            <button class="top">回到顶部 ↑</button>
+          </div>
+        </aside>
+      </div>
+    </main>
+    <main id="android-back-gesture-debugging" class="read" data-area="blog" hidden>
+      <div class="reader">
+        <article>
+          <a class="back" href="#blog">← 开发笔记</a>
+          <div class="by"><strong>前端与移动端</strong>2026.07.11</div>
+          <h1>一次 Android 返回手势问题的完整排查过程</h1>
+          <div class="byline">
+            <img src="../../src/assets/images/profile/galilieo-avatar.webp" alt="" />Galilieo<span
+              >Android · Ionic · 问题排查</span
+            >
+          </div>
+          <details class="mobile">
+            <summary>目录</summary>
+            <a href="#android-back-gesture-debugging--1">问题并不只属于路由</a
+            ><a href="#android-back-gesture-debugging--2">先分清三种状态</a
+            ><a href="#android-back-gesture-debugging--3">统一覆盖层的关闭协议</a
+            ><a href="#android-back-gesture-debugging--4">Android 和 iOS 不能强行共用同一入口</a
+            ><a href="#android-back-gesture-debugging--5">验证不能只看弹窗能否关闭</a
+            ><a href="#android-back-gesture-debugging--6">这次排查留下的判断</a>
+          </details>
+          <div class="text">
+            <h2 id="android-back-gesture-debugging--1">问题并不只属于路由</h2>
+            <p>
+              在移动端 WebView
+              应用里，很多弹窗在视觉上很像一个新页面：它覆盖当前内容、有自己的关闭按钮，用户也自然会认为系统返回键能够关闭它。
+            </p>
+            <p>
+              但从实现上看，弹窗不一定进入路由栈。项目里既有由全局状态控制的弹窗，也有直接写在业务页面中的组件弹窗。它们显示在页面上，却不会因为路由返回而自动消失。
+            </p>
+            <p>
+              这就产生了一个典型问题：弹窗打开时触发 Android
+              返回，底层页面先退出了，弹窗却没有按照用户预期关闭。继续为每个页面单独补一个返回监听，只会让相同逻辑散落到更多组件里。
+            </p>
+            <h2 id="android-back-gesture-debugging--2">先分清三种状态</h2>
+            <p>排查这类问题时，我先把“返回”拆成三个层次：</p>
+            <ol>
+              <li><strong>系统事件</strong>：Android 返回键或返回手势发出返回请求。</li>
+              <li><strong>界面覆盖层</strong>：当前是否有弹窗、预览层或其他应该优先关闭的内容。</li>
+              <li><strong>路由页面</strong>：只有没有覆盖层需要处理时，才应该退出当前页面。</li>
+            </ol>
+            <p>问题最后落在返回优先级上：这次事件应该先由谁消费？</p>
+            <p>
+              如果顺序反过来，路由先执行返回，弹窗的关闭逻辑再正确也已经太晚。可靠的处理顺序应该是：
+            </p>
+            <blockquote>
+              <p>当前可见覆盖层 → 当前页面的特殊状态 → 路由返回 → 应用级兜底</p>
+            </blockquote>
+            <h2 id="android-back-gesture-debugging--3">统一覆盖层的关闭协议</h2>
+            <p>
+              项目中的弹窗来源不同，关闭方式也不相同。全局弹窗通常由 store
+              状态控制，页面内弹窗则由局部响应式变量控制。为了避免在返回处理器里识别每一个具体弹窗，我把共同部分抽象成一个轻量协议：
+            </p>
+            <ul>
+              <li>当前覆盖层是否打开；</li>
+              <li>如果打开，怎样关闭；</li>
+              <li>关闭后是否已经消费本次返回事件。</li>
+            </ul>
+            <p>
+              页面只需要提供自己的状态和关闭方法，公共逻辑负责监听系统返回、判断优先级和清理监听。这样新增弹窗时不必复制一整套平台代码，也减少了页面销毁后监听器残留的风险。
+            </p>
+            <p>
+              没有必要把所有弹窗改成同一个组件。它们只需要在系统返回这件事上遵守同一种行为约定。
+            </p>
+            <h2 id="android-back-gesture-debugging--4">Android 和 iOS 不能强行共用同一入口</h2>
+            <p>
+              Android 的问题主要来自系统返回事件；iOS
+              更常见的是边缘侧滑。两者都表现为“用户想离开当前界面”，但触发机制和页面反馈并不一样。
+            </p>
+            <p>
+              弹窗打开时，iOS
+              侧滑可能直接退出底层页面，因此需要在覆盖层存在期间临时锁定页面侧滑，关闭后再恢复。这个策略和
+              Android
+              的返回事件消费不能简单写成同一个分支，否则容易出现一端正常、另一端交互僵硬的问题。
+            </p>
+            <p>最终保留的是统一的优先级模型，而不是完全相同的平台实现。</p>
+            <h2 id="android-back-gesture-debugging--5">验证不能只看弹窗能否关闭</h2>
+            <p>完成修改后，我重点检查了这些路径：</p>
+            <ul>
+              <li>弹窗打开时返回，只关闭弹窗，不退出底层页面；</li>
+              <li>连续打开和关闭弹窗，不会重复注册返回监听；</li>
+              <li>页面离开后，旧监听器不会继续响应；</li>
+              <li>没有弹窗时，原有页面返回逻辑保持不变；</li>
+              <li>iOS 覆盖层打开时不会误触底层页面侧滑；</li>
+              <li>Android 与 iOS 的处理方式独立，但最终交互预期一致。</li>
+            </ul>
+            <h2 id="android-back-gesture-debugging--6">这次排查留下的判断</h2>
+            <p>
+              混合应用中的返回问题，通常不是一个按钮或一个事件的问题，而是界面状态、路由状态和原生平台事件之间的协调问题。
+            </p>
+            <p>
+              以后再遇到类似现象，我会先确认：当前看到的内容到底是不是路由页面，状态由谁持有，返回事件先经过哪里，以及页面销毁时谁负责清理。先把这四件事说清楚，再写处理逻辑，通常比不断添加条件判断更可靠。
+            </p>
+          </div>
+          <div class="finish">
+            <a href="#blog">← 开发笔记</a><button class="top">回到顶部 ↑</button>
+          </div>
+          <div class="next">
+            <small>继续阅读</small
+            ><a href="#ionic-cached-tabs-scroll-container"
+              >Ionic 缓存 Tab 中，怎样找到当前真正的滚动容器 →</a
+            >
+          </div>
+        </article>
+        <aside>
+          <img loading="lazy" alt="" src="../../src/assets/images/covers/scene-alley.webp" />
+          <div class="rail">
+            <div class="tools">
+              <strong>文章目录</strong
+              ><button class="type" aria-label="放大正文" aria-pressed="false">A＋</button>
+            </div>
+            <a href="#android-back-gesture-debugging--1">问题并不只属于路由</a
+            ><a href="#android-back-gesture-debugging--2">先分清三种状态</a
+            ><a href="#android-back-gesture-debugging--3">统一覆盖层的关闭协议</a
+            ><a href="#android-back-gesture-debugging--4">Android 和 iOS 不能强行共用同一入口</a
+            ><a href="#android-back-gesture-debugging--5">验证不能只看弹窗能否关闭</a
+            ><a href="#android-back-gesture-debugging--6">这次排查留下的判断</a>
+            <div class="linked">
+              <small>相关项目</small><a href="#ai-chat-app">AI Chat App →</a>
+            </div>
+            <button class="top">回到顶部 ↑</button>
+          </div>
+        </aside>
+      </div>
+    </main>
+    <main id="ionic-cached-tabs-scroll-container" class="read" data-area="blog" hidden>
+      <div class="reader">
+        <article>
+          <a class="back" href="#blog">← 开发笔记</a>
+          <div class="by"><strong>前端与移动端</strong>2026.07.11</div>
+          <h1>Ionic 缓存 Tab 中，怎样找到当前真正的滚动容器</h1>
+          <div class="byline">
+            <img src="../../src/assets/images/profile/galilieo-avatar.webp" alt="" />Galilieo<span
+              >Ionic · iOS · 问题排查</span
+            >
+          </div>
+          <details class="mobile">
+            <summary>目录</summary>
+            <a href="#ionic-cached-tabs-scroll-container--1"
+              ><code>scrollToTop()</code> 为什么不够</a
+            ><a href="#ionic-cached-tabs-scroll-container--2">Ionic 页面离开后不一定消失</a
+            ><a href="#ionic-cached-tabs-scroll-container--3">按页面能力分流，而不是统一 DOM 操作</a
+            ><a href="#ionic-cached-tabs-scroll-container--4">平滑滚动也需要被用户打断</a
+            ><a href="#ionic-cached-tabs-scroll-container--5">视频 Feed 为什么选择瞬间回首屏</a
+            ><a href="#ionic-cached-tabs-scroll-container--6"
+              >Android 没有 statusTap，怎样复用同一套回顶能力</a
+            ><a href="#ionic-cached-tabs-scroll-container--7">验证路径</a
+            ><a href="#ionic-cached-tabs-scroll-container--8">这次需求真正教会我的事</a>
+          </details>
+          <div class="text">
+            <h2 id="ionic-cached-tabs-scroll-container--1">
+              <code>scrollToTop()</code> 为什么不够
+            </h2>
+            <p>需求看起来很简单：在 iOS 中点击系统状态栏，让当前主 Tab 回到顶部。</p>
+            <p>
+              如果每个页面都由 <code>ion-content</code> 负责滚动，统一调用
+              <code>scrollToTop()</code>
+              就可以结束。但实际项目中，不同页面使用了不同的滚动模型：普通页面依赖
+              <code>ion-content</code>，分类页有自己的内容列表，首页长列表使用独立滚动容器，视频
+              Feed 则由 Swiper 管理当前索引。
+            </p>
+            <p>
+              这时“当前页面”与“当前滚动容器”已经不是同一个概念。系统事件只告诉我们用户发出了回顶意图，并不知道应该操作哪一个
+              DOM 或组件实例。
+            </p>
+            <h2 id="ionic-cached-tabs-scroll-container--2">Ionic 页面离开后不一定消失</h2>
+            <p>
+              Ionic 为了保留 Tab 状态和提升切换速度，可能缓存离开的页面。旧页面仍然存在于 DOM
+              中，只是带有隐藏状态。
+            </p>
+            <p>
+              如果直接使用全局
+              <code>querySelector()</code>
+              查找某个列表类名，拿到的可能是上一次访问的隐藏页面。调用滚动方法本身不会报错，但用户眼前的页面完全不动。
+            </p>
+            <p>因此，查找滚动目标时必须先回答两个问题：</p>
+            <ol>
+              <li>元素是否位于当前可见页面中；</li>
+              <li>如果页面内部还有嵌套 Tab，它是否位于当前激活的面板中。</li>
+            </ol>
+            <p>
+              我的处理思路是先限定当前可见页面，再从这个范围中寻找候选容器；对于嵌套分类，还要排除未激活面板中的旧列表。只有这些条件都不满足时，才回退到可见的
+              <code>ion-content</code>。
+            </p>
+            <p>
+              这比继续增加更具体的全局选择器可靠，因为问题的根源不是选择器不够长，而是查询范围没有表达“当前”。
+            </p>
+            <h2 id="ionic-cached-tabs-scroll-container--3">按页面能力分流，而不是统一 DOM 操作</h2>
+            <p>统一监听系统事件仍然有价值，但事件到达后不应该强迫所有页面执行同一种回顶方式。</p>
+            <p>我最终按页面真实能力分流：</p>
+            <ul>
+              <li>普通内容页：调用当前可见内容容器的滚动方法；</li>
+              <li>分类列表：找到当前激活分类对应的列表；</li>
+              <li>长列表页：操作它自己的滚动容器；</li>
+              <li>视频 Feed：调用 Swiper 的索引切换能力。</li>
+            </ul>
+            <p>公共入口负责识别当前路由和页面状态，具体页面使用最符合自身结构的回顶策略。</p>
+            <p>
+              分支看起来变多了，但它去掉了一个更危险的假设：所有页面都有相同的滚动语义。普通列表的“顶部”是
+              <code>scrollTop = 0</code>，视频 Feed 的“顶部”则是第一个 slide。
+            </p>
+            <h2 id="ionic-cached-tabs-scroll-container--4">平滑滚动也需要被用户打断</h2>
+            <p>
+              普通列表最初使用浏览器原生
+              smooth，但它的持续时间和缓动不容易控制。为了让长距离回顶不过快也不过慢，我尝试使用
+              <code>requestAnimationFrame</code> 根据距离计算时长，并加入缓出效果。
+            </p>
+            <p>自动滚动期间还需要两个保护：</p>
+            <ul>
+              <li>对连续的 statusTap 做短节流，避免系统事件重复触发多段动画；</li>
+              <li>用户再次触摸屏幕或滚动滚轮时，立即取消自动动画。</li>
+            </ul>
+            <p>
+              第二点尤其重要。自动回顶只是辅助操作，不能在用户改变意图后继续抢夺滚动位置。一个视觉上更顺滑的动画，如果不能被打断，交互反而更差。
+            </p>
+            <h2 id="ionic-cached-tabs-scroll-container--5">视频 Feed 为什么选择瞬间回首屏</h2>
+            <p>
+              我也尝试让视频 Feed
+              使用动态时长平滑回到第一个内容，但真机上会出现短暂卡顿或黑屏。继续调整动画上限并没有解决问题。
+            </p>
+            <p>
+              进一步分析后发现，Swiper virtual
+              跨多个内容切换时，不只是在移动一个容器，还可能同时发生：
+            </p>
+            <ul>
+              <li>virtual slide 复用；</li>
+              <li>当前数据更新；</li>
+              <li>视频暂停与播放切换；</li>
+              <li>封面或首帧重新加载。</li>
+            </ul>
+            <p>因此问题不是动画时间参数，而是视频流切换本身附带了更重的生命周期工作。</p>
+            <p>
+              最终视频页单独使用无过渡的索引跳转，直接回到首屏。普通列表保留平滑回顶，视频 Feed
+              优先保证稳定和即时反馈。
+            </p>
+            <p>这是一次很明确的方案取舍：视觉一致性让位于页面类型的真实成本。</p>
+            <h2 id="ionic-cached-tabs-scroll-container--6">
+              Android 没有 statusTap，怎样复用同一套回顶能力
+            </h2>
+            <p>
+              iOS 可以通过 Capacitor StatusBar 的 <code>statusTap</code> 提供回顶入口，Android
+              普通应用无法稳定监听真正的系统状态栏点击。为了保持用户目标一致，Android
+              使用“重复点击当前底部 Tab 回到顶部”作为替代交互。
+            </p>
+            <p>
+              实现仍然集中在 <code>MainFooterTabs.vue</code>：正常切换 Tab 时只执行路由切换；当目标
+              Tab 已经是当前路由时，才调用前面建立的页面分流逻辑。这样没有要求每个页面重新维护一套
+              Android 事件，也不会在用户第一次进入页面时意外回顶。
+            </p>
+            <p>
+              重复点击使用 300ms
+              节流，而不是防抖。回顶需要对第一次点击立即响应，短时间内的后续点击只需要被忽略；如果改成防抖，用户反而要等待停止操作后才能看到结果。
+            </p>
+            <p>平台入口最终变成：</p>
+            <div class="code">
+              <div><span>TEXT</span><button class="copy">复制代码</button></div>
+              <pre tabindex="0"><code>iOS statusTap ─────────┐
+                      ├─> 当前路由与可见页面识别 -> 页面专属回顶策略
+Android 重复点击当前 Tab ┘
+</code></pre>
+            </div>
+            <p>两端复用的是“怎样找到正确目标”的核心能力，而不是强求相同的系统手势。</p>
+            <h2 id="ionic-cached-tabs-scroll-container--7">验证路径</h2>
+            <p>完成实现后，我分别检查：</p>
+            <ul>
+              <li>不同分类下回到的是当前分类，而不是缓存页面中的旧列表；</li>
+              <li>长列表可以回到真实顶部；</li>
+              <li>视频 Feed 可以直接回到首屏，不出现跨页动画黑屏；</li>
+              <li>自动滚动能被用户触摸打断；</li>
+              <li>连续系统事件不会叠加多个动画。</li>
+            </ul>
+            <h2 id="ionic-cached-tabs-scroll-container--8">这次需求真正教会我的事</h2>
+            <p>
+              <code>statusTap</code>
+              只提供了一个系统入口，后面的工作都取决于页面结构。混合应用里同时存在路由、Ionic
+              页面缓存、嵌套 Tab、普通滚动容器和虚拟化组件，不能把“页面可见”简单等同于“DOM
+              中第一个匹配元素”。
+            </p>
+            <p>
+              以后处理全局交互时，我会先建立一张能力表：每类页面由谁滚动、怎样判断当前实例、动画是否安全、失败时如何回退。统一的是用户意图和选择规则，不是最后那一行滚动代码。
+            </p>
+          </div>
+          <div class="finish">
+            <a href="#blog">← 开发笔记</a><button class="top">回到顶部 ↑</button>
+          </div>
+          <div class="next">
+            <small>继续阅读</small
+            ><a href="#virtual-list-height-and-transform"
+              >虚拟列表中，为什么组件看得见却仍会被下一项遮挡 →</a
+            >
+          </div>
+        </article>
+        <aside>
+          <div class="rail">
+            <div class="tools">
+              <strong>文章目录</strong
+              ><button class="type" aria-label="放大正文" aria-pressed="false">A＋</button>
+            </div>
+            <a href="#ionic-cached-tabs-scroll-container--1"
+              ><code>scrollToTop()</code> 为什么不够</a
+            ><a href="#ionic-cached-tabs-scroll-container--2">Ionic 页面离开后不一定消失</a
+            ><a href="#ionic-cached-tabs-scroll-container--3">按页面能力分流，而不是统一 DOM 操作</a
+            ><a href="#ionic-cached-tabs-scroll-container--4">平滑滚动也需要被用户打断</a
+            ><a href="#ionic-cached-tabs-scroll-container--5">视频 Feed 为什么选择瞬间回首屏</a
+            ><a href="#ionic-cached-tabs-scroll-container--6"
+              >Android 没有 statusTap，怎样复用同一套回顶能力</a
+            ><a href="#ionic-cached-tabs-scroll-container--7">验证路径</a
+            ><a href="#ionic-cached-tabs-scroll-container--8">这次需求真正教会我的事</a>
+            <div class="linked">
+              <small>相关项目</small><a href="#ai-chat-app">AI Chat App →</a>
+            </div>
+            <button class="top">回到顶部 ↑</button>
+          </div>
+        </aside>
+      </div>
+    </main>
+    <main id="virtual-list-height-and-transform" class="read" data-area="blog" hidden>
+      <div class="reader">
+        <article>
+          <a class="back" href="#blog">← 开发笔记</a>
+          <div class="by"><strong>前端与移动端</strong>2026.07.11</div>
+          <h1>虚拟列表中，为什么组件看得见却仍会被下一项遮挡</h1>
+          <div class="byline">
+            <img src="../../src/assets/images/profile/galilieo-avatar.webp" alt="" />Galilieo<span
+              >虚拟列表 · iOS · 问题排查</span
+            >
+          </div>
+          <details class="mobile">
+            <summary>目录</summary>
+            <a href="#virtual-list-height-and-transform--1">一个看起来像 CSS 的问题</a
+            ><a href="#virtual-list-height-and-transform--2">新旧模板先通过布局变体隔离</a
+            ><a href="#virtual-list-height-and-transform--3">虚拟列表看到的是占位高度</a
+            ><a href="#virtual-list-height-and-transform--4">几个让高度失真的细节</a
+            ><a href="#virtual-list-height-and-transform--5">修复不是只改一个数值</a
+            ><a href="#virtual-list-height-and-transform--6">真机验证关注什么</a
+            ><a href="#virtual-list-height-and-transform--7">留下的排查方法</a>
+          </details>
+          <div class="text">
+            <h2 id="virtual-list-height-and-transform--1">一个看起来像 CSS 的问题</h2>
+            <p>
+              在一次首页模块改版中，我为不同推荐区域拆分了新的展示组件：有的使用横向角色卡片，有的需要上下交错排列，还有的增加了贴近图片底部的装饰元素。
+            </p>
+            <p>
+              浏览器中的初步效果正常，但放到 iOS
+              真机后，两个新模块的底部内容会被下一块模块遮挡。其他旧模块没有问题，因此第一反应很容易落到普通
+              CSS 上：是不是层级不够、父元素裁切了内容，或者安全区没有算对？
+            </p>
+            <p>
+              这些现象确实存在，但它们不是完整根因。真正的问题是，页面使用了虚拟列表，而虚拟列表理解的“这一项有多高”和组件实际渲染出来的高度已经不一致。
+            </p>
+            <h2 id="virtual-list-height-and-transform--2">新旧模板先通过布局变体隔离</h2>
+            <p>
+              这次首页后端返回的模块仍然沿用原有 <code>type</code>，但同一个 type
+              在新版首页中可能对应完全不同的视觉结构。为了不把矩形角色卡、交错横滑和 2×3
+              网格都塞进旧组件，我在数据进入展示层时补充 <code>_layoutVariant</code>：
+            </p>
+            <div class="code">
+              <div><span>TEXT</span><button class="copy">复制代码</button></div>
+              <pre tabindex="0"><code>for_you_feed   -> for_you_showcase
+new_feed       -> new_arrivals_stagger
+trending_feed  -> grid_2x3
+popular_feed   -> grid_2x3
+fine_treasures -> fine_treasure_mosaic
+</code></pre>
+            </div>
+            <p>
+              模块识别优先使用稳定的 id 或 sourceId，title
+              只作为测试阶段的兜底。这样既能让后端协议尚未完全稳定时继续真机验证，也不会把展示标题变成长期接口契约。
+            </p>
+            <p>
+              新版 For You 和 New Arrivals
+              分别拆成独立组件。旧组件服务于圆形头像横滑和两行跑马灯，如果继续复用，会让同一个文件同时承担两套差异很大的
+              DOM、尺寸和交互规则。拆分组件不是为了追求文件数量，而是让新旧布局的高度计算互不污染。
+            </p>
+            <h2 id="virtual-list-height-and-transform--3">虚拟列表看到的是占位高度</h2>
+            <p>
+              普通文档流会根据 DOM
+              的真实尺寸把后续内容向下推。虚拟列表为了只渲染可见区域，需要提前知道每一项的位置，因此通常依赖配置高度或缓存高度计算下一项的起点。
+            </p>
+            <p>可以把它理解为两套同时存在的坐标：</p>
+            <ul>
+              <li><strong>真实内容高度</strong>：浏览器布局后，用户实际看到的组件尺寸；</li>
+              <li><strong>虚拟占位高度</strong>：虚拟列表用来计算下一项位置的尺寸。</li>
+            </ul>
+            <p>
+              当新组件的内容超过配置高度时，组件本身仍然可以继续绘制，但下一项已经按照较小的占位高度提前出现。于是视觉上就像“下一块压了上来”。
+            </p>
+            <p>
+              这也解释了为什么单纯提高
+              <code>z-index</code>
+              没有意义：问题不是谁盖在谁上面，而是下一项从一开始就被放在了错误的位置。
+            </p>
+            <h2 id="virtual-list-height-and-transform--4">几个让高度失真的细节</h2>
+            <h3>固定 <code>height</code> 太相信设计稿</h3>
+            <p>
+              设计稿中的固定高度描述的是某个画布上的最终结果，不一定适合直接作为 WebView
+              中的布局约束。字体渲染、设备宽度、安全区和像素取整都可能让真实内容多出几像素。
+            </p>
+            <p>
+              新模块最初使用的固定高度过紧，内部稍有变化就会超出容器。将外层改为
+              <code>min-height</code> 后，组件仍然保留最低视觉尺寸，同时允许内容决定最终高度。
+            </p>
+            <h3><code>overflow: hidden</code> 把线索藏起来</h3>
+            <p>
+              纵向裁切会让超出部分直接消失，看起来像是子元素尺寸不对。排查阶段将纵向 overflow
+              调整为可见，可以先确认内容到底有多高，再决定哪里应该裁切。
+            </p>
+            <p>
+              横向滚动和纵向裁切也不应该被一个笼统的 overflow
+              同时控制。这个问题让我更习惯按方向明确布局意图。
+            </p>
+            <h3><code>transform</code> 不参与文档流</h3>
+            <p>
+              上下交错的卡片最初通过
+              <code>transform: translateY(...)</code>
+              下移。它在视觉上移动了，但浏览器计算父容器高度时仍然使用变换前的位置。
+            </p>
+            <p>
+              因此，卡片看起来已经更低，虚拟列表却不知道这段额外距离存在。改用
+              <code>padding-top</code>
+              后，下移量进入正常布局，父容器和虚拟占位才有机会得到一致结果。
+            </p>
+            <p>判断标准很简单：</p>
+            <blockquote>
+              <p>如果位移应该影响后续内容的位置，就不能只使用 transform。</p>
+            </blockquote>
+            <h3>边框与真机像素取整</h3>
+            <p>
+              半像素边框在高 DPR
+              屏幕上通常能得到更细的视觉效果，但也可能参与最终尺寸取整。给卡片统一设置
+              <code>box-sizing: border-box</code>，可以避免边框在预期尺寸之外继续撑大盒子。
+            </p>
+            <p>
+              单独看这类误差很小，可当固定高度、装饰定位和虚拟列表占位同时偏紧时，几像素就足以暴露问题。
+            </p>
+            <h2 id="virtual-list-height-and-transform--5">修复不是只改一个数值</h2>
+            <p>最终处理包含两层。</p>
+            <p>组件内部：</p>
+            <ul>
+              <li>固定高度改为最小高度；</li>
+              <li>取消不必要的纵向裁切；</li>
+              <li>使用参与文档流的间距实现交错；</li>
+              <li>装饰元素放回每张卡片自己的视觉容器；</li>
+              <li>统一盒模型，避免边框额外增加尺寸。</li>
+            </ul>
+            <p>虚拟列表层：</p>
+            <ul>
+              <li>根据新的展示变体设置对应占位高度；</li>
+              <li>为真机字体和像素取整保留少量安全空间；</li>
+              <li>不影响仍使用旧布局的其他模块。</li>
+            </ul>
+            <p>
+              后续补齐 2×3 网格、1×4 横滑、1+4
+              组合和交错横滑模板时，我仍然只让这些新变体使用设计稿要求的 2px
+              模块间距，旧模板继续保留原来的 5px。CSS 间距和
+              <code>_fixedHeight</code> 必须同步修改，否则组件看起来只有 2px
+              间隔，虚拟列表却仍按旧高度安排下一项，最终真机结果仍会偏离设计稿。
+            </p>
+            <p>
+              这两个层次必须一起修改。只放大占位高度会掩盖组件自身的布局问题；只修组件内部，虚拟列表仍可能继续使用旧缓存或旧配置。
+            </p>
+            <h2 id="virtual-list-height-and-transform--6">真机验证关注什么</h2>
+            <p>完成修改后，我在 iOS 真机上逐项检查：</p>
+            <ul>
+              <li>新模块底部不再被下一项遮挡；</li>
+              <li>上下交错仍然成立；</li>
+              <li>装饰元素与图片底边保持对齐；</li>
+              <li>横向滑动和卡片点击正常；</li>
+              <li>后续旧模块的排列没有被新高度污染。</li>
+            </ul>
+            <p>
+              这里不能只依赖桌面浏览器截图，因为虚拟列表、WebView 字体和 DPR 取整共同参与了结果。
+            </p>
+            <h2 id="virtual-list-height-and-transform--7">留下的排查方法</h2>
+            <p>
+              以后遇到虚拟列表中的重叠、空白或跳动，我会同时检查四个数字：组件真实高度、虚拟占位高度、视觉位移和盒模型额外尺寸。
+            </p>
+            <p>
+              我也不再把“看起来移动了”等同于“布局知道它移动了”。在虚拟列表中，视觉位置和计算位置一旦分离，后续所有项目都会基于错误坐标继续排列。先让这两套坐标重新一致，比不断补
+              margin、z-index 或 overflow 更可靠。
+            </p>
+          </div>
+          <div class="finish">
+            <a href="#blog">← 开发笔记</a><button class="top">回到顶部 ↑</button>
+          </div>
+          <div class="next">
+            <small>继续阅读</small><a href="#log">心屿为什么需要多轮对话和轻量长期记忆 →</a>
+          </div>
+        </article>
+        <aside>
+          <div class="rail">
+            <div class="tools">
+              <strong>文章目录</strong
+              ><button class="type" aria-label="放大正文" aria-pressed="false">A＋</button>
+            </div>
+            <a href="#virtual-list-height-and-transform--1">一个看起来像 CSS 的问题</a
+            ><a href="#virtual-list-height-and-transform--2">新旧模板先通过布局变体隔离</a
+            ><a href="#virtual-list-height-and-transform--3">虚拟列表看到的是占位高度</a
+            ><a href="#virtual-list-height-and-transform--4">几个让高度失真的细节</a
+            ><a href="#virtual-list-height-and-transform--5">修复不是只改一个数值</a
+            ><a href="#virtual-list-height-and-transform--6">真机验证关注什么</a
+            ><a href="#virtual-list-height-and-transform--7">留下的排查方法</a>
+            <div class="linked">
+              <small>相关项目</small><a href="#ai-chat-app">AI Chat App →</a>
+            </div>
+            <button class="top">回到顶部 ↑</button>
+          </div>
+        </aside>
+      </div>
+    </main>
+    <main hidden id="project">
+      <div class="hero">
+        <div>
+          <div class="eyebrow">个人项目　/　2026.05 起 <span class="live">已上线</span></div>
+          <h1>心屿<i>Heart Island</i></h1>
+          <p class="lead">一个记录情绪、匿名交流的地方</p>
+          <p class="intro">
+            写下今天的心情，收到一句 AI 回复。想和人聊聊时，也可以去社区匿名分享自己的故事。
+          </p>
+          <div class="actions">
+            <a class="primary" target="_blank" href="https://heart-island.cn">访问心屿 ↗</a
+            ><a href="#log">阅读开发日志 →</a>
+          </div>
+        </div>
+        <figure id="gallery">
+          <button aria-label="放大查看心屿界面" id="openView">
+            <img id="sample-light" src="media/sample-light.webp" alt="心屿的心情记录与月历" /><img
+              id="sample-dark"
+              hidden
+              src="media/sample-dark.webp"
+              alt="夜间的心情记录与月历"
+            />
+            <img
+              id="detail-light"
+              hidden
+              src="media/detail-light.webp"
+              alt="心情记录详情与小芽的回复"
+            /><img
+              id="detail-dark"
+              hidden
+              src="media/detail-dark.webp"
+              alt="夜间心情记录详情与小芽的回复"
+            />
+            <img
+              id="art-light"
+              hidden
+              src="../../src/assets/images/covers/scene-sunsetbay.webp"
+              alt="落日下的海湾与远帆"
+            /><img
+              hidden
+              id="art-dark"
+              src="../../src/assets/images/covers/scene-biolum.webp"
+              alt="夜幕下泛起蓝光的海岸"
+            />
+          </button>
+          <figcaption>
+            <div role="group" class="slides" aria-label="项目预览">
+              <button data-view="sample" aria-pressed="true">心情记录</button
+              ><button data-view="detail" aria-pressed="false">记录详情</button
+              ><button data-view="art" aria-pressed="false">项目插画</button>
+            </div>
+            <button id="expand">示例数据 · 放大 ↗</button>
+          </figcaption>
+        </figure>
+        <dialog id="zoom">
+          <section>
+            <span id="zoomLabel"></span><button id="swapDevice"></button
+            ><button id="closeZoom">关闭 ×</button>
+          </section>
+          <img alt="界面大图" />
+        </dialog>
+      </div>
+      <dl>
+        <div>
+          <dt>我的角色</dt>
+          <dd>产品设计与全栈开发</dd>
+        </div>
+        <div>
+          <dt>主要功能</dt>
+          <dd>心情记录、AI 回复、匿名社区</dd>
+        </div>
+        <div>
+          <dt>技术栈</dt>
+          <dd>Vue 3　Spring&nbsp;Boot　FastAPI　MySQL　Redis</dd>
+        </div>
+      </dl>
+      <div class="case">
+        <div>
+          <section class="chapter">
+            <h2><span class="label">01</span>写完心情，就可以离开</h2>
+            <p>早期版本里，用户只写了一句话，点下保存后却要等 AI 写完整段回复才能离开。</p>
+            <p>
+              后来我把保存和回复拆开。保存时，Java
+              服务先记下心情，再登记一条后台任务。页面随即显示保存成功，FastAPI
+              在后台调用模型，等回复写好再放回这条记录里。
+            </p>
+            <div class="demo">
+              <div class="demohead"><b>今日心情</b><span>保存流程示意</span></div>
+              <blockquote>“傍晚绕远路回家，刚好看见了晚霞。”</blockquote>
+              <img src="../../src/assets/images/projects/island-reference-no-heart-hd.png" alt="" />
+              <div class="demofoot">
+                <span id="status" aria-live="polite">草稿 · 仅作演示</span
+                ><button id="save">保存心情 →</button>
+              </div>
+            </div>
+          </section>
+          <section class="chapter">
+            <h2><span class="label">02</span>旧回复，不能盖住新心情</h2>
+            <p>
+              如果用户在等待期间改了记录，旧回复就可能答非所问。为此，后台写回前会检查两件事，内容版本有没有变化，以及这是不是当前这次尝试。
+            </p>
+            <h3>多个任务同时排队时</h3>
+            <p>
+              我用 MySQL 8 的 SKIP LOCKED
+              跳过其他事务正在处理的记录。领取任务时的锁只管领取这一步，任务跑完后还要再校验版本。
+            </p>
+            <a class="jump" href="#sql">读工程笔记，看看两个 Worker 如何取任务 →</a>
+          </section>
+          <section class="chapter">
+            <h2><span class="label">03</span>改动带来了什么</h2>
+            <p>我分别测了用户要等多久，以及在不同任务交错执行时，旧结果会不会写回。</p>
+            <div class="results">
+              <div>
+                保存接口响应时间 · P50<strong>1.32 s → 6 ms</strong
+                ><small>本地单并发测试，模拟上游耗时 1.3 秒。只计算保存接口响应时间。</small>
+              </div>
+              <div>
+                错误写回次数<strong>0 / 1,800</strong
+                ><small>本地测试覆盖 6 类竞态场景，每类重复 300 轮。线上表现仍需单独观察。</small>
+              </div>
+            </div>
+            <a href="https://galilieo.cn/projects/heart-island/" class="jump" target="_blank"
+              >查看完整工程记录 ↗</a
+            >
+          </section>
+          <section class="chapter">
+            <h2><span class="label">04</span>下一步</h2>
+            <p>
+              我打算让心屿能接着前一次的心情继续聊。多轮对话、轻量长期记忆和流式输出都在后续计划中。
+            </p>
+            <a href="#log" class="jump">阅读心屿的早期规划 →</a>
+          </section>
+        </div>
+        <aside id="related">
+          <div class="sticky">
+            <h2>相关笔记</h2>
+            <div class="links">
+              <a href="#log"
+                ><small>项目日志　·　2026.07.10</small>心屿为什么需要多轮对话和轻量长期记忆
+                <em>→</em></a
+              >
+              <a href="#sql"
+                ><small>工程笔记　·　2026.12.30</small>两个 Worker 同时取任务，SKIP LOCKED
+                管到哪一步 <em>→</em></a
+              >
+            </div>
+          </div>
+        </aside>
+      </div>
+    </main>
+    <main id="sql" class="read" hidden>
+      <div class="reader">
+        <article>
+          <a class="back" href="#project">← 心屿项目</a>
+          <div class="by"><strong>工程笔记</strong> <time>2026.12.30</time></div>
+          <h1>两个 Worker 同时取任务，<br />SKIP LOCKED 管到哪一步</h1>
+          <div class="byline">
+            <img src="../../src/assets/images/profile/galilieo-avatar.webp" alt="" />Galilieo<span
+              >MySQL　·　并发　·　任务队列</span
+            >
+          </div>
+          <details class="mobile">
+            <summary>文章目录</summary>
+            <a href="#sql1">在两个会话里试一次</a><a href="#sql2">如果 41 号任务跑了两次</a
+            ><a href="#sql3">什么时候可以重试</a>
+          </details>
+          <div class="text">
+            <p>
+              一张表里有两条待执行的报表任务，编号 41 和 42。两个 Worker
+              同时醒来，都想拿最早的那一条。假如第一个 Worker 正在生成报表，第二个要等它算完吗？
+            </p>
+            <p>把事务停在不同位置，就能看到两种很不一样的等待。</p>
+            <h2 id="sql1">在两个会话里试一次</h2>
+            <p>下面的示例使用 MySQL 8 的 InnoDB 表。用独立的测试库，在会话 A 先准备数据。</p>
+            <div class="code">
+              <div><span>SQL</span><button class="copy">复制代码</button></div>
+              <pre tabindex="0"><code><b>CREATE</b> <b>TABLE</b> report_job (
+  id <b>BIGINT</b> <b>PRIMARY</b> <b>KEY</b>,
+  status <b>VARCHAR</b>(<b>16</b>) <b>NOT</b> <b>NULL</b>,
+  attempt <b>INT</b> <b>NOT</b> <b>NULL</b> <b>DEFAULT</b> <b>0</b>,
+  result_key <b>VARCHAR</b>(<b>128</b>),
+  <b>INDEX</b> claim_order (status, id)
+) <b>ENGINE</b>=InnoDB;
+
+<b>INSERT</b> <b>INTO</b> report_job (id, status)
+<b>VALUES</b> (<b>41</b>, <i>'queued'</i>), (<b>42</b>, <i>'queued'</i>);</code></pre>
+            </div>
+            <p>在会话 A 执行到这里，先别提交。</p>
+            <div class="code">
+              <div><span>SQL</span><button class="copy">复制代码</button></div>
+              <pre tabindex="0"><code><b>START</b> <b>TRANSACTION</b>;
+<b>SELECT</b> id, attempt <b>FROM</b> report_job
+<b>WHERE</b> status = <i>'queued'</i>
+<b>ORDER</b> <b>BY</b> id <b>LIMIT</b> <b>1</b> <b>FOR</b> <b>UPDATE</b> <b>SKIP</b> <b>LOCKED</b>;</code></pre>
+            </div>
+            <p>
+              再在会话 B
+              运行同一段领取查询。在按上面的联合索引顺序扫描、只锁住第一条候选记录的情况下，A 拿到
+              41，B 跳过它拿到 42。可以用执行计划检查扫描路径。扫描范围越大，锁住的记录也可能越多。
+            </p>
+            <p>
+              在 A 里把任务标成运行中并提交。B 也要对自己拿到的 42
+              做同样的更新和提交。实际程序用查询返回的 ID 绑定参数。
+            </p>
+            <div class="code">
+              <div><span>SQL</span><button class="copy">复制代码</button></div>
+              <pre tabindex="0"><code><b>UPDATE</b> report_job
+<b>SET</b> status = <i>'running'</i>, attempt = attempt + <b>1</b>
+<b>WHERE</b> id = <b>41</b> <b>AND</b> status = <i>'queued'</i>;
+<b>COMMIT</b>;</code></pre>
+            </div>
+            <p>
+              只有更新一行且提交成功后才开始生成报表。此时行锁已经释放。其他 Worker 跳过 41
+              的原因也变了，查询条件已经排除了运行中的任务。
+            </p>
+            <h2 id="sql2">如果 41 号任务跑了两次</h2>
+            <p>
+              设想第一次生成很慢。调度器按超时策略把 41 重新排队，另一台机器领走它，尝试号变成
+              2。第二次先完成，第一次晚了三分钟才回来。
+            </p>
+            <p>
+              如果只按任务 ID
+              写回，旧结果就可能覆盖新结果。让每次尝试写入独立文件，再用领取时确定的尝试号更新结果指针。
+            </p>
+            <div class="code">
+              <div><span>SQL</span><button class="copy">复制代码</button></div>
+              <pre tabindex="0"><code><b>UPDATE</b> report_job
+<b>SET</b> status = <i>'done'</i>, result_key = <i>'reports/41/1.csv'</i>
+<b>WHERE</b> id = <b>41</b> <b>AND</b> status = <i>'running'</i> <b>AND</b> attempt = <b>1</b>;</code></pre>
+            </div>
+            <p>这次更新应影响零行。旧 Worker 到这里就该停止，不能去覆盖新文件或发出完成通知。</p>
+            <h2 id="sql3">什么时候可以重试</h2>
+            <p>
+              报表通常可以重算，代价是多用一些计算资源。换成付费接口，超时只说明本地没等到响应，远端可能已经扣费。重试前要先核对外部请求状态，或沿用同一个业务幂等键。
+            </p>
+            <p>
+              我会把队列测试分成两场。第一场让两个 Worker
+              同时来，检查能否领到不同任务。第二场故意让旧 Worker
+              最后回来，检查它还能改动什么。只有第一场能靠观察行锁回答。
+            </p>
+            <p>
+              参考
+              <a
+                href="https://dev.mysql.com/doc/refman/8.0/en/innodb-locking-reads.html"
+                target="_blank"
+                rel="noopener"
+                >MySQL 的锁定读文档 ↗</a
+              >。
+            </p>
+          </div>
+          <div class="finish">
+            <a href="#project">← 查看心屿项目</a
+            ><a target="_blank" href="https://galilieo.cn/notes/mysql-skip-locked-worker/"
+              >阅读原文 ↗</a
+            >
+          </div>
+          <div class="next">
+            <small>继续阅读</small><a href="#log">心屿为什么需要多轮对话和轻量长期记忆 →</a>
+          </div>
+        </article>
+        <aside>
+          <img src="../../src/assets/images/covers/scene-neonbus.webp" alt="" />
+          <div class="rail">
+            <div class="tools">
+              <strong>文章目录</strong
+              ><button class="type" aria-label="放大正文" aria-pressed="false">A＋</button>
+            </div>
+            <a href="#sql1">在两个会话里试一次</a><a href="#sql2">如果 41 号任务跑了两次</a
+            ><a href="#sql3">什么时候可以重试</a>
+            <div class="linked">
+              <small>关联项目</small><a href="#project"><b>心屿</b>　情绪记录与匿名互助 ↗</a>
+            </div>
+            <button class="top">回到顶部 ↑</button>
+          </div>
+        </aside>
+      </div>
+    </main>
+    <main id="log" class="read" hidden>
+      <div class="reader">
+        <article>
+          <a class="back" href="#project">← 心屿项目</a>
+          <div class="by"><strong>项目日志</strong> <time>2026.07.10</time></div>
+          <h1>心屿为什么需要多轮对话<br />和轻量长期记忆</h1>
+          <div class="byline">
+            <img src="../../src/assets/images/profile/galilieo-avatar.webp" alt="" />Galilieo<span
+              >AI 应用　·　多轮对话</span
+            >
+          </div>
+          <details class="mobile">
+            <summary>文章目录</summary>
+            <a href="#log1">项目背景</a><a href="#log2">当前能力</a><a href="#log3">正在开发</a>
+          </details>
+          <div class="text">
+            <h2 id="log1">项目背景</h2>
+            <p>
+              「心屿」最初是一个 Spring Boot 与 Vue 3
+              项目，现在正在逐步加入多轮对话、记忆、情绪报告、RAG 和工具调用能力。
+            </p>
+            <h2 id="log2">当前能力</h2>
+            <p>
+              项目已经完成用户认证、情绪记录、AI 回复、匿名社区、点赞收藏、话题管理、后台内容治理和
+              AI 调用记录等能力。
+            </p>
+            <h2 id="log3">正在开发</h2>
+            <ul>
+              <li>多轮对话</li>
+              <li>轻量长期记忆</li>
+              <li>情绪周报</li>
+              <li>SSE 流式回复</li>
+              <li>RAG 与工具调用</li>
+            </ul>
+          </div>
+          <div class="finish">
+            <a href="#project">← 查看心屿项目</a
+            ><a target="_blank" href="https://galilieo.cn/notes/heart-island-multi-turn-memory/"
+              >阅读原文 ↗</a
+            >
+          </div>
+          <div class="next">
+            <small>继续阅读</small
+            ><a href="#sql">两个 Worker 同时取任务，SKIP LOCKED 管到哪一步 →</a>
+          </div>
+        </article>
+        <aside>
+          <img src="../../src/assets/images/covers/scene-biolum.webp" alt="" />
+          <div class="rail">
+            <div class="tools">
+              <strong>文章目录</strong
+              ><button class="type" aria-label="放大正文" aria-pressed="false">A＋</button>
+            </div>
+            <a href="#log1">项目背景</a><a href="#log2">当前能力</a><a href="#log3">正在开发</a>
+            <div class="linked">
+              <small>关联项目</small><a href="#project"><b>心屿</b>　情绪记录与匿名互助 ↗</a>
+            </div>
+            <button class="top">回到顶部 ↑</button>
+          </div>
+        </aside>
+      </div>
+    </main>
+    <footer>
+      Galilieo Atlas · 作品集原型<button id="switchLayout">预览右对齐导航</button
+      ><button class="top">回到顶部 ↑</button>
+    </footer>
+    <template id="archive-template"
+      ><link rel="stylesheet" href="archive.css" />
+      <main>
+        <div class="bar">
+          <h1>归档<i>Archive</i></h1>
+          <div class="tabs">
+            <button id="writing">文章归档</button><button id="journey">个人轨迹</button>
+          </div>
+        </div>
+        <section id="articles">
+          <div class="hero">
+            <div class="year"><b id="range" style="font-weight: 400"></b><span>.</span></div>
+            <p id="overview"></p>
+          </div>
+          <div class="filters">
+            <input
+              type="search"
+              id="query"
+              aria-label="搜索标题或标签"
+              placeholder="搜索标题或标签，如 LangGraph"
+              autocomplete="off"
+            /><select id="year" hidden aria-label="年份">
+              <option value="">全部年份</option></select
+            ><select id="category" aria-label="分类">
+              <option value="">全部分类</option></select
+            ><select id="order" aria-label="排序">
+              <option value="desc">最新在前</option>
+              <option value="asc">最早在前</option></select
+            ><button class="clear" id="reset" hidden>重置</button
+            ><span class="count" id="total" aria-live="polite"></span>
+          </div>
+          <div class="layout">
+            <aside id="months" aria-label="按月份筛选"></aside>
+            <div id="list"></div>
+          </div>
+        </section>
+        <section id="personal" hidden aria-label="个人轨迹">
+          <div id="season">
+            <div id="ticket">
+              <div id="bigyear" aria-live="polite"></div>
+              <div id="years" role="group" aria-label="切换年份"></div>
+            </div>
+            <div id="train"></div>
+          </div>
+          <div id="edition" hidden>跨年示例 · 以下为假设的更新，仅演示排版。</div>
+          <div id="spreads"></div>
+          <div id="perYear"></div>
+          <dialog id="sheet" aria-labelledby="storyTitle">
+            <button id="close" aria-label="关闭详情" autofocus>×</button>
+            <div id="cover"></div>
+            <div id="detail"></div>
+          </dialog>
+        </section></main
+    ></template>
+    <script src="prototype.js"></script>
+  </body>
+</html>
