@@ -2,6 +2,8 @@
 
 本目录只保存 Galilieo Atlas 的设计研究、对照和验收材料。它们不是生产页面资源，`src/` 不得导入这里的文件。
 
+[作品集 V2 高保真定稿](portfolio-v2/README.md)收录桌面、手机、日夜主题和导航对照，共 23 张图。
+
 ## Galilieo 原型
 
 - `homepage-day-reference.png`

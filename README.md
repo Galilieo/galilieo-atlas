@@ -8,6 +8,8 @@ Galilieo 的个人作品、开发笔记与探索记录，用于展示个人方�
 - 部署形态：Astro 静态构建，Nginx 托管
 - License：[MIT](LICENSE)
 
+**作品集 V2 设计定稿** · [桌面与手机高保真图](docs/assets/portfolio-v2/README.md) · [交互原型与开发说明](sketches/portfolio-v2/README.md)
+
 ## 主要内容
 
 - 个人介绍、技术方向与联系方式
