@@ -13,15 +13,17 @@
   white-space: nowrap;
 }
 body {
-  --ink: #1a3041;
-  --sub: #506470;
-  --bg: #fbfaf6;
-  --soft: #eaf3f1;
-  --border: #d8e1df;
-  --control: #7c8d90;
-  --a: #106a76;
+  --ink: #162f47;
+  --sub: #50667b;
+  --bg: #f8fbfd;
+  --soft: #ebf3fa;
+  --border: #d8e4ed;
+  --control: #758ba0;
+  --a: #236495;
   --sun: #aa502d;
-  --live: #227453;
+  --live: #19745d;
+  --island-accent: var(--live);
+  --island-surface: #e6f5ef;
   --code: #265a8a;
   --literal: #934a23;
   --serif: 'Noto Serif CJK SC', 'Songti SC', serif;
@@ -45,6 +47,8 @@ body.dark {
   --a: #80d1d1;
   --sun: #f4b880;
   --live: #85d7ae;
+  --island-accent: var(--a);
+  --island-surface: var(--soft);
   --code: #9bcbff;
   --literal: #f4bd8e;
   color-scheme: dark;
@@ -232,7 +236,7 @@ dt {
   text-wrap: pretty;
 }
 .benchmark {
-  border-left: 2px solid var(--a);
+  border-left: 2px solid var(--island-accent);
   padding-left: 14px;
   margin-bottom: 22px;
   font-size: 15px;
@@ -242,7 +246,7 @@ dt {
   display: inline-block;
   margin-left: 5px;
   font-variant-numeric: tabular-nums;
-  color: var(--a);
+  color: var(--island-accent);
 }
 .benchmark small {
   display: block;
@@ -271,7 +275,6 @@ dt {
 .finish a,
 .next a:hover,
 .text a,
-.demofoot button,
 .jump,
 .by strong,
 .top:hover {
@@ -344,7 +347,7 @@ aside {
   white-space: nowrap;
 }
 .demo {
-  background: var(--soft);
+  background: var(--island-surface);
   margin-top: 25px;
   padding: 22px 26px;
   border-radius: 12px;
@@ -386,6 +389,7 @@ footer {
   padding-top: 15px;
 }
 .demofoot button {
+  color: var(--island-accent);
   white-space: nowrap;
 }
 .results {
