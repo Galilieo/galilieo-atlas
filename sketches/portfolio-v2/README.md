@@ -26,7 +26,7 @@
 ## 文件
 
 - [index.html](index.html) 包含导航、页面内容及归档模板。交互需启用 JavaScript。
-- [prototype.css](prototype.css) 包含共用样式、响应式布局和简历打印样式。[archive.css](archive.css) 只用于归档。
+- [prototype.css](prototype.css) 开头的 `body` 和 `body.dark` 分别设置日间与夜间颜色。[archive.css](archive.css) 继承同一套变量。调整底色用 `--bg`，正文用 `--ink`，链接和主按钮用 `--a`，姓名与年份后的句点用 `--sun`。简历打印单独使用白底。
 - [prototype.js](prototype.js) 管理导航、主题、详情图、文章列表和归档交互。
 - [media](media/) 存放概念图和心屿界面截图，部分插画通过 CSS 取景。已有头像与封面复用仓库内的相对路径，请保留目录层级。
 
