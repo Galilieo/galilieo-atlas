@@ -4,7 +4,7 @@
 
 原站以暖纸色、编辑感为基线；当前两行仪表盘首页已完成桌面、平板、移动端、双主题、Reduced Motion、无 JavaScript 和键盘路径验收。首页采用日间 / 夜间 Heart Island 双主题方向，固定结构、两张高保真参考图和后续 P1/P2 边界统一见 [`homepage-redesign.md`](homepage-redesign.md)。当前验收不代表最终背景素材、全文搜索或高级 Heart Island 场景已经完成。
 
-下一版设计探索见[作品集原型](../sketches/portfolio-v2/README.md)与[界面参考图](assets/portfolio-v2/README.md)。居中导航与“关于我”下的简历子页仍在原型阶段。
+作品集 V2 的[交互原型](../sketches/portfolio-v2/README.md)与[高保真图](assets/portfolio-v2/README.md)已定稿。后续实现 V2 时以这套设计为准。以下规则继续适用于当前 Astro 页面。居中导航与“关于”下的简历子页目前仅在原型中提供。
 
 ## 视觉定位
 

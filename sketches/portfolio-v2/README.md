@@ -1,6 +1,12 @@
-# Galilieo Atlas 作品集改版原型
+# Galilieo Atlas 作品集 V2 交互原型定稿
 
-在本地用浏览器打开 [index.html](index.html)，无需安装依赖。GitHub 上可先看[整套高保真图](../../docs/assets/portfolio-v2/README.md)。原型与 Astro 站点相互独立，线上页面未变。
+在本地用浏览器打开 [index.html](index.html)，无需安装依赖。GitHub 上可先看[整套高保真图](../../docs/assets/portfolio-v2/README.md)。原型与 Astro 站点相互独立，构建时不进入 `dist/`。
+
+## 视觉定稿
+
+- [日间首页](../../docs/assets/portfolio-v2/home-desktop.webp)使用雾白底、深蓝正文和海蓝链接。暖橙用于姓名与年份后的句点，薄荷绿用于心屿的性能指标、保存演示和上线状态。
+- [夜间首页](../../docs/assets/portfolio-v2/night-desktop.webp)使用深海蓝底和浅青链接。海岸与归档纸船切换为夜景，JobPilot 封面随主题降低亮度。
+- [手机首页](../../docs/assets/portfolio-v2/home-mobile.webp)优先展示心屿记录界面。中英文标题共用基线，中文项目名和开发职责优先，英文名作辅助说明。
 
 ## 开发入口
 
