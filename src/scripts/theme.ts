@@ -18,8 +18,9 @@ export function initTheme(): Cleanup {
   const syncControls = () => {
     const isDark = root.dataset.theme === 'dark';
     toggle?.setAttribute('aria-pressed', String(isDark));
+    if (toggle) toggle.textContent = isDark ? '☾' : '☼';
     toggle?.setAttribute('aria-label', isDark ? '切换至浅色模式' : '切换至深色模式');
-    themeColor?.setAttribute('content', isDark ? '#06101e' : '#f3f2ed');
+    themeColor?.setAttribute('content', getComputedStyle(root).getPropertyValue('--paper').trim());
   };
 
   const savedTheme = readSavedTheme();

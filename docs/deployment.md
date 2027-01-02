@@ -127,7 +127,7 @@ curl -I https://galilieo.cn/not-a-real-page
 
 默认关闭。启用后，main 的 push 或手动运行 Verify 会先验证，再将同一次构建的静态归档交给独立的 production 任务。PR 和其他分支只检查。上传前检查 main 是否仍指向本次提交。SSH 私钥只在发送归档这一步使用。Studio 发布检查仍只更新本地文章。
 
-1. 在 GitHub 仓库设置里创建 production 环境，限制来源为 main，可增加人工审批。保护 main，特别复核工作流和发布脚本的变更。设置仓库变量 `ATLAS_KNOWLEDGE_URL` 为已通过未登录 401 检查的阅读器 HTTPS 地址，未就绪时留空或设为 `off`。
+1. 在 GitHub 仓库设置里创建 production 环境，限制来源为 main，可增加人工审批。保护 main，特别复核工作流和发布脚本的变更。设置仓库变量 `ATLAS_KNOWLEDGE_URL` 为已通过未登录 401 检查的阅读器 HTTPS 根地址。留空时沿用站点配置里的阅读器首页，需要隐藏时设为 `off`。
 2. ECS 使用独立的 `atlas-deploy` 非特权账号，不能读取私库、校验文件或其他服务凭据。以下示例使用 Ubuntu 和 Python 3.10+。先备份旧站和 Nginx 配置。若已有站点运行，先把当前发布内容复制到独立的 `releases/initial` 并建立 `current` 软链接。正式站点的 Nginx root 应为 `/var/www/galilieo-portfolio/current`，不可暴露上层目录。确认原页面正常再继续。
 3. 在 ECS 安装固定的接收程序，使用专用 SSH 密钥。将接收程序及其父目录保持为 root 所有，给发布账号写入发布目录的权限。只给新密钥设置这一条 authorized_keys 规则，把下方占位替换成公钥。不要复用管理员密钥，也不要给该账号 sudo 权限。
 

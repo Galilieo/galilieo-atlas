@@ -122,6 +122,21 @@ await runGeneratedSiteContract({
       }
     }
 
+    for (const path of collectFiles(distRoot, (path) => /\.(?:html|xml|js|json)$/.test(path))) {
+      const contents = readFileSync(path, 'utf8');
+      if (
+        /obsidian-knowledge|obsidian:\/\/|\.obsidian\/|private_reader\.py|127\.0\.0\.1:8766/i.test(
+          contents,
+        )
+      ) {
+        failures.push(
+          `${relative(distRoot, path)} contains a private knowledge source or local reader reference.`,
+        );
+      }
+      if (path.endsWith('.xml') && contents.includes(siteConfig.knowledgeLibraryUrl)) {
+        failures.push('The private reader must stay outside RSS and sitemap.');
+      }
+    }
     // Check the minified artifact: a trailing WebKit declaration can make
     // Lightning CSS discard the standard property while dev still looks correct.
     const generatedCss = collectFiles(distRoot, (path) => path.endsWith('.css'))
@@ -137,24 +152,44 @@ await runGeneratedSiteContract({
 
     const archive = readDist('archive', 'index.html');
     for (const marker of [
-      'data-archive-course',
-      'class="archive-chain__track"',
-      'class="archive-chain__beacon"',
-      'data-archive-voyage',
-      'data-archive-voyage-day',
-      'data-archive-voyage-night',
-      'NEXT COORDINATE',
-      '下一程，仍在航行',
-      '把走过的路留在这里，新的坐标仍在海面上亮起。',
+      'data-archive-panel="blog"',
+      'data-archive-panel="personal"',
+      'id="months"',
+      'id="years"',
+      'id="train"',
+      'id="category"',
+      'id="query"',
+      'id="order"',
+      'data-story="heart-island"',
+      'data-period=',
+      'id="personal-timeline"',
     ]) {
       if (!archive.includes(marker)) failures.push(`Archive must render ${marker}.`);
     }
-    for (const marker of ['class="archive-chain__chapter"', 'class="archive-chain__coordinate"']) {
-      if (archive.includes(marker)) failures.push(`Archive must not render ${marker}.`);
+    const heart = readDist('projects', 'heart-island', 'index.html');
+    for (const view of ['sample', 'detail', 'art']) {
+      if (count(heart, `data-slide="${view}"`) !== 2 || count(heart, `data-view="${view}"`) !== 1)
+        failures.push('Missing theme or selector for ' + view);
     }
-    const voyageCount = (archive.match(/\bdata-archive-voyage(?:=|\s|>)/g) ?? []).length;
-    if (voyageCount !== 1) {
-      failures.push('Archive must render exactly one voyage ending.');
+    if (
+      !heart.includes('id="save-flow"') ||
+      !heart.includes('本地单并发测试') ||
+      !heart.includes('id="zoom"')
+    )
+      failures.push('Heart Island must retain the local test context, demo and gallery.');
+    const resume = readDist('about', 'resume', 'index.html');
+    if (!resume.includes('id="printCV"') || !resume.includes('mailto:' + siteConfig.email))
+      failures.push('Missing printable résumé or contact.');
+    for (const html of [archive, heart, resume, readDist('index.html')]) {
+      for (const marker of [
+        '跨年示例',
+        '心屿支持多轮对话了',
+        '作品集原型',
+        '/sketches/',
+        'docs/assets/',
+        'island-reference-no-heart',
+      ])
+        if (html.includes(marker)) failures.push('Unexpected prototype content: ' + marker);
     }
 
     for (const [name, content] of [

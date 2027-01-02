@@ -1,0 +1,695 @@
+.yearbook {
+  line-height: 1.65;
+  h1,
+  h2,
+  h3,
+  .year {
+    font-family: Georgia, var(--serif);
+  }
+  .bar,
+  .tabs,
+  .filters {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+  }
+  input,
+  select {
+    font: inherit;
+    color: inherit;
+  }
+  [aria-pressed='true'],
+  [aria-selected='true'] {
+    color: var(--accent);
+  }
+  .tabs button[aria-selected='true'] {
+    position: relative;
+  }
+  .tabs button[aria-selected='true']:after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    height: 3px;
+    border-radius: 8px;
+    background: var(--accent);
+    left: 0;
+    right: 0;
+  }
+  .bar {
+    justify-content: space-between;
+    padding: 26px 0 12px;
+  }
+  h1 {
+    font-size: 43px;
+    line-height: 1.35;
+  }
+  h1 i {
+    font: var(--heading-en);
+    color: var(--ink-soft);
+    margin-inline-start: 0.45em;
+  }
+  .tabs {
+    font-size: 17px;
+  }
+  .hero {
+    position: relative;
+    padding: 10px 0 24px;
+    isolation: isolate;
+    margin: 12px 0 18px;
+  }
+  .hero:after {
+    content: '';
+    position: absolute;
+    inset: 0 -3% 0 24%;
+    background: var(--voyage-day) center 61% / cover;
+    z-index: -1;
+    mask-image:
+      linear-gradient(to right, transparent, #000 40%, #000 91%, transparent),
+      linear-gradient(transparent, #000 16%, #000 80%, transparent);
+    mask-composite: intersect;
+  }
+  html[data-theme='dark'] & .hero:after {
+    background-image: var(--voyage-night);
+    opacity: 0.9;
+  }
+  #query::placeholder {
+    color: var(--ink-soft);
+    opacity: 1;
+  }
+  .year {
+    font-family: 'Times New Roman', var(--serif);
+    font-size: clamp(65px, 7vw, 100px);
+    line-height: 1.14;
+    letter-spacing: -4px;
+  }
+
+  .more,
+  .clear {
+    color: var(--accent);
+  }
+  .hero p,
+  .meta,
+  .count {
+    color: var(--ink-soft);
+    font-size: 14px;
+  }
+  .filters {
+    gap: 16px;
+    flex-wrap: wrap;
+    margin: 22px 0 30px;
+  }
+  .filters input,
+  .filters select {
+    height: 44px;
+    border: 1px solid var(--control);
+    border-radius: 9px;
+    padding: 0 14px;
+    font-size: 15px;
+    background: var(--paper);
+  }
+  .filters input {
+    width: min(420px, 40%);
+  }
+  .count {
+    margin-left: auto;
+  }
+  .layout {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr);
+    gap: clamp(32px, 5vw, 82px);
+    align-items: start;
+  }
+  aside {
+    position: sticky;
+    top: 20px;
+  }
+  aside button {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 9px 14px;
+    border-radius: 7px;
+  }
+  aside button[aria-pressed='true'] {
+    background: var(--soft);
+    font-weight: bold;
+  }
+  aside b,
+  time,
+  .meta {
+    font:
+      14px/1.6 'SFMono-Regular',
+      Consolas,
+      monospace;
+  }
+  aside b {
+    color: var(--ink-soft);
+  }
+  aside button[aria-pressed='true'] b {
+    color: inherit;
+  }
+  summary {
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 0 0 12px;
+    border-bottom: 1px solid var(--line);
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary:after {
+    content: '＋';
+    margin-left: auto;
+    color: var(--ink-soft);
+  }
+  details[open] summary:after {
+    content: '−';
+  }
+  summary strong {
+    font:
+      700 25px Georgia,
+      'Noto Serif CJK SC',
+      serif;
+  }
+  summary small {
+    color: var(--ink-soft);
+  }
+  details {
+    margin-bottom: 30px;
+  }
+  .post {
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr) auto 18px;
+    align-items: center;
+    gap: 18px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 17px;
+    font-weight: 400;
+    overflow-wrap: anywhere;
+  }
+  .post time,
+  .post small {
+    color: var(--ink-soft);
+    font-size: 14px;
+    font-weight: 400;
+  }
+  .post:hover {
+    background: var(--soft);
+  }
+  .more {
+    font-size: 17px;
+  }
+  #season {
+    display: flex;
+    align-items: center;
+    margin: 12px 0 24px;
+    gap: 18px;
+  }
+  #ticket {
+    flex: none;
+    min-width: 22%;
+    text-align: center;
+  }
+  #bigyear {
+    font:
+      italic 500 clamp(68px, 6.7vw, 99px)/1 'Times New Roman',
+      Georgia,
+      serif;
+    letter-spacing: -5px;
+  }
+  #bigyear:after {
+    content: '.';
+    color: var(--accent);
+  }
+  #years {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    margin-top: 10px;
+  }
+  #years button {
+    font-size: 15px;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink-soft);
+    padding: 3px 0 2px;
+    border-bottom: 2px solid transparent;
+  }
+  #years button:hover,
+  #years button[aria-pressed='true'] {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+  #train {
+    background-image: url(../assets/images/atlas/train.webp);
+    background-size: cover;
+    background-position: center;
+    flex: auto;
+    aspect-ratio: 7.2;
+    mask-image:
+      linear-gradient(90deg, transparent, black 11%, black 90%, transparent),
+      linear-gradient(transparent, #000 5%, #000 92%, transparent);
+    mask-composite: intersect;
+  }
+  html[data-theme='dark'] & #train {
+    filter: brightness(0.8) saturate(0.8);
+  }
+  .spreads {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: clamp(24px, 2.25vw, 36px) clamp(16px, 2vw, 26px);
+  }
+  .entry {
+    position: relative;
+    grid-column: span 5;
+    text-align: left;
+  }
+  .entry:nth-child(4n + 1),
+  .entry:nth-child(4n + 4) {
+    grid-column: span 7;
+  }
+  .entry h2 {
+    font-size: clamp(19px, 1.62vw, 24px);
+    line-height: 1.48;
+  }
+  .entry button {
+    text-align: left;
+  }
+  .entry button:after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 9px;
+  }
+  .entry button:focus-visible {
+    outline: 0;
+  }
+  .entry button:focus-visible:after {
+    outline: 2px solid var(--accent);
+    outline-offset: 6px;
+  }
+  .entry button span {
+    font: normal 21px/1 sans-serif;
+    color: var(--accent);
+    display: inline-block;
+    margin-left: 0.42em;
+    transition: transform 0.2s;
+  }
+  .entry:hover button span {
+    transform: translateX(4px);
+  }
+  .entry:hover button {
+    color: var(--accent);
+  }
+  .caption {
+    display: flex;
+    gap: 5px 18px;
+    align-items: baseline;
+    margin: 9px 0 3px;
+    flex-wrap: wrap;
+  }
+  .caption time {
+    color: var(--ink-soft);
+    font-size: 16px;
+  }
+  .entry p,
+  .copy {
+    color: var(--ink-soft);
+    font-size: 16px;
+    line-height: 1.8;
+  }
+  .scene {
+    border-radius: 9px;
+    background-repeat: no-repeat;
+    height: min(12vw, 165px);
+  }
+
+  .desk {
+    background-image: url(../assets/images/atlas/desk.webp);
+  }
+  .plane {
+    background-image: url(../assets/images/atlas/plane.webp);
+  }
+  .phone {
+    background-image: url(../assets/images/atlas/phone.webp);
+  }
+  .island {
+    background-image: url(../assets/images/atlas/island.webp);
+  }
+  .school {
+    background-image: url(../assets/images/covers/scene-window.webp);
+  }
+  .singleton {
+    grid-column: 1/-1;
+    display: grid;
+    grid-template-columns: 1.32fr 1fr;
+    gap: 4%;
+    align-items: center;
+    padding-top: 8px;
+  }
+  .singleton .scene {
+    height: auto;
+    aspect-ratio: 2.5;
+  }
+  .singleton .school {
+    aspect-ratio: 1.95;
+  }
+  .singleton h2,
+  dialog h2 {
+    font-size: clamp(24px, 2.25vw, 34px);
+    margin: 6px 0 10px;
+    line-height: 1.45;
+  }
+  .meta {
+    letter-spacing: 0.05em;
+    color: var(--accent);
+    font-size: 14px;
+  }
+  .per-year {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    border-top: 1px solid var(--line);
+    margin: 34px 0 0;
+    padding-top: 22px;
+    font-size: 15px;
+    color: var(--ink-soft);
+  }
+  .per-year a,
+  .jump,
+  .out {
+    color: var(--accent);
+    font-size: 15px;
+  }
+  .jump,
+  .out {
+    display: inline-block;
+    margin-top: 18px;
+  }
+  .out:hover,
+  .jump:hover,
+  .per-year a:hover {
+    text-decoration: underline;
+  }
+  .per-year:empty {
+    display: none;
+  }
+  dialog {
+    padding: 0;
+    border: 0;
+    border-radius: 16px;
+    color: var(--ink);
+    background: var(--paper);
+    width: min(640px, 92vw);
+    max-height: 90dvh;
+    overscroll-behavior: contain;
+  }
+  dialog::backdrop {
+    background: rgba(10, 23, 46, 0.45);
+    backdrop-filter: blur(5px);
+  }
+  dialog .scene {
+    height: auto;
+    aspect-ratio: 4.2;
+    border-radius: 0;
+  }
+  .close {
+    position: absolute;
+    right: 14px;
+    top: 14px;
+    background: var(--paper);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font: 25px/1 sans-serif;
+  }
+  dialog .detail {
+    padding: 24px 32px 30px;
+  }
+  .references {
+    margin-top: 22px;
+    border-top: 1px solid var(--line);
+    padding-top: 18px;
+  }
+  .references h3 {
+    margin: 0 0 6px;
+    font-size: 17px;
+  }
+  .references .post {
+    grid-template-columns: auto 1fr auto;
+    font-size: 15px;
+    padding: 8px 0;
+    gap: 12px;
+    border: 0;
+  }
+  .references .post small {
+    display: none;
+  }
+  .references .post time {
+    font-size: 13px;
+  }
+  @media (max-width: 1100px) {
+    .caption {
+      gap: 4px 10px;
+    }
+    .caption time {
+      font-size: 14px;
+    }
+    .entry p {
+      font-size: 15px;
+    }
+    .scene {
+      height: 11.9vw;
+    }
+    #ticket {
+      min-width: 205px;
+    }
+  }
+  @media (max-width: 860px) {
+    .caption {
+      display: block;
+    }
+    .caption time {
+      font-size: 13px;
+    }
+    .singleton {
+      grid-template-columns: 1fr 1fr;
+    }
+    #years {
+      gap: 13px;
+      margin-top: 4px;
+    }
+    .scene {
+      height: 12.1vw;
+    }
+  }
+  @media (max-width: 680px) {
+    #season {
+      position: relative;
+      isolation: isolate;
+      margin: 18px 0 24px;
+    }
+    #ticket {
+      min-width: 0;
+      text-align: left;
+    }
+    #bigyear {
+      font-size: 60px;
+      letter-spacing: -3px;
+    }
+    #years {
+      gap: 16px;
+    }
+    #years button {
+      font-size: 14px;
+    }
+    #train {
+      position: absolute;
+      right: -3%;
+      top: 0;
+      width: min(65%, calc(100% - 154px));
+      height: 100%;
+      aspect-ratio: auto;
+      z-index: -1;
+      background-size: cover;
+      background-position: 50% center;
+      mask-image:
+        linear-gradient(90deg, transparent, #000 33%, #000 90%, transparent),
+        linear-gradient(transparent, #000 6%, #000 70%, transparent);
+      mask-composite: intersect;
+    }
+    .spreads {
+      display: block;
+    }
+    .entry {
+      margin-bottom: 24px;
+    }
+    .caption {
+      display: flex;
+      gap: 3px 12px;
+      margin-top: 8px;
+    }
+    .entry h2 {
+      font-size: 19px;
+    }
+    .scene {
+      height: auto;
+      aspect-ratio: 4.15;
+    }
+    .plane,
+    .phone {
+      aspect-ratio: 3.15;
+    }
+
+    .singleton {
+      display: block;
+      padding-top: 0;
+    }
+    .singleton .scene {
+      margin-bottom: 18px;
+    }
+    .per-year {
+      font-size: 13px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+    }
+    .per-year a {
+      font-size: 14px;
+    }
+    dialog .detail {
+      padding: 19px;
+    }
+    dialog .scene {
+      aspect-ratio: 4.12;
+    }
+    .references .post {
+      grid-template-columns: 1fr auto;
+      gap: 2px 6px;
+    }
+    .references .post time {
+      grid-column: 1/-1;
+    }
+    .copy {
+      font-size: 15px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .entry button span {
+      transition: none;
+    }
+  }
+  @media (max-width: 860px) {
+    .layout {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+    aside {
+      display: flex;
+      position: static;
+      overflow: auto;
+      gap: 6px;
+    }
+    aside button {
+      white-space: nowrap;
+      width: auto;
+      gap: 10px;
+      font-size: 14px;
+    }
+    .filters {
+      margin: 15px 0;
+    }
+    .post {
+      font-size: 16px;
+    }
+  }
+  @media (max-width: 680px) {
+    .bar {
+      padding: 20px 0 8px;
+      gap: 10px;
+    }
+    h1 {
+      font-size: 32px;
+    }
+    h1 i {
+      display: none;
+    }
+    .tabs {
+      gap: 18px;
+      font-size: 15px;
+    }
+    .hero {
+      margin: 8px 0;
+      padding: 16px 0;
+    }
+    .hero:after {
+      inset: 0 -2% 0 30%;
+      background-position: 75% 60%;
+    }
+    .hero p {
+      font-size: 12px;
+      max-width: 44%;
+    }
+    .year {
+      font-size: 53px;
+    }
+    .filters {
+      gap: 10px;
+    }
+    .filters input {
+      width: 100%;
+      font-size: 16px;
+    }
+    .filters select {
+      font-size: 14px;
+      padding: 0 6px;
+      max-width: 45%;
+    }
+    .filters .count {
+      font-size: 13px;
+    }
+    .clear {
+      font-size: 14px;
+    }
+    .post {
+      font-size: 15px;
+      grid-template-columns: 45px 1fr auto;
+      gap: 8px;
+      align-items: baseline;
+    }
+    .post small {
+      display: none;
+    }
+    .post time {
+      font-size: 13px;
+    }
+    summary strong {
+      font-size: 22px;
+    }
+  }
+  .scene {
+    background-position: center;
+    background-size: cover;
+  }
+
+  #years {
+    flex-wrap: wrap;
+  }
+  .post > span {
+    min-width: 0;
+  }
+}
+html:not(.js) .yearbook .layout {
+  display: block;
+}
+html:not(.js) .yearbook .entry a {
+  color: var(--accent);
+}
+html:not(.js) .yearbook .spreads {
+  margin-block: 32px;
+}

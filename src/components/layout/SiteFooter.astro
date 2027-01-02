@@ -1,16 +1,17 @@
 ---
 import { siteConfig } from '../../config/site';
-// 网站页脚：Galilieo / GitHub / Email / 基于 Astro 构建 / ©2026
 ---
 
 <footer class="site-footer">
-  <span>© 2026 {siteConfig.name}</span>
-  <span>
-    <a href={siteConfig.github} target="_blank" rel="noopener noreferrer">GitHub</a>
-    &nbsp;·&nbsp;
-    <a href={`mailto:${siteConfig.email}`}>Email</a>
-  </span>
-  <span>基于 Astro 构建</span>
+  <span>© {new Date().getFullYear()} {siteConfig.name}</span>
+  <button
+    class="footer-music-toggle"
+    data-enhance
+    type="button"
+    aria-expanded="false"
+    aria-controls="global-music-panel"
+    data-global-music-toggle>音乐</button
+  >
   <span class="site-footer__beian">
     <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer"
       >鄂ICP备2026025921号-2</a
@@ -23,4 +24,7 @@ import { siteConfig } from '../../config/site';
       ><img src="/beian-ghs.png" alt="" class="beian-badge" />鄂公网安备42028102000305号</a
     >
   </span>
+
+  <a href="/rss.xml" title="在 RSS 阅读器中订阅公开文章">RSS 订阅</a>
+  <a href="#top">回到顶部 ↑</a>
 </footer>

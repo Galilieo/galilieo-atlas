@@ -1,4 +1,5 @@
 ---
+import PageReturn from '../components/layout/PageReturn.astro';
 import { getCollection } from 'astro:content';
 import SectionHeading from '../components/common/SectionHeading.astro';
 import TagList from '../components/common/TagList.astro';
@@ -16,6 +17,7 @@ const learningProjects = (await getCollection('projects'))
   canonicalPath="/campus/"
 >
   <main class="page-main interior-page interior-page--campus" id="main-content">
+    <PageReturn />
     <SectionHeading title="在校经历" description="记下在学校学的东西，也看看它们怎么用到项目里。" />
 
     <div class="campus-record">

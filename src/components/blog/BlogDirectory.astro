@@ -1,88 +1,92 @@
 ---
-import type { CollectionEntry } from 'astro:content';
-import { createBlogCoverMap } from '../../lib/blog-cover';
+import { Image } from 'astro:assets';
+import { getBlogCover } from '../../lib/blog-cover';
 import {
   createBlogCategoryGroups,
   getBlogTagSummaries,
-  sortBlogArticles,
+  type BlogArticle,
 } from '../../lib/blog-directory';
 import ArticleCard from './ArticleCard.astro';
 import BlogDirectoryNavigation from './BlogDirectoryNavigation.astro';
-
+import KnowledgeLibraryLink from './KnowledgeLibraryLink.astro';
 interface Props {
-  articles: CollectionEntry<'blog'>[];
+  articles: BlogArticle[];
 }
-
 const { articles } = Astro.props;
 const groups = createBlogCategoryGroups(articles);
-const categories = groups.map(({ name, id, count }) => ({ name, id, count }));
-const tags = getBlogTagSummaries(articles);
-const sortedForTags = sortBlogArticles(articles);
-const coverMap = createBlogCoverMap(articles);
+const pick = articles.find((note) => note.data.featured);
 ---
 
-<section
-  class:list={['blog-directory-layout', { 'has-single-category': groups.length === 1 }]}
-  data-blog-directory
-  aria-label="博客文章目录"
->
+<div class="writing" data-blog-directory>
+  <div class="cap pagetitle">
+    <h1>开发笔记 <i>Writing</i></h1>
+    <KnowledgeLibraryLink />
+    <input
+      id="find"
+      data-enhance
+      type="search"
+      placeholder="搜索文章或标签"
+      aria-label="搜索文章或标签"
+      autocomplete="off"
+    />
+  </div>
   {
-    groups.length > 0 && (
-      <aside class="blog-directory-layout__sidebar">
-        <BlogDirectoryNavigation categories={categories} tags={tags} totalCount={articles.length} />
-      </aside>
+    pick && (
+      <a class="pick" data-enhance href={`/notes/${pick.id}/`}>
+        {pick.id === 'ai-native-builder' ? (
+          <div class="whale" />
+        ) : (
+          <Image
+            class="pick-cover"
+            src={getBlogCover(pick).image}
+            alt=""
+            width={600}
+            height={280}
+            loading="eager"
+          />
+        )}
+        <div>
+          <small>
+            <em>精选文章</em>&emsp;{pick.data.category}&emsp;
+            <time datetime={pick.data.publishedAt}>
+              {pick.data.publishedAt?.replaceAll('-', '.')}
+            </time>
+          </small>
+          <h2>{pick.data.title}</h2>
+          <>
+            <p>{pick.data.description}</p>
+            <em>阅读全文 →</em>
+          </>
+        </div>
+      </a>
     )
   }
-
-  <div class="blog-category-groups" data-blog-category-groups>
-    {
-      groups.map((group) => (
-        <section
-          class="blog-category-section"
-          id={group.id}
-          data-blog-category-section
-          data-category-count={group.count}
-        >
-          <header class="blog-category-section__heading">
-            <div>
-              <h2>{group.name}</h2>
-            </div>
-            <span data-blog-category-visible-count>{String(group.count).padStart(2, '0')} 篇</span>
-          </header>
-          <div class="article-grid">
-            {group.articles.map((article) => (
-              <ArticleCard article={article} artwork={coverMap.get(article.id)} headingLevel={3} />
-            ))}
-          </div>
-        </section>
-      ))
-    }
-  </div>
-
-  <section
-    class="blog-category-section blog-tag-results"
-    data-blog-tag-results
-    aria-labelledby="blog-tag-results-title"
-    hidden
-  >
-    <header
-      class="blog-category-section__heading blog-tag-results__heading"
-      data-blog-tag-results-heading
-    >
-      <div>
-        <p>标签筛选</p>
-        <h2 id="blog-tag-results-title">全部文章</h2>
+  <div class="columns">
+    <BlogDirectoryNavigation
+      categories={groups}
+      tags={getBlogTagSummaries(articles)}
+      totalCount={articles.length}
+    />
+    <section>
+      <div class="cap" data-enhance>
+        <h2 id="result">最新文章</h2>
+        <button id="sortBlog">最新在前 ↓</button>
       </div>
-      <span data-blog-tag-results-count>
-        {String(articles.length).padStart(2, '0')} 篇
-      </span>
-    </header>
-    <div class="article-grid" data-blog-tag-results-grid>
-      {
-        sortedForTags.map((article) => (
-          <ArticleCard article={article} artwork={coverMap.get(article.id)} headingLevel={3} />
-        ))
-      }
-    </div>
-  </section>
-</section>
+      <div id="found">
+        {
+          groups.map((group) => (
+            <section id={group.id} data-blog-category-section data-category-count={group.count}>
+              <h2>{group.name}</h2>
+              {group.articles.map((article) => (
+                <ArticleCard {article} />
+              ))}
+            </section>
+          ))
+        }
+      </div>
+      <div id="empty" hidden><p></p><button id="clearAll">清空搜索</button></div>
+      <span id="blogCount" class="sr-only" role="status"></span>
+      {!articles.length && <p>第一批文章正在整理中。</p>}
+    </section>
+  </div>
+</div>

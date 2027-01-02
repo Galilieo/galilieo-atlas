@@ -23,13 +23,17 @@ await runGeneratedSiteContract({
 
     const failures = [];
     const requiredSections = [
-      'id="home-dashboard"',
       'id="profile"',
+      'id="home-status"',
       'id="projects"',
       'id="blog"',
-      'id="home-status"',
+      'data-github-activity',
     ];
     const forbiddenHomepageMarkers = [
+      '<details class="home-live"',
+      'data-home-carousel',
+      'island-reference-no-heart',
+      'demo-background-placeholder',
       'id="quick-status"',
       'id="archive-preview"',
       'id="about"',
@@ -66,7 +70,10 @@ await runGeneratedSiteContract({
     }
 
     for (const marker of [
-      'data-home-carousel',
+      'class="coast"',
+      'class="firstwork"',
+      'class="tinyUI"',
+      'id="featured"',
       'data-site-time',
       'data-github-activity',
       'data-github-total',
@@ -80,8 +87,8 @@ await runGeneratedSiteContract({
       'data-music-mode-label',
       'data-back-to-top',
       'https://music.163.com/#/playlist?id=18145116776',
-      'class="home-carousel__section-link" href="/projects/"',
-      'class="home-carousel__section-link" href="/blog/"',
+      'href="/projects/"',
+      'href="/blog/"',
     ]) {
       if (!homepage.includes(marker)) failures.push(`Homepage must render ${marker}.`);
     }
@@ -89,55 +96,35 @@ await runGeneratedSiteContract({
       failures.push('Global music panel must render a playback mode control.');
     }
 
-    if (generatedPages.some((html) => !html.includes('class="header-clock"'))) {
-      failures.push('Every public page must render the compact Header clock.');
-    }
-    const homepageClockCount = (homepage.match(/\bdata-site-time(?:=|\s|>)/g) ?? []).length;
-    if (homepageClockCount !== 2) {
-      failures.push(
-        `Homepage must render one Header clock and one status clock; received ${homepageClockCount}.`,
-      );
-    }
-    if (!generatedCss.includes('.header-clock')) {
-      failures.push('Generated CSS must include the Header clock styles.');
-    }
-    if (!homepage.includes('data-home-time-label>本地时间</span>')) {
-      failures.push('Homepage status clock must use the timezone-neutral 本地时间 label.');
-    }
     if (
-      !/\.header-clock\{(?=[^}]*position:absolute)(?=[^}]*top:3px)(?=[^}]*right:0)(?=[^}]*display:inline-flex)/.test(
-        generatedCss,
-      )
+      !homepage.includes('data-home-time-label>本地时间</span>') ||
+      (homepage.match(/\bdata-site-time(?:=|\s|>)/g) ?? []).length !== 1
     ) {
-      failures.push('Mobile Header must place the shared clock inside its top edge.');
+      failures.push('Keep one timezone-neutral local clock in the live panel.');
     }
-    if (!/\.site-header__inner\{padding-top:14px/.test(generatedCss)) {
-      failures.push('Mobile Header must reserve a compact top rail for the clock.');
-    }
-
-    const homepageBlogCovers = [...homepage.matchAll(/data-blog-cover="([^"]+)"/g)].map(
+    const picks = [...homepage.matchAll(/<a href="(\/notes\/[^"]+)" data-blog-entry/g)].map(
       (match) => match[1],
     );
-    if (homepageBlogCovers.length !== 3) {
-      failures.push(
-        `Homepage must render three selected article covers; received ${homepageBlogCovers.length}.`,
-      );
+    if (picks.length !== 3 || new Set(picks).size !== 3)
+      failures.push('Homepage must show three distinct featured posts.');
+    for (const link of picks)
+      if (![blogPage, notesPage].every((page) => page.includes(`href="${link}" data-blog-entry`)))
+        failures.push('Featured link missing from writing directory: ' + link);
+    for (const link of [
+      '/projects/heart-island/',
+      '/projects/jobpilot/',
+      '/projects/ai-chat-app/',
+    ]) {
+      if (!homepage.includes('href="' + link + '"')) failures.push('Homepage must link to ' + link);
     }
-    for (const cover of homepageBlogCovers) {
-      for (const directoryPage of [blogPage, notesPage]) {
-        if (!directoryPage.includes(`data-blog-cover="${cover}"`)) {
-          failures.push(`Homepage and both article directories must share cover ${cover}.`);
-        }
-      }
-    }
-    const homeNotesMarkup =
-      homepage.match(/<section class="[^"]*home-notes[\s\S]*?<\/section>/)?.[0] ?? '';
-    if (homeNotesMarkup.includes('home-carousel__placeholder')) {
-      failures.push(
-        'Selected Writing must use the article cover instead of the numbered placeholder.',
-      );
-    }
-
+    if (!generatedCss.includes('coast-day') || !generatedCss.includes('coast-night'))
+      failures.push('Homepage needs both coast themes.');
+    if (
+      generatedPages.some(
+        (page) => !page.includes('href="/about/resume/"') || !page.includes('class="headlinks"'),
+      )
+    )
+      failures.push('All pages need shared navigation and résumé access.');
     if (!homepage.includes('近一年贡献')) {
       failures.push('Homepage GitHub contribution wall must label its range as 近一年贡献.');
     }
@@ -150,35 +137,14 @@ await runGeneratedSiteContract({
     }
 
     const profileMarkup =
-      homepage.match(/<section class="home-profile[\s\S]*?<\/section>/)?.[0] ?? '';
-    const profileHrefs = [...profileMarkup.matchAll(/<a\b[^>]*href="([^"]+)"/g)].map(
-      (match) => match[1],
-    );
-    const expectedProfileHrefs = [
-      '/about/',
-      '/projects/',
-      '/blog/',
-      siteConfig.github,
-      `mailto:${siteConfig.email}`,
-      `mailto:${siteConfig.qqEmail}`,
-    ];
-    if (JSON.stringify(profileHrefs) !== JSON.stringify(expectedProfileHrefs)) {
-      failures.push(
-        `Homepage profile targets must be ${expectedProfileHrefs.join(', ')}; received ${profileHrefs.join(', ')}.`,
-      );
+      homepage.match(/<section class="welcome"[^>]*>[\s\S]*?<\/section>/)?.[0] ?? '';
+    for (const target of [siteConfig.github, `mailto:${siteConfig.email}`, '/about/']) {
+      if (!profileMarkup.includes(`href="${target}"`)) failures.push('Profile missing ' + target);
     }
-    const escapedAuthorName = siteConfig.author.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    if (!new RegExp(`<h1[^>]*>${escapedAuthorName}<\\/h1>`).test(profileMarkup)) {
-      failures.push(
-        `Homepage profile card must render the personal name ${siteConfig.author.name}.`,
-      );
-    }
-    for (const label of ['GitHub', 'Gmail', 'QQ 邮箱']) {
-      if (!profileMarkup.includes(`home-profile__contact-label" aria-hidden="true">${label}<`)) {
-        failures.push(`Homepage profile must render the ${label} brand contact label.`);
-      }
-    }
-
+    if (!profileMarkup.match(/<h1>[\s\S]*?<\/h1>/)?.[0].includes(siteConfig.author.name))
+      failures.push('Homepage must introduce the author.');
+    if (!generatedPages[3].includes(`mailto:${siteConfig.qqEmail}`))
+      failures.push('About page missing secondary email.');
     let previousIndex = -1;
     for (const marker of requiredSections) {
       const index = homepage.indexOf(marker);

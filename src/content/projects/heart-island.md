@@ -3,13 +3,13 @@ title: heart-island 心屿
 subtitle: AI 情绪记录与匿名互助社区
 description: 一个基于 Spring Boot 与 Vue 3 开发的 AI 情绪记录与匿名互助社区。
 homepageDescription:
-  - 一个基于 Spring Boot 与 Vue 3 开发的 AI 情绪记录与匿名互助社区。
+  - 记录心情，稍后收到 AI 回复，也可以去社区匿名交流。
   - 已上线情绪记录、AI 回复和匿名社区。保存记录后，后台任务负责生成回复，页面可以先完成保存流程。
 date: 2026-05
 status: 已上线
 typeLabel: 个人长期项目
 role: 产品与全栈开发
-cover: ../../assets/images/covers/scene-bloom.webp
+cover: ../../assets/images/atlas/sample-light.webp
 stack:
   - Java
   - Spring Boot

@@ -1,39 +1,14 @@
 ---
-const pathname = Astro.url.pathname.replace(/\/+$/, '') || '/';
-const isArticle = pathname.startsWith('/notes/');
-const isProject = pathname.startsWith('/projects/');
-const isCampus = pathname === '/campus';
+const page = Astro.url.pathname.split('/')[1];
+const isArticle = page === 'notes';
 const href = isArticle
   ? '/notes/'
-  : isProject
+  : page === 'projects'
     ? '/projects/'
-    : isCampus
-      ? '/archive/?view=personal#personal-timeline'
-      : '/';
-const label = isArticle
-  ? '返回博客'
-  : isProject
-    ? '返回项目列表'
-    : isCampus
-      ? '返回个人轨迹'
-      : '返回首页';
+    : '/archive/?view=personal#personal-timeline';
+const label = isArticle ? '开发笔记' : page === 'projects' ? '全部项目' : '个人轨迹';
 ---
 
-{
-  (isArticle || isProject || isCampus) && (
-    <nav class="page-return" aria-label="页面返回">
-      <a
-        class="page-return__link"
-        href={href}
-        aria-label={label}
-        title={label}
-        data-page-return
-        data-article-back-link={isArticle ? true : undefined}
-      >
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path d="m14.5 5-7 7 7 7" />
-        </svg>
-      </a>
-    </nav>
-  )
-}
+<a class="back" href={href} data-page-return data-article-back-link={isArticle || undefined}
+  >← {label}</a
+>

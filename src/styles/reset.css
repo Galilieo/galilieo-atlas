@@ -1,47 +1,69 @@
 * {
   box-sizing: border-box;
 }
-
-html {
-  scroll-behavior: smooth;
+[hidden] {
+  display: none !important;
 }
 
 body {
   margin: 0;
-  min-width: 320px;
-  overflow-x: hidden;
-  background:
-    radial-gradient(
-      circle at 8% 10%,
-      color-mix(in srgb, var(--accent) 5%, transparent),
-      transparent 26%
-    ),
-    radial-gradient(
-      circle at 91% 0%,
-      color-mix(in srgb, var(--wine) 4%, transparent),
-      transparent 25%
-    ),
-    var(--paper);
-  color: var(--ink);
-  font-family: var(--sans);
+  font: 16px/1.8 var(--sans);
   -webkit-font-smoothing: antialiased;
-  transition:
-    background-color 300ms ease,
-    color 300ms ease;
+  background: var(--paper);
+  color: var(--ink);
 }
-
 ::selection {
-  background: color-mix(in srgb, var(--accent) 24%, transparent);
+  background: color-mix(in srgb, var(--accent) 23%, transparent);
 }
-
-a {
+h1,
+h2,
+h3,
+p,
+figure,
+dl,
+dd {
+  margin: 0;
+}
+h1,
+h2,
+h3 {
+  font-family: var(--serif);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+h2 {
+  font-size: 29px;
+}
+h3 {
+  font-size: 21px;
+}
+a,
+button,
+summary {
   color: inherit;
   text-decoration: none;
+  cursor: pointer;
+}
+button {
+  font: inherit;
+  padding: 0;
+  background: none;
+  border: 0;
 }
 
-button,
-input,
-textarea,
-select {
-  font: inherit;
+a:hover,
+button:hover,
+.active,
+.back:hover {
+  color: var(--accent);
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+html:not(.js) [data-enhance] {
+  display: none !important;
 }

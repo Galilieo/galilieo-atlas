@@ -1,0 +1,113 @@
+---
+import { personalTimeline } from '../../data/personal-timeline';
+import type { BlogArticle } from '../../lib/blog-directory';
+interface Props {
+  articles: BlogArticle[];
+}
+const { articles } = Astro.props;
+const years = [...new Set(personalTimeline.map((e) => e.dateTime.slice(0, 4)))].sort();
+---
+
+<section id="personal-timeline" role="tabpanel" aria-label="个人轨迹" data-archive-panel="personal">
+  <div id="season">
+    <div id="ticket">
+      <div id="bigyear" aria-live="polite" data-enhance>{years.at(-1)}</div>
+      <div id="years" role="group" aria-label="切换年份" data-enhance>
+        {years.map((year) => <button data-year={year}>{year}</button>)}
+      </div>
+      <noscript><h2>个人轨迹</h2></noscript>
+    </div>
+    <div id="train"></div>
+  </div>
+  {
+    years
+      .slice()
+      .reverse()
+      .map((year) => {
+        const events = personalTimeline
+          .filter((e) => e.dateTime.startsWith(year))
+          .sort((a, b) => b.dateTime.localeCompare(a.dateTime));
+        const count = articles.filter((a) => a.data.publishedAt?.startsWith(year)).length;
+        const single = events.length === 1;
+        return (
+          <div data-edition={year}>
+            <div class="spreads">
+              {events.map((entry) => {
+                const notes = articles.filter((note) => entry.notes?.includes(note.id));
+                const story = (
+                  <div class="detail">
+                    <div class="meta">
+                      {entry.period}&emsp;{entry.phase}
+                    </div>
+                    <h2 id={`story-${entry.id}`}>{entry.title}</h2>
+                    <p class="copy">{entry.description}</p>
+                    <a class="out" href={entry.href}>
+                      {entry.destination} →
+                    </a>
+                    {notes.length > 0 && (
+                      <div class="references">
+                        <h3>相关笔记</h3>
+                        {notes.map((note) => (
+                          <a class="post" href={`/notes/${note.id}/`}>
+                            <time datetime={note.data.publishedAt}>
+                              {note.data.publishedAt?.replaceAll('-', '.')}
+                            </time>
+                            <span>{note.data.title}</span>
+                            <span class="more">→</span>
+                          </a>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                );
+                return (
+                  <article class={single ? 'singleton' : 'entry'} data-story={entry.id}>
+                    <div class:list={['scene', entry.art]} />
+                    {single ? (
+                      story
+                    ) : (
+                      <>
+                        <div class="caption">
+                          <time datetime={entry.dateTime}>{entry.dateTime.replace('-', '.')}</time>
+                          <h2>
+                            <button aria-haspopup="dialog" data-enhance>
+                              {entry.title}
+                              <span aria-hidden="true">→</span>
+                            </button>
+                            <noscript>
+                              <a href={entry.href}>{entry.title} →</a>
+                            </noscript>
+                          </h2>
+                        </div>
+                        <p>{entry.summary}</p>
+                        <dialog aria-labelledby={`story-${entry.id}`}>
+                          <form method="dialog">
+                            <button class="close" aria-label="关闭详情">
+                              ×
+                            </button>
+                          </form>
+                          <div class:list={['scene', entry.art]} />
+                          {story}
+                        </dialog>
+                      </>
+                    )}
+                  </article>
+                );
+              })}
+            </div>
+            {count > 0 && (
+              <div class="per-year">
+                <span>
+                  {events.filter((e) => e.phase.includes('实习')).length} 段实习 ·{' '}
+                  {events.filter((e) => e.phase.includes('项目')).length} 个项目
+                </span>
+                <a href={`/archive/?view=blog&year=${year}#articles`}>
+                  阅读 {year} 年的 {count} 篇文章 →
+                </a>
+              </div>
+            )}
+          </div>
+        );
+      })
+  }
+</section>

@@ -1,66 +1,37 @@
 ---
-import { Picture } from 'astro:assets';
-import type { CollectionEntry } from 'astro:content';
-import { getBlogCover, type BlogCoverArtwork } from '../../lib/blog-cover';
-import TagList from '../common/TagList.astro';
-
+import type { BlogArticle } from '../../lib/blog-directory';
 interface Props {
-  article: CollectionEntry<'blog'>;
-  artwork?: BlogCoverArtwork;
-  headingLevel?: 2 | 3;
+  article: BlogArticle;
+  compact?: boolean;
 }
-
-const { article, artwork: providedArtwork, headingLevel = 2 } = Astro.props;
-const Heading = headingLevel === 3 ? 'h3' : 'h2';
-const artwork = providedArtwork ?? getBlogCover(article);
+const {
+  article: { id, data },
+  compact = false,
+} = Astro.props;
+const date = data.publishedAt?.replaceAll('-', '.');
 ---
 
-<article
-  class="article-matrix-card reveal"
-  data-article-card
+<a
+  href={`/notes/${id}/`}
   data-blog-entry
-  data-article-tags={JSON.stringify(article.data.tags)}
+  data-date={data.publishedAt}
+  data-category={data.category}
+  data-article-tags={compact ? undefined : JSON.stringify(data.tags)}
 >
-  <a class="article-matrix-card__link" href={`/notes/${article.id}/`}>
-    <div
-      class="article-matrix-card__visual"
-      aria-hidden="true"
-      data-blog-cover={`${article.id}:${artwork.key}`}
-    >
-      {
-        (
-          <Picture
-            class:list={[
-              'article-matrix-card__cover',
-              `article-matrix-card__cover--${artwork.key}`,
-            ]}
-            src={artwork.image}
-            formats={['avif', 'webp']}
-            fallbackFormat="webp"
-            alt=""
-            style={`object-position: ${artwork.position}`}
-            widths={[320, 480, 720]}
-            sizes="(max-width: 580px) calc((100vw - 38px) / 2), (max-width: 1180px) 46vw, 430px"
-            loading="lazy"
-          />
-        )
-      }
-      <span class="article-matrix-card__category">{article.data.category}</span>
-    </div>
-    <div class="article-matrix-card__body">
-      <div class="article-matrix-card__topline">
-        <span>{article.data.category}</span>
-        <time datetime={article.data.publishedAt ?? undefined}>
-          {article.data.publishedAt ?? article.data.homepageState}
-        </time>
-      </div>
-      <Heading class="article-matrix-card__title">{article.data.title}</Heading>
-      <p class="article-matrix-card__description">{article.data.description}</p>
-      <TagList items={article.data.tags} label={`${article.data.title}文章标签`} />
-      <footer class="article-matrix-card__footer">
-        <span>{article.data.readingTime ? `${article.data.readingTime} min` : 'Note'}</span>
-        <span class="article-matrix-card__arrow" aria-hidden="true">→</span>
-      </footer>
-    </div>
-  </a>
-</article>
+  {
+    compact && (
+      <small>
+        <time datetime={data.publishedAt}>{date?.slice(5) || date}</time>&emsp;{data.category}
+      </small>
+    )
+  }
+  <b>{data.title}</b>
+  <p>{data.description}</p>
+  {
+    !compact && (
+      <small>
+        {data.category}&emsp;·&emsp;<time datetime={data.publishedAt}>{date}</time>
+      </small>
+    )
+  }
+</a>

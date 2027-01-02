@@ -1,13 +1,10 @@
-# 首页改版设计与阶段计划
+# 首页设计与阶段记录
 
-- 状态：Galilieo Atlas 两行仪表盘、GitHub Public Events、全站音乐与环境天气渐进增强均已实施并验证；P2 高级场景仍未实施
-- 对外身份与站点品牌：Galilieo Atlas
-- 目标视觉：日间 / 夜间 Heart Island 双主题海岛仪表盘
-- 实施原则：先完成真实、稳定、响应式的静态结构，再增加高级视觉
-- P0 实施记录：[`tasks/archive/homepage-p0-implementation.md`](../tasks/archive/homepage-p0-implementation.md)
-- 仪表盘实施记录：[`tasks/archive/homepage-dashboard-refactor.md`](../tasks/archive/homepage-dashboard-refactor.md)
+当前页面采用[作品集 V2 定稿](assets/portfolio-v2/README.md)，维护入口见[设计指南](design-guide.md)。[日间](assets/portfolio-v2/home-desktop.webp)、[夜间](assets/portfolio-v2/night-desktop.webp)与[手机](assets/portfolio-v2/home-mobile.webp)对照图仅供验收。原两行仪表盘已经退役，旧版心屿日夜草图已移除。
 
-本文记录已经完成验收的两行仪表盘首页、被替代的 P0 基线，以及后续轻交互和高级场景边界。开发过程中若参考图与真实内容或可访问性冲突，以真实内容、可用性和本文件的明确约束为优先；不得把候选技术或未实施功能写成当前能力。
+## 历史记录
+
+以下为旧版设计研究与阶段计划，不再描述当前界面。历史实施记录见 [P0](../tasks/archive/homepage-p0-implementation.md) 和 [两行仪表盘](../tasks/archive/homepage-dashboard-refactor.md)。
 
 ## 品牌命名与内容边界
 
@@ -24,33 +21,6 @@
 - Header 与浏览器标题使用正式名称；Hero 仍需直接说明“AI 应用开发者 / 软件工程学生”，不能只依赖品牌氛围表达身份。
 - SEO 与 README 可以使用更完整的事实描述，但不使用“技术实验室”“数字实验空间”等容易显得机构化或超出个人项目规模的措辞。
 - 正式代码、SEO、RSS、README 与个人网站项目条目已统一使用 `Galilieo Atlas`；作者姓名仍为 `Galilieo`。
-
-## 视觉原型与 UI 方向确认
-
-### 夜间模式
-
-![Galilieo 首页夜间模式高保真参考图](assets/homepage-night-reference.png)
-
-### 日间模式
-
-![Galilieo 首页日间模式高保真参考图](assets/homepage-day-reference.png)
-
-这两张图的定位是**视觉原型图、首页高保真参考图和 UI 方向确认图**。它们用于确认日夜两套氛围、信息层级和桌面布局，不是可直接切图的生产素材，也不是网站背景图片。图片只保存在 `docs/assets/` 供设计对照；`src/` 不得导入或复制它们。
-
-可以参考：
-
-- 夜间的深海蓝、低亮度玻璃面板，以及日间的雾蓝天空、明亮半透明面板。
-- 身份卡、功能卡与内容卡组成的仪表盘式层级；原图中的三栏只用于理解主次关系，不作为最终栅格。
-- 大卡承载主要内容、窄卡承载轻功能，避免把项目、文章、归档和关于全部展开成长列表。
-- 两种主题共享冷色品牌语言、蓝色强调、细边框和克制光效，但分别校准文字、阴影和场景氛围。
-
-不能直接照搬：
-
-- 图中的 Davis Leo 改为 Galilieo。
-- 时间、天气、音乐播放器和 GitHub 活跃度不属于历史 P0 基线；它们已经在后续仪表盘阶段使用真实数据源和明确回退实现。虚构文章数量和虚构项目数据任何阶段都不得使用。
-- 原型中的头像、项目封面、岛屿插画和背景不是最终资源；P0 使用现有 `IslandArtwork`、CSS 渐变和统一占位。
-- 未来替换真实背景时，只替换页面背景资源层与主题遮罩，不重排组件、内容层级或首页结构。
-- 不根据图片伪造文章、实习成果、项目状态或统计数据。
 
 ## 第三方风格与氛围参考
 

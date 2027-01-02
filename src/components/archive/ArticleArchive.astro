@@ -1,0 +1,101 @@
+---
+import { getImage } from 'astro:assets';
+import day from '../../assets/images/archive/archive-voyage-day.png';
+import night from '../../assets/images/archive/archive-voyage-night.png';
+import type { BlogArticle } from '../../lib/blog-directory';
+interface Props {
+  articles: BlogArticle[];
+}
+const { articles } = Astro.props;
+const [dayBoat, nightBoat] = await Promise.all(
+  [day, night].map((src) => getImage({ src, width: 1360, format: 'webp', quality: 86 })),
+);
+const categories = [...new Set(articles.map((a) => a.data.category))];
+const years = [...new Set(articles.map((a) => a.data.publishedAt!.slice(0, 4)))];
+const months = [...new Set(articles.map((a) => a.data.publishedAt!.slice(0, 7)))];
+---
+
+<section id="articles" role="tabpanel" aria-label="文章归档" data-archive-panel="blog">
+  <div class="hero" style={`--voyage-day:url(${dayBoat.src});--voyage-night:url(${nightBoat.src})`}>
+    <div class="year">
+      <span id="range">{years.length === 1 ? years[0] : '历年'}</span><span class="dot">.</span>
+    </div>
+    <p id="overview">{articles.length} 篇文章 · {categories.length} 个分类</p>
+  </div>
+  <div class="filters" data-enhance>
+    <input
+      type="search"
+      id="query"
+      aria-label="搜索标题或标签"
+      placeholder="搜索标题或标签，如 LangGraph"
+      autocomplete="off"
+    />
+    <select id="year" hidden={years.length < 2} aria-label="年份">
+      <option value="">全部年份</option>{
+        years.map((year) => <option value={year}>{year} 年</option>)
+      }
+    </select>
+    <select id="category" aria-label="分类"
+      ><option value="">全部分类</option>{categories.map((c) => <option>{c}</option>)}</select
+    >
+    <select id="order" aria-label="排序"
+      ><option value="desc">最新在前</option><option value="asc">最早在前</option></select
+    >
+    <button class="clear" id="reset" hidden>重置</button>
+    <span class="count" id="total" aria-live="polite"></span>
+  </div>
+  <div class="layout">
+    <aside id="months" aria-label="按月份筛选" data-enhance>
+      <button data-month="">全部月份<b>{articles.length}</b></button>
+      {
+        months.map((month) => (
+          <button data-month={month}>
+            {years.length > 1 ? month.slice(0, 4) + ' 年 ' : ''}
+            {month.length > 4 ? Number(month.slice(5)) + ' 月' : '未标月份'}
+            <b />
+          </button>
+        ))
+      }
+    </aside>
+    <div id="list">
+      {
+        months.map((month) => {
+          const group = articles.filter((a) => a.data.publishedAt!.slice(0, 7) === month);
+          return (
+            <details open data-period={month}>
+              <summary>
+                <>
+                  <strong>
+                    {years.length > 1 ? month.slice(0, 4) + ' 年 ' : ''}
+                    {month.length > 4 ? Number(month.slice(5)) + ' 月' : '未标月份'}
+                  </strong>
+                  <small>{group.length} 篇</small>
+                </>
+              </summary>
+              {group.map(({ data, id }) => (
+                <a
+                  href={`/notes/${id}/`}
+                  class="post"
+                  title={data.tags.join(' · ')}
+                  data-category={data.category}
+                >
+                  <time datetime={data.publishedAt}>
+                    {data.publishedAt!.slice(5).replace('-', '.') || month}
+                  </time>
+                  <span>{data.title}</span>
+                  <small>{data.category}</small>
+                  <span class="more" aria-hidden="true">
+                    →
+                  </span>
+                </a>
+              ))}
+            </details>
+          );
+        })
+      }
+      <p id="no-matches" hidden={articles.length > 0}>
+        {articles.length ? '没有匹配的文章，试试重置筛选。' : '第一批文章正在整理中。'}
+      </p>
+    </div>
+  </div>
+</section>

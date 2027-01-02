@@ -1,20 +1,11 @@
 ---
 import { getCollection } from 'astro:content';
-import ArchiveVoyage from '../../components/archive/ArchiveVoyage.astro';
-import TagList from '../../components/common/TagList.astro';
-import SectionHeading from '../../components/common/SectionHeading.astro';
-import { personalTimeline } from '../../data/personal-timeline';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getPublishedBlogArticles } from '../../lib/blog-directory';
-
-const allEntries = getPublishedBlogArticles(await getCollection('blog'));
-
-const grouped: Record<string, typeof allEntries> = {};
-for (const entry of allEntries) {
-  const key = (entry.data.publishedAt ?? '未归档').slice(0, 7);
-  if (!grouped[key]) grouped[key] = [];
-  grouped[key].push(entry);
-}
+import PersonalTimeline from '../../components/archive/PersonalTimeline.astro';
+import ArticleArchive from '../../components/archive/ArticleArchive.astro';
+import '../../styles/archive.css';
+const articles = getPublishedBlogArticles(await getCollection('blog'));
 ---
 
 <BaseLayout
@@ -22,143 +13,23 @@ for (const entry of allEntries) {
   description="按时间整理公开笔记与个人经历节点。"
   canonicalPath="/archive/"
 >
-  <main class="page-main interior-page interior-page--archive" id="main-content">
-    <SectionHeading title="时间线归档" description="按时间整理公开笔记与个人经历节点。" />
-
-    <div class="archive-timeline" data-archive-timeline>
-      <div class="archive-view-switch" role="tablist" aria-label="选择归档时间线">
-        <button
-          class="is-active"
-          id="archive-tab-blog"
-          type="button"
-          role="tab"
-          aria-controls="archive-panel-blog"
-          aria-selected="true"
-          data-archive-tab="blog"
+  <main id="main-content" class="yearbook" data-archive-timeline>
+    <div class="bar">
+      <h1>归档<i>Archive</i></h1>
+      <div class="tabs" role="tablist" aria-label="选择归档视图" data-enhance>
+        <button id="writing" role="tab" aria-controls="articles" data-archive-tab="blog"
+          >文章归档</button
         >
-          <span>博客笔记</span>
-          <span>{String(allEntries.length).padStart(2, '0')}</span>
-        </button>
         <button
-          id="archive-tab-personal"
-          type="button"
+          id="journey"
           role="tab"
-          aria-controls="archive-panel-personal"
-          aria-selected="false"
-          tabindex="-1"
-          data-archive-tab="personal"
+          aria-controls="personal-timeline"
+          data-archive-tab="personal">个人轨迹</button
         >
-          <span>个人轨迹</span>
-          <span>{String(personalTimeline.length).padStart(2, '0')}</span>
-        </button>
       </div>
-
-      <section
-        class="archive-timeline-panel"
-        id="archive-panel-blog"
-        role="tabpanel"
-        aria-labelledby="archive-tab-blog"
-        data-archive-panel="blog"
-        data-active
-      >
-        <header class="archive-timeline-panel__heading">
-          <div>
-            <h2>博客笔记</h2>
-          </div>
-          <span>{String(allEntries.length).padStart(2, '0')} 篇</span>
-        </header>
-
-        {
-          allEntries.length > 0 ? (
-            <div class="archive-chain archive-chain--blog" data-archive-course>
-              {Object.values(grouped).map((entries) => (
-                <div class="archive-chain__month">
-                  <ol class="archive-chain__list">
-                    {entries.map((entry) => (
-                      <li class="archive-chain__item reveal">
-                        <a class="archive-chain__card" href={`/notes/${entry.id}/`}>
-                          <div class="archive-chain__meta">
-                            <time datetime={entry.data.publishedAt ?? ''}>
-                              {(entry.data.publishedAt ?? '').slice(0, 10)}
-                            </time>
-                            <span>{entry.data.category}</span>
-                          </div>
-                          <h4>{entry.data.title}</h4>
-                          <p class="archive-chain__description">{entry.data.description}</p>
-                          <footer class="archive-chain__footer">
-                            <TagList
-                              items={entry.data.tags.slice(0, 2)}
-                              label={`${entry.data.title}文章标签`}
-                            />
-                            <span aria-hidden="true">阅读笔记 →</span>
-                          </footer>
-                        </a>
-                        <span class="archive-chain__track" aria-hidden="true">
-                          <i class="archive-chain__beacon" />
-                        </span>
-                      </li>
-                    ))}
-                  </ol>
-                </div>
-              ))}
-              <span class="archive-chain__end" aria-hidden="true">
-                至今
-              </span>
-            </div>
-          ) : (
-            <div class="empty-state reveal">暂无已发布文章。</div>
-          )
-        }
-      </section>
-
-      <section
-        class="archive-timeline-panel archive-timeline-panel--personal"
-        id="archive-panel-personal"
-        role="tabpanel"
-        aria-labelledby="archive-tab-personal"
-        data-archive-panel="personal"
-      >
-        <header class="archive-timeline-panel__heading" id="personal-timeline">
-          <div>
-            <h2>个人轨迹</h2>
-          </div>
-          <span>{String(personalTimeline.length).padStart(2, '0')} 个节点</span>
-        </header>
-
-        <div class="archive-chain archive-chain--personal" data-archive-course>
-          <div class="archive-chain__month">
-            <ol class="archive-chain__list">
-              {
-                personalTimeline.map((entry) => (
-                  <li
-                    class="archive-chain__item archive-chain__item--personal reveal"
-                    id={entry.id}
-                  >
-                    <a class="archive-chain__card" href={entry.href}>
-                      <div class="archive-chain__meta">
-                        <time datetime={entry.dateTime}>{entry.period}</time>
-                        <span>{entry.phase}</span>
-                      </div>
-                      <h4>{entry.title}</h4>
-                      <p class="archive-chain__description">{entry.description}</p>
-                      <footer class="archive-chain__footer">
-                        <span aria-hidden="true" />
-                        <span>{entry.destination} →</span>
-                      </footer>
-                    </a>
-                    <span class="archive-chain__track" aria-hidden="true">
-                      <i class="archive-chain__beacon" />
-                    </span>
-                  </li>
-                ))
-              }
-            </ol>
-          </div>
-          <span class="archive-chain__end" aria-hidden="true">至今</span>
-        </div>
-      </section>
-
-      <ArchiveVoyage />
+      <noscript><a href="#articles">文章归档</a><a href="#personal-timeline">个人轨迹</a></noscript>
     </div>
+    <PersonalTimeline {articles} />
+    <ArticleArchive {articles} />
   </main>
 </BaseLayout>

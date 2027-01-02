@@ -1,5 +1,5 @@
 import { readdirSync } from 'node:fs';
-import { siteConfig } from '../src/config/site.ts';
+import { resolveKnowledgeReader, siteConfig } from '../src/config/site.ts';
 import { checkGeneratedArticle } from './lib/blog-article-contract.mjs';
 import { runGeneratedSiteContract } from './lib/generated-site-contract.mjs';
 
@@ -45,6 +45,26 @@ await runGeneratedSiteContract({
       }
     }
 
+    const configuredReader = resolveKnowledgeReader(process.env.ATLAS_KNOWLEDGE_URL);
+    for (const [name, html] of [
+      ['blog', blogPage],
+      ['notes', notesPage],
+    ]) {
+      const entries = tagsWithMarker(html, 'a', 'data-knowledge-link');
+      if (entries.length !== (configuredReader ? 1 : 0))
+        failures.push(name + ' must honor the knowledge reader setting.');
+      for (const entry of entries) {
+        if (
+          attribute(entry, 'href') !== configuredReader?.href ||
+          attribute(entry, 'target') !== '_blank' ||
+          !attribute(entry, 'rel').split(/\s+/).includes('noreferrer')
+        ) {
+          failures.push(
+            name + ' must link only to the configured reader root without sending referrer data.',
+          );
+        }
+      }
+    }
     const blogCategories = categorySignature(blogPage);
     const notesCategories = categorySignature(notesPage);
     if (blogCategories.length === 0) failures.push('BlogDirectory must render Category sections.');
@@ -67,73 +87,45 @@ await runGeneratedSiteContract({
       );
     }
 
-    // Tag 统一结果区契约
+    // V2 在同一份静态分类清单上检索与排序，不能重复文章或漏掉无脚本入口。
     for (const [name, html] of [
       ['blog', blogPage],
       ['notes', notesPage],
     ]) {
-      if (!html.includes('data-blog-tag-results')) {
-        failures.push(`${name} must render a Tag results section (data-blog-tag-results).`);
-      }
-      if (!html.match(/<section\b[^>]*\bdata-blog-tag-results\b[^>]*\bhidden\b[^>]*>/)) {
-        failures.push(`${name} Tag results section must be hidden by default.`);
-      }
-      if (!html.includes('data-blog-tag-results-heading')) {
-        failures.push(
-          `${name} Tag results section must include a heading with data-blog-tag-results-heading.`,
-        );
-      }
-      const tagHeading =
-        html.match(
-          /<header\b[^>]*\bdata-blog-tag-results-heading\b[^>]*>[\s\S]*?<\/header>/,
-        )?.[0] ?? '';
-      if (!tagHeading.includes('标签筛选') || !tagHeading.includes('全部文章')) {
-        failures.push(`${name} Tag results heading must use the default Tag index semantics.`);
-      }
-      const tagHeadingText = tagHeading.replace(/<[^>]+>/g, ' ');
-      if (/\bCategory\b/i.test(tagHeadingText)) {
-        failures.push(`${name} Tag results heading must not retain Category semantics.`);
-      }
-      if (!html.includes('data-blog-tag-results-count')) {
-        failures.push(
-          `${name} Tag results section must include a count element with data-blog-tag-results-count.`,
-        );
-      }
-      if (!html.includes('data-blog-tag-results-grid')) {
-        failures.push(
-          `${name} Tag results section must include an article grid with data-blog-tag-results-grid.`,
-        );
-      }
-      // Category sections must NOT be hidden for no-JS fallback
-      const catSectionCount = (
-        html.match(/<section\b[^>]*\bdata-blog-category-section\b[^>]*>/g) ?? []
-      ).length;
-      const hiddenCatSections = (
-        html.match(/<section\b[^>]*\bdata-blog-category-section\b[^>]*\bhidden\b[^>]*>/g) ?? []
-      ).length;
-      if (hiddenCatSections > 0) {
-        failures.push(
-          `${name} Category sections must not be hidden by default (no-JS fallback). ${hiddenCatSections}/${catSectionCount} hidden.`,
-        );
-      }
-      // Verify Tag results grid contains article cards with data-blog-entry
-      const tagGridMatch = html.match(
-        /<div\b[^>]*\bdata-blog-tag-results-grid\b[^>]*>[\s\S]*?<\/div>/,
-      );
-      if (!tagGridMatch || !tagGridMatch[0].includes('data-blog-entry')) {
-        failures.push(`${name} Tag results grid must contain article cards with data-blog-entry.`);
+      const links = tagsWithMarker(html, 'a', 'data-blog-entry');
+      const targets = new Set(links.map((link) => attribute(link, 'href')));
+      if (links.length !== articleDirectories.length || targets.size !== links.length)
+        failures.push(name + ' must list each published article exactly once.');
+      for (const slug of articleDirectories)
+        if (!targets.has(`/notes/${slug}/`)) failures.push(name + ' missing article ' + slug);
+      if (
+        links.some(
+          (link) =>
+            !attribute(link, 'data-date') ||
+            !attribute(link, 'data-category') ||
+            !attribute(link, 'data-article-tags'),
+        )
+      )
+        failures.push(name + ' requires dates, categories and tags for filtering.');
+      if (
+        tagsWithMarker(html, 'section', 'data-blog-category-section').some((section) =>
+          /\bhidden\b/.test(section),
+        )
+      )
+        failures.push(name + ' must keep categories readable without scripts.');
+      for (const marker of [
+        'id="find"',
+        'id="cats"',
+        'id="tags"',
+        'id="tagChoice"',
+        'id="sortBlog"',
+        'id="clearAll"',
+        'id="blogCount"',
+        'id="found"',
+      ]) {
+        if (!html.includes(marker)) failures.push(name + ' missing directory control ' + marker);
       }
     }
-
-    // /blog/ and /notes/ must render identical Tag results structure (compare signatures)
-    const blogTagSig = (blogPage.match(/<section\b[^>]*\bdata-blog-tag-results\b[^>]*>/g) ?? [])
-      .length;
-    const notesTagSig = (notesPage.match(/<section\b[^>]*\bdata-blog-tag-results\b[^>]*>/g) ?? [])
-      .length;
-    if (blogTagSig !== notesTagSig || blogTagSig === 0) {
-      failures.push('/blog/ and /notes/ must render identical Tag results sections.');
-    }
-
     return failures;
   },
 });

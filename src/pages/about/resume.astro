@@ -1,0 +1,109 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { siteConfig } from '../../config/site';
+import { homeProfile } from '../../data/home';
+---
+
+<BaseLayout
+  title={`我的简历 — ${siteConfig.author.name}`}
+  description="软件工程学习、AI 应用开发实习和个人项目经历。"
+  canonicalPath="/about/resume/"
+>
+  <main class="cvpage" id="main-content">
+    <div class="cv-tools">
+      <div><a href="/about/">关于我</a><span> / </span>我的简历</div>
+      <button id="printCV" data-enhance>打印 / 保存 PDF ↗</button>
+    </div>
+    <article class="cv">
+      <div class="cv-head">
+        <div>
+          <h1>{siteConfig.author.name}<span>.</span></h1>
+          <p>AI 应用开发 · 后端工程</p>
+        </div>
+        <div class="cv-contact">
+          <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a><a
+            href={siteConfig.github}
+            target="_blank"
+            rel="noopener">{siteConfig.github.replace('https://', '')}</a
+          ><a href={siteConfig.url} target="_blank" rel="noopener"
+            >{new URL(siteConfig.url).hostname}</a
+          >
+        </div>
+      </div>
+      <section>
+        <h2>教育背景</h2>
+        <div class="cv-row">
+          <h3>软件工程 <span>大三在读</span></h3>
+          <time>2024.09 — 至今</time>
+        </div>
+      </section>
+      <section>
+        <h2>实习经历</h2>
+        <div class="cv-row">
+          <h3>AI 应用开发实习 <span>全栈方向</span></h3>
+          <time>{homeProfile.currentExperience.period}</time>
+        </div>
+        <ul>
+          <li>
+            {homeProfile.currentExperience.summary}
+          </li>
+        </ul>
+        <div class="cv-row">
+          <h3>跨平台 AI 产品开发实习 <span>前端与移动端</span></h3>
+          <time>2026.06 — 2026.09</time>
+        </div>
+        <ul>
+          <li>
+            将移动端图片与视频生成流程迁移到 Vue 3 Web
+            页面，处理任务轮询、媒体预览和跨页面草稿恢复。
+          </li>
+          <li>
+            在 iPhone 真机上定位 Ionic 缓存页侧滑返回时的首帧闪黑，调整转场前的页面定位并验证修复。<a
+              href="/projects/ai-chat-app/">查看案例 →</a
+            >
+          </li>
+        </ul>
+      </section>
+      <section>
+        <h2>项目经历</h2>
+        <div class="cv-row">
+          <h3>心屿 <span>AI 情绪记录与匿名互助社区</span></h3>
+          <time>2026.05 起</time>
+        </div>
+        <ul>
+          <li>
+            将心情保存与模型回复拆开，用 MySQL 任务队列异步生成回复，写回前校验内容版本和尝试次数。
+          </li>
+          <li>
+            本地单并发测试中，模拟上游耗时 1.3 秒，保存接口的中位响应时间从 1.32 秒降至 6 毫秒。<a
+              href="/projects/heart-island/">查看项目 →</a
+            >
+          </li>
+        </ul>
+        <div class="cv-row">
+          <h3>JobPilot <span>对话式求职助手</span></h3>
+          <time>2026.11 起</time>
+        </div>
+        <ul>
+          <li>
+            根据岗位要求检索已确认的经历，生成可追溯的简历草稿。在 25
+            对合成测试样本上，引入引用约束和事实校验后，无依据陈述从 230 条中的 31 条降至 242 条中的
+            0 条。
+          </li>
+          <li>
+            用 LangGraph 在正式写入前暂停任务，通过 PostgreSQL 保存执行状态，等待用户确认后再继续。<a
+              href="/projects/jobpilot/">查看项目 →</a
+            >
+          </li>
+        </ul>
+      </section>
+      <section>
+        <h2>技术栈</h2>
+        <p>Java、Spring Boot、Python、FastAPI、MySQL、Redis、PostgreSQL、Vue 3、React、LangGraph</p>
+      </section>
+    </article>
+    <div class="cv-bottom">
+      <a href="/about/">← 返回关于我</a><a href="/projects/">全部项目 →</a>
+    </div>
+  </main></BaseLayout
+>

@@ -1,0 +1,73 @@
+---
+import sample from '../../assets/images/atlas/sample-light.webp';
+import sampleDark from '../../assets/images/atlas/sample-dark.webp';
+import phone from '../../assets/images/atlas/phone-sample-light.webp';
+import phoneDark from '../../assets/images/atlas/phone-sample-dark.webp';
+import detail from '../../assets/images/atlas/detail-light.webp';
+import detailDark from '../../assets/images/atlas/detail-dark.webp';
+import reply from '../../assets/images/atlas/phone-detail-light.webp';
+import replyDark from '../../assets/images/atlas/phone-detail-dark.webp';
+import sunset from '../../assets/images/covers/scene-sunsetbay.webp';
+import night from '../../assets/images/covers/scene-biolum.webp';
+const slides = [
+  {
+    id: 'sample',
+    label: '心情记录',
+    alt: '心屿的心情记录界面',
+    images: [sample, sampleDark],
+    phones: [phone, phoneDark],
+  },
+  {
+    id: 'detail',
+    label: '记录详情',
+    alt: '心情记录详情与小芽的回复',
+    images: [detail, detailDark],
+    phones: [reply, replyDark],
+  },
+  { id: 'art', label: '项目插画', alt: '海岸插画', images: [sunset, night] },
+];
+---
+
+<figure id="gallery">
+  <button id="openView" aria-label="放大查看心屿界面" aria-haspopup="dialog" disabled>
+    {
+      slides.map((slide) =>
+        slide.images.map((image, i) => (
+          <picture data-slide={slide.id} data-mode={i ? 'dark' : 'light'}>
+            {slide.phones && <source media="(max-width: 640px)" srcset={slide.phones[i].src} />}
+            <img
+              id={slide.id + '-' + (i ? 'dark' : 'light')}
+              src={image.src}
+              alt={slide.alt}
+              width={image.width}
+              height={image.height}
+              loading={slide.id === 'art' ? 'lazy' : 'eager'}
+            />
+          </picture>
+        )),
+      )
+    }
+  </button>
+  <figcaption>
+    <div role="group" class="slides" data-enhance aria-label="项目预览">
+      {
+        slides.map(({ id, label }) => (
+          <button data-view={id} aria-pressed="false">
+            {label}
+          </button>
+        ))
+      }
+    </div>
+    <button id="expand" data-enhance aria-haspopup="dialog">示例数据 · 查看全图</button>
+    <noscript>心屿界面 · 示例数据</noscript>
+  </figcaption>
+</figure>
+<dialog id="zoom" aria-labelledby="zoomLabel">
+  <section>
+    <span id="zoomLabel">心屿 · 示例数据</span><button id="swapDevice">查看手机版</button><button
+      id="closeZoom"
+      autofocus>关闭 ×</button
+    >
+  </section>
+  <img alt="心屿界面大图" />
+</dialog>

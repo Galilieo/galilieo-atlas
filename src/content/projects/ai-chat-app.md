@@ -1,15 +1,15 @@
 ---
 title: AI Chat App
-subtitle: 跨平台 AI 产品开发实践
+subtitle: 跨平台 AI 产品开发实习
 description: 参与基于 Ionic、Vue 3 与 Capacitor 的跨平台 AI 产品开发，并完成 Web 端媒体生成、聊天语音、缓存页面生命周期与跨路由状态恢复等工作。
 homepageDescription:
-  - 参与基于 Ionic、Vue 3 与 Capacitor 的跨平台 AI 产品开发，并将部分移动端媒体生成能力迁移到 Web。
+  - 跨平台 AI 产品开发实习
   - 主要处理异步任务、缓存页面生命周期、跨路由状态恢复、聊天语音、响应式与多语言等前端问题。
 date: 2026-06
 status: 实习已结束
 role: 跨端与前端开发实习
 typeLabel: 实习项目 · 公开脱敏案例
-cover: ../../assets/images/covers/scene-alley.webp
+cover: ../../assets/images/atlas/ai-chat-app.webp
 stack:
   - Ionic
   - Vue 3
