@@ -1,3 +1,5 @@
+import { initArchiveFilters } from './archive-filters';
+import { setFilters } from './filters';
 import type { Cleanup } from './theme';
 
 const TAB_SELECTOR = '[data-archive-tab]';
@@ -13,7 +15,9 @@ export function initArchiveTimeline(): Cleanup {
 
   const getRequestedView = () => {
     const view = new URL(window.location.href).searchParams.get('view');
-    return view === 'personal' ? 'personal' : 'blog';
+    return view === 'blog' || view === 'articles' || location.hash === '#articles'
+      ? 'blog'
+      : 'personal';
   };
 
   const activate = (view: string, updateUrl = true) => {
@@ -31,10 +35,7 @@ export function initArchiveTimeline(): Cleanup {
     });
 
     if (!updateUrl) return;
-    const url = new URL(window.location.href);
-    if (view === 'blog') url.searchParams.delete('view');
-    else url.searchParams.set('view', view);
-    history.replaceState(history.state, '', `${url.pathname}${url.search}${url.hash}`);
+    setFilters({ view });
   };
 
   const onClick = (event: Event) => {
@@ -65,9 +66,49 @@ export function initArchiveTimeline(): Cleanup {
     tab.addEventListener('keydown', onKeyDown);
   });
 
+  const controller = new AbortController();
+  const { signal } = controller;
+  const years = [...root.querySelectorAll<HTMLButtonElement>('[data-year]')];
+  const editions = root.querySelectorAll<HTMLElement>('[data-edition]');
+  const chooseYear = (year: string) => {
+    for (const button of years)
+      button.setAttribute('aria-pressed', String(button.dataset.year === year));
+    for (const edition of editions) edition.hidden = edition.dataset.edition !== year;
+    root.querySelector('#bigyear')!.textContent = year;
+  };
+  const active = new URLSearchParams(location.search).get('edition');
+  chooseYear(
+    years.find((b) => b.dataset.year === active)?.dataset.year ?? years.at(-1)?.dataset.year ?? '',
+  );
+  for (const button of years)
+    button.addEventListener(
+      'click',
+      () => {
+        const edition = button.dataset.year!;
+        chooseYear(edition);
+        setFilters({ view: 'personal', edition });
+      },
+      { signal },
+    );
+  for (const card of root.querySelectorAll<HTMLElement>('.entry')) {
+    const dialog = card.querySelector('dialog')!;
+    card
+      .querySelector('.caption button')!
+      .addEventListener('click', () => dialog.showModal(), { signal });
+    dialog.addEventListener(
+      'click',
+      (event) => {
+        if (event.target === dialog) dialog.close();
+      },
+      { signal },
+    );
+  }
+  initArchiveFilters(root, signal);
   activate(getRequestedView(), false);
 
   return () => {
+    controller.abort();
+    root.querySelector<HTMLDialogElement>('dialog[open]')?.close();
     tabs.forEach((tab) => {
       tab.removeEventListener('click', onClick);
       tab.removeEventListener('keydown', onKeyDown);

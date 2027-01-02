@@ -1,10 +1,9 @@
 ---
 import { getCollection } from 'astro:content';
-import SectionHeading from '../../components/common/SectionHeading.astro';
 import ProjectCard from '../../components/project/ProjectCard.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const heart = projects.find((project) => project.id === 'heart-island');
 ---
 
 <BaseLayout
@@ -12,10 +11,11 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
   description="个人项目与脱敏后的实习工程实践。"
   canonicalPath="/projects/"
 >
-  <main class="page-main interior-page interior-page--projects" id="main-content">
-    <SectionHeading title="项目" description="个人项目与脱敏后的实习工程实践。" />
-    <div class="project-grid">
-      {projects.map((project) => <ProjectCard project={project} />)}
-    </div>
+  <main id="main-content">
+    <div class="cap pagetitle"><h1>项目 <i>Projects</i></h1><small>个人项目与实习实践</small></div>
+    {heart && <ProjectCard project={heart} />}
+    <section class="rest" aria-label="其他项目">
+      {projects.filter((project) => project !== heart).map((project) => <ProjectCard {project} />)}
+    </section>
   </main>
 </BaseLayout>

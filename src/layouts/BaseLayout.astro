@@ -3,23 +3,18 @@ import { ClientRouter } from 'astro:transitions';
 import GlobalControls from '../components/common/GlobalControls.astro';
 import SiteFooter from '../components/layout/SiteFooter.astro';
 import SiteHeader from '../components/layout/SiteHeader.astro';
-import PageReturn from '../components/layout/PageReturn.astro';
 import { siteConfig } from '../config/site';
 import '../styles/fonts.css';
 import '../styles/fonts-noto.css';
 import '../styles/tokens.css';
 import '../styles/reset.css';
-import '../styles/typography.css';
 import '../styles/global.css';
 import '../styles/animations.css';
 import '../styles/utilities.css';
 import '../styles/content.css';
+import '../styles/portfolio.css';
 import '../styles/interior.css';
 import '../styles/global-controls.css';
-import '../styles/home/base.css';
-import '../styles/home/hero.css';
-import '../styles/home/sections.css';
-import '../styles/home/responsive.css';
 
 interface Props {
   title?: string;
@@ -72,7 +67,7 @@ const structuredData = [
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#f3f2ed" />
+    <meta name="theme-color" content="#f8fbfd" />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" href="/favicon.ico" sizes="any" />
@@ -100,26 +95,13 @@ const structuredData = [
     <meta name="twitter:image" content={imageUrl} />
     <title>{title}</title>
 
-    <link
-      rel="preload"
-      href="/fonts/plus-jakarta-sans/plus-jakarta-sans-latin-400-normal.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
-    <link
-      rel="preload"
-      href="/fonts/instrument-serif/instrument-serif-latin-400-normal.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
     <script is:inline>
       (() => {
         try {
           const saved = localStorage.getItem('galilieo-theme');
           const dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-          document.documentElement.dataset.theme = saved || (dark ? 'dark' : 'light');
+          document.documentElement.dataset.theme =
+            saved === 'dark' || saved === 'light' ? saved : dark ? 'dark' : 'light';
         } catch {
           // 浏览器禁用存储时保留 HTML 中的浅色默认值。
         }
@@ -135,7 +117,6 @@ const structuredData = [
   <body id="top">
     <a class="skip-link" href="#main-content">跳到主要内容</a>
     <SiteHeader />
-    <PageReturn />
     <slot />
     <SiteFooter />
     <GlobalControls />

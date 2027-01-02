@@ -1,12 +1,45 @@
 import type { Cleanup } from './theme';
-
-/** 初始化移动端菜单、Header 滚动态和相关无障碍属性。 */
 export function initNavigation(): Cleanup {
-  const header = document.querySelector<HTMLElement>('.site-header');
-  const menuToggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
-  const siteNav = document.querySelector<HTMLElement>('.site-nav');
-  if (!header || !menuToggle || !siteNav) return () => {};
-  const navLinks = Array.from(siteNav.querySelectorAll<HTMLAnchorElement>('a'));
+  const toggle = document.querySelector<HTMLButtonElement>('#drop');
+  const menu = document.querySelector<HTMLElement>('#submenu');
+  if (!toggle || !menu) return () => {};
+  const controller = new AbortController();
+  const { signal } = controller;
+  function setMenu(open: boolean) {
+    if (!toggle || !menu) return;
+    menu.hidden = !open;
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? '收起关于子目录' : '展开关于子目录');
+  }
+  toggle.addEventListener(
+    'click',
+    (event) => {
+      setMenu(menu.hidden);
+      if (!menu.hidden && event.detail === 0) menu.querySelector('a')?.focus();
+    },
+    { signal },
+  );
+  const dismiss = (event: Event) => {
+    if (
+      event.target instanceof Element &&
+      (!event.target.closest('.about-pair') ||
+        (event.type === 'click' && event.target.closest('a')))
+    )
+      setMenu(false);
+  };
+  document.addEventListener('click', dismiss, { signal });
+  document.addEventListener('focusin', dismiss, { signal });
+  document.addEventListener(
+    'keydown',
+    (e) => {
+      if (e.key === 'Escape' && !menu.hidden) {
+        setMenu(false);
+        toggle.focus();
+      }
+    },
+    { signal },
+  );
+  document.querySelector('#printCV')?.addEventListener('click', () => window.print(), { signal });
   const clocks = Array.from(document.querySelectorAll<HTMLTimeElement>('[data-site-time]'));
   const timeZoneStorageKey = 'galilieo:site-time-zone';
   const browserTimeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
@@ -20,23 +53,24 @@ export function initNavigation(): Cleanup {
     clocks.forEach((clock) => {
       clock.dataset.siteTimeZone = preferredTimeZone;
     });
-  const mobileViewport = window.matchMedia('(max-width: 920px)');
-  let focusFrame = 0;
-
+  const dateTimeOptions = {
+    month: 'long',
+    day: 'numeric',
+    weekday: 'short',
+    hour: '2-digit',
+    minute: '2-digit',
+    hourCycle: 'h23',
+  } satisfies Intl.DateTimeFormatOptions;
   const createTimeFormatter = (timeZone: string) => {
     try {
       return new Intl.DateTimeFormat('zh-CN', {
         timeZone,
-        hour: '2-digit',
-        minute: '2-digit',
-        hour12: false,
+        ...dateTimeOptions,
       });
     } catch {
       return new Intl.DateTimeFormat('zh-CN', {
         timeZone: 'Asia/Shanghai',
-        hour: '2-digit',
-        minute: '2-digit',
-        hour12: false,
+        ...dateTimeOptions,
       });
     }
   };
@@ -61,84 +95,19 @@ export function initNavigation(): Cleanup {
     updateClocks();
   };
 
-  const syncAvailability = () => {
-    const closedOnMobile = mobileViewport.matches && !siteNav.classList.contains('is-open');
-    siteNav.inert = closedOnMobile;
-    navLinks.forEach((link) => {
-      if (closedOnMobile) link.tabIndex = -1;
-      else link.removeAttribute('tabindex');
-    });
+  document.addEventListener('site:time-zone-change', onTimeZoneChange, { signal });
+  let clockTimer: number | undefined;
+  const tick = () => {
+    window.clearTimeout(clockTimer);
+    if (!clocks.length || document.hidden) return;
+    updateClocks();
+    clockTimer = window.setTimeout(tick, 60000 - (Date.now() % 60000));
   };
-
-  const closeMenu = () => {
-    if (focusFrame) {
-      cancelAnimationFrame(focusFrame);
-      focusFrame = 0;
-    }
-    header.classList.remove('menu-open');
-    siteNav.classList.remove('is-open');
-    menuToggle.setAttribute('aria-expanded', 'false');
-    menuToggle.setAttribute('aria-label', '打开导航');
-    syncAvailability();
-  };
-
-  const onToggle = (event: MouseEvent) => {
-    const willOpen = !siteNav.classList.contains('is-open');
-    header.classList.toggle('menu-open', willOpen);
-    siteNav.classList.toggle('is-open', willOpen);
-    menuToggle.setAttribute('aria-expanded', String(willOpen));
-    menuToggle.setAttribute('aria-label', willOpen ? '关闭导航' : '打开导航');
-    syncAvailability();
-    if (willOpen && event.detail === 0) {
-      focusFrame = requestAnimationFrame(() => {
-        focusFrame = 0;
-        navLinks[0]?.focus();
-      });
-    }
-  };
-
-  const onKeydown = (event: KeyboardEvent) => {
-    if (event.key !== 'Escape' || !siteNav.classList.contains('is-open')) return;
-    closeMenu();
-    menuToggle.focus();
-  };
-
-  const onPointerDown = (event: PointerEvent) => {
-    const target = event.target;
-    if (!(target instanceof Node)) return;
-    if (!header.classList.contains('menu-open') || header.contains(target)) return;
-    closeMenu();
-  };
-
-  const updateHeader = () => {
-    header.classList.toggle('is-scrolled', window.scrollY > 16);
-  };
-
-  const onViewportChange = () => closeMenu();
-
-  navLinks.forEach((link) => link.addEventListener('click', closeMenu));
-  menuToggle.addEventListener('click', onToggle);
-  document.addEventListener('keydown', onKeydown);
-  document.addEventListener('pointerdown', onPointerDown);
-  window.addEventListener('scroll', updateHeader, { passive: true });
-  mobileViewport.addEventListener('change', onViewportChange);
-  document.addEventListener('site:time-zone-change', onTimeZoneChange);
-  updateHeader();
-  updateClocks();
-  const clockInterval = window.setInterval(updateClocks, 30_000);
-  syncAvailability();
-
+  if (clocks.length) document.addEventListener('visibilitychange', tick, { signal });
+  tick();
   return () => {
-    closeMenu();
-    navLinks.forEach((link) => link.removeEventListener('click', closeMenu));
-    menuToggle.removeEventListener('click', onToggle);
-    document.removeEventListener('keydown', onKeydown);
-    document.removeEventListener('pointerdown', onPointerDown);
-    window.removeEventListener('scroll', updateHeader);
-    mobileViewport.removeEventListener('change', onViewportChange);
-    document.removeEventListener('site:time-zone-change', onTimeZoneChange);
-    window.clearInterval(clockInterval);
-    siteNav.inert = false;
-    navLinks.forEach((link) => link.removeAttribute('tabindex'));
+    controller.abort();
+    window.clearTimeout(clockTimer);
+    setMenu(false);
   };
 }

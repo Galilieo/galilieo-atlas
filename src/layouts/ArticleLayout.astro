@@ -1,12 +1,12 @@
 ---
 import type { MarkdownHeading } from 'astro';
-import { Picture } from 'astro:assets';
+import avatar from '../assets/images/profile/galilieo-avatar.webp';
+import PageReturn from '../components/layout/PageReturn.astro';
+import { Picture, Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
-import ArticleMeta from '../components/blog/ArticleMeta.astro';
 import ArticleNavigation from '../components/blog/ArticleNavigation.astro';
 import ArticleReadingNavigation from '../components/blog/ArticleReadingNavigation.astro';
 import ArticleRecommendations from '../components/blog/ArticleRecommendations.astro';
-import TagList from '../components/common/TagList.astro';
 import { siteConfig } from '../config/site';
 import { getBlogCover } from '../lib/blog-cover';
 import BaseLayout from './BaseLayout.astro';
@@ -20,6 +20,32 @@ interface Props {
 }
 
 const { article, previous, next, recommendations, headings } = Astro.props;
+const { data } = article;
+// 只给已确认的关联文章添加项目入口，不能从整类技术笔记推断所属项目。
+const linkedProjects = [
+  {
+    name: '心屿',
+    href: '/projects/heart-island/',
+    notes: ['heart-island-multi-turn-memory', 'mysql-skip-locked-worker'],
+  },
+  { name: 'JobPilot', href: '/projects/jobpilot/', notes: ['langgraph-approval-replay'] },
+  {
+    name: 'AI Chat App',
+    href: '/projects/ai-chat-app/',
+    notes: [
+      'first-internship-collaboration',
+      'ionic-cached-navigation-and-refresh',
+      'ai-creation-web-migration',
+      'chat-tts-three-boundaries',
+    ],
+  },
+  {
+    name: siteConfig.name,
+    href: '/projects/galilieo-portfolio/',
+    notes: ['static-site-release-resource-checks'],
+  },
+];
+const project = linkedProjects.find((item) => item.notes.includes(article.id));
 const artwork = getBlogCover(article);
 const coverAlt = artwork.key === 'custom' ? `${article.data.title}封面` : '';
 const title = `${article.data.title} — ${siteConfig.author.name}`;
@@ -40,59 +66,56 @@ const jsonLd = {
   title={title}
   description={article.data.description}
   canonicalPath={`/notes/${article.id}/`}
+  image={artwork.image.src}
   type="article"
   publishedTime={article.data.publishedAt}
   modifiedTime={article.data.updatedAt}
   jsonLd={jsonLd}
 >
-  <main class="page-main interior-page interior-detail" id="main-content">
-    <div class="article-reading-layout">
-      <article class="article-page">
-        <section class="article-page__hero reveal" data-article-hero>
-          <header class="page-header">
-            <p class="section-kicker">{article.data.category}</p>
-            <h1>{article.data.title}</h1>
-            {
-              article.data.description.trim() !== article.data.title.trim() && (
-                <p>{article.data.description}</p>
-              )
+  <main id="main-content" class="read">
+    <div id="progress"></div>
+    <div class="reader">
+      <article>
+        <PageReturn />
+        <section data-article-hero>
+          <div class="by">
+            <strong>{data.category}</strong><time datetime={data.publishedAt}
+              >{data.publishedAt?.replaceAll('-', '.')}</time
+            >
+            {data.draft && <strong>草稿</strong>}{
+              data.readingTime && <span>{data.readingTime} 分钟</span>
             }
-            <ArticleMeta
-              category={article.data.category}
-              publishedAt={article.data.publishedAt}
-              updatedAt={article.data.updatedAt}
-              readingTime={article.data.readingTime}
-            />
-            <TagList items={article.data.tags} label="文章标签" />
-          </header>
-          <div class="article-page__cover" data-article-cover>
-            <Picture
-              src={artwork.image}
-              formats={['avif', 'webp']}
-              fallbackFormat="webp"
-              alt={coverAlt}
-              class:list={[
-                'article-page__cover-image',
-                `article-page__cover-image--${artwork.key}`,
-              ]}
-              style={`object-position: ${artwork.position}`}
-              widths={[480, 720, 960, 1280]}
-              sizes="(max-width: 1100px) calc(100vw - 72px), 860px"
-              loading="eager"
-              decoding="async"
-            />
+            {data.updatedAt && <span>更新于 {data.updatedAt}</span>}
+          </div>
+          <h1>{data.title}</h1>
+          <div class="byline">
+            <Image src={avatar} width={32} height={32} densities={[1, 2]} alt="" />{
+              siteConfig.author.name
+            }<span>{data.tags.join('　·　')}</span>
           </div>
         </section>
-        <ArticleReadingNavigation variant="mobile" headings={headings} />
-        <div class="prose" data-article-body><slot /></div>
-        <ArticleNavigation previous={previous} next={next} />
+        <ArticleReadingNavigation variant="mobile" {headings} {project} />
+        <div class="text prose" data-article-body><slot /></div>
+        <div class="finish">
+          <a href="/notes/" data-reading-return>← 开发笔记</a><a href="#top">回到顶部 ↑</a>
+        </div>
+        <ArticleNavigation {previous} {next} />
         <ArticleRecommendations articles={recommendations} variant="mobile" />
       </article>
-      <ArticleReadingNavigation
-        variant="desktop"
-        headings={headings}
-        recommendations={recommendations}
-      />
+      <ArticleReadingNavigation variant="desktop" {headings} {project} {recommendations}>
+        <div data-article-cover>
+          <Picture
+            src={artwork.image}
+            formats={['avif', 'webp']}
+            fallbackFormat="webp"
+            alt={coverAlt}
+            style={`object-position:${artwork.position}`}
+            widths={[260, 520]}
+            sizes="260px"
+            loading="lazy"
+          />
+        </div>
+      </ArticleReadingNavigation>
     </div>
   </main>
 </BaseLayout>

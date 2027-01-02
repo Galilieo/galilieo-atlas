@@ -7,14 +7,6 @@ const root = process.cwd();
 const html = readFileSync(join(root, 'tools', 'blog-studio', 'index.html'), 'utf8');
 const css = readFileSync(join(root, 'tools', 'blog-studio', 'studio.css'), 'utf8');
 const script = readFileSync(join(root, 'tools', 'blog-studio', 'studio.js'), 'utf8');
-const interiorCss = readFileSync(join(root, 'src', 'styles', 'interior.css'), 'utf8');
-const homeSectionsCss = readFileSync(join(root, 'src', 'styles', 'home', 'sections.css'), 'utf8');
-const homeHeroCss = readFileSync(join(root, 'src', 'styles', 'home', 'hero.css'), 'utf8');
-const homeResponsiveCss = readFileSync(
-  join(root, 'src', 'styles', 'home', 'responsive.css'),
-  'utf8',
-);
-
 describe('controlled taxonomy UI', () => {
   test('category stays inside the settings drawer and new-draft modal', () => {
     assert.match(html, /id="settings-category-options"/);
@@ -149,79 +141,6 @@ describe('controlled taxonomy UI', () => {
 });
 
 describe('responsive card and typography contract', () => {
-  test('keeps the full-detail tablet cards single-column until the compact breakpoint', () => {
-    assert.match(
-      interiorCss,
-      /@media \(max-width: 760px\)[\s\S]*?\.project-grid,\s*\.article-grid\s*\{[^}]*grid-template-columns:\s*1fr/,
-    );
-  });
-
-  test('keeps blog cards in two columns with compact image-index content below 580px', () => {
-    const mobile = interiorCss.slice(interiorCss.indexOf('@media (max-width: 580px)'));
-    assert.match(
-      mobile,
-      /\.article-grid\s*\{[^}]*grid-template-columns:\s*repeat\(2,\s*minmax\(0,\s*1fr\)\)/s,
-    );
-    assert.match(
-      mobile,
-      /\.article-matrix-card__visual\s*\{(?=[^}]*aspect-ratio:\s*16\s*\/\s*9)(?=[^}]*min-height:\s*0)/s,
-    );
-    assert.match(
-      mobile,
-      /\.article-matrix-card__title\s*\{[^}]*font-size:\s*17px[^}]*-webkit-line-clamp:\s*3/s,
-    );
-    assert.match(mobile, /\.article-matrix-card__topline\s*\{[^}]*font-size:\s*10px/s);
-    assert.match(mobile, /\.article-matrix-card__description[^}]*display:\s*none/s);
-    assert.match(mobile, /\.article-matrix-card \.inline-tags[^}]*display:\s*none/s);
-    assert.match(mobile, /\.article-matrix-card__footer[^}]*display:\s*none/s);
-    assert.match(mobile, /\.article-grid\s*\{[^}]*gap:\s*10px/s);
-    assert.match(mobile, /\.article-matrix-card\s*\{[^}]*border-radius:\s*18px/s);
-    assert.match(mobile, /\.article-matrix-card__body\s*\{[^}]*padding:\s*12px/s);
-  });
-
-  test('gives complete blog and project cards a useful image share without oversized copy', () => {
-    assert.match(interiorCss, /\.article-matrix-card__visual\s*\{[^}]*min-height:\s*160px/s);
-    assert.match(
-      interiorCss,
-      /\.article-matrix-card__title\s*\{[^}]*font-size:\s*clamp\(24px,\s*1\.8vw,\s*28px\)/s,
-    );
-    assert.match(
-      interiorCss,
-      /\.project-matrix-card__visual\s*\{(?=[^}]*aspect-ratio:\s*16\s*\/\s*7)(?=[^}]*min-height:\s*0)/s,
-    );
-
-    const mobile = interiorCss.slice(interiorCss.indexOf('@media (max-width: 580px)'));
-    assert.match(
-      mobile,
-      /\.project-matrix-card__visual\s*\{(?=[^}]*aspect-ratio:\s*5\s*\/\s*2)(?=[^}]*min-height:\s*0)/s,
-    );
-    assert.match(mobile, /\.project-matrix-card h2\s*\{[^}]*font-size:\s*22px/s);
-    assert.match(mobile, /\.project-matrix-card__description\s*\{[^}]*font-size:\s*13px/s);
-    assert.match(mobile, /\.project-matrix-card \.inline-tags li\s*\{[^}]*font-size:\s*10px/s);
-    assert.match(mobile, /\.project-matrix-card__footer\s*\{[^}]*font-size:\s*10px/s);
-  });
-
-  test('keeps homepage content-card microcopy readable at desktop and mobile sizes', () => {
-    assert.match(homeSectionsCss, /\.home-carousel__eyebrow\s*\{[^}]*font-size:\s*12px/s);
-    assert.match(homeSectionsCss, /\.home-carousel__content > p\s*\{[^}]*font-size:\s*14px/s);
-    assert.match(homeSectionsCss, /\.home-carousel__content li\s*\{[^}]*font-size:\s*11px/s);
-    assert.match(homeHeroCss, /\.home-profile__summary\s*\{[^}]*font-size:\s*14px/s);
-    assert.match(
-      homeHeroCss,
-      /\.home-utility__github-body\s*\{[^}]*margin:\s*18px 0 14px[^}]*flex-direction:\s*column/s,
-    );
-    assert.match(homeHeroCss, /\.home-utility__github-title > span,[^}]*font-size:\s*11px/s);
-    assert.match(homeHeroCss, /\.home-utility__github-footer\s*\{[^}]*font-size:\s*12px/s);
-    assert.match(
-      homeResponsiveCss,
-      /@media \(max-width: 580px\)[\s\S]*?\.home-utility__github-body\s*\{[^}]*margin:\s*14px 0 12px/s,
-    );
-    assert.match(
-      homeResponsiveCss,
-      /@media \(max-width: 580px\)[\s\S]*?\.home-profile__role,\s*\.home-profile__summary\s*\{[^}]*font-size:\s*13px/s,
-    );
-  });
-
   test('keeps the Studio library, editor, and metadata controls readable', () => {
     assert.match(css, /\.article-copy strong\s*\{[^}]*font-size:\s*12px/s);
     assert.match(css, /\.article-copy small\s*\{[^}]*font:\s*10px\/1\.4 var\(--mono\)/s);

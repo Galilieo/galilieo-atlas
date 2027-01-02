@@ -3,13 +3,13 @@ title: JobPilot
 subtitle: 对话式求职助手
 description: 用已确认的个人经历匹配岗位、生成简历草稿，并在正式写入前请求确认。
 homepageDescription:
-  - 一个帮助整理岗位和简历材料的本地 Agent 项目。
+  - 根据真实经历起草简历的求职助手
   - 通过用户确认过的经历约束生成结果，用离线样本检查不实陈述和操作确认。
 date: 2026-11
 status: 本地 V1
 typeLabel: 个人项目
 role: AI 应用开发 / 全栈
-cover: ../../assets/images/covers/scene-window.webp
+cover: ../../assets/images/atlas/jobpilot.webp
 stack:
   - Python
   - FastAPI

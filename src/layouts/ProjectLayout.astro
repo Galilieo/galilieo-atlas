@@ -1,15 +1,21 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import TagList from '../components/common/TagList.astro';
-import ProjectMeta from '../components/project/ProjectMeta.astro';
+import type { MarkdownHeading } from 'astro';
+import { Image } from 'astro:assets';
+import PageReturn from '../components/layout/PageReturn.astro';
+import ArticleReadingNavigation from '../components/blog/ArticleReadingNavigation.astro';
+import HeartIsland from '../components/project/HeartIsland.astro';
 import { siteConfig } from '../config/site';
 import BaseLayout from './BaseLayout.astro';
 
 interface Props {
+  headings: MarkdownHeading[];
   project: CollectionEntry<'projects'>;
 }
 
-const { project } = Astro.props;
+const { project, headings } = Astro.props;
+const { data } = project;
+const heart = project.id === 'heart-island';
 const title = `${project.data.title} — ${siteConfig.author.name}`;
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -26,32 +32,52 @@ const jsonLd = {
   title={title}
   description={project.data.description}
   canonicalPath={`/projects/${project.id}/`}
+  image={data.cover?.src}
   jsonLd={jsonLd}
 >
-  <main class="page-main interior-page interior-detail" id="main-content">
-    <article class="project-page">
-      <header class="page-header reveal">
-        <h1>{project.data.title}</h1>
-        <p>{project.data.description}</p>
-        <ProjectMeta
-          typeLabel={project.data.typeLabel}
-          role={project.data.role}
-          date={project.data.date}
-          status={project.data.status}
-        />
-        <TagList items={project.data.stack} label="项目技术栈" />
-      </header>
-      <div class="prose reveal"><slot /></div>
-      {
-        project.data.website && (
-          <p class="project-website">
-            <a href={project.data.website} target="_blank" rel="noopener noreferrer">
-              访问项目网站 ↗
-            </a>
-          </p>
-        )
-      }
-      <p class="back-link"><a href="/projects/">← 返回项目列表</a></p>
-    </article>
+  <main id="main-content" class:list={{ read: !heart }}>
+    {
+      heart ? (
+        <HeartIsland {project}>
+          <slot />
+        </HeartIsland>
+      ) : (
+        <>
+          <div id="progress" />
+          <div class="reader">
+            <article>
+              <PageReturn />
+              <div class="by">
+                <strong>{data.typeLabel}</strong>
+                <time datetime={data.date}>{data.date.replaceAll('-', '.')}</time>
+                {data.status}
+              </div>
+              <h1>{data.title}</h1>
+              <div class="byline">
+                {data.role}
+                <span>{data.stack.join(' · ')}</span>
+              </div>
+              <ArticleReadingNavigation variant="mobile" {headings} />
+              <div class="text prose">
+                <slot />
+              </div>
+              <div class="finish">
+                <a href="/projects/">← 全部项目</a>
+                {data.website && (
+                  <a href={data.website} target="_blank" rel="noopener noreferrer">
+                    访问项目网站 ↗
+                  </a>
+                )}
+              </div>
+            </article>
+            <ArticleReadingNavigation variant="desktop" {headings}>
+              {data.cover && (
+                <Image class:list={[project.id]} src={data.cover} width={420} alt="" />
+              )}
+            </ArticleReadingNavigation>
+          </div>
+        </>
+      )
+    }
   </main>
 </BaseLayout>

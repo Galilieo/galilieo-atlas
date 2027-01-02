@@ -1,23 +1,49 @@
 ---
 import { isNavigationPathActive, siteConfig } from '../../config/site';
 
-// 用途：输出桌面与移动端共用的主导航；数据来源：src/config/site.ts；后续统一修改配置。
 const currentPath = Astro.url.pathname;
 ---
 
-<nav class="site-nav" id="site-navigation" aria-label="主导航">
+<div class="headlinks">
   {
-    siteConfig.navigation.map((item) => {
-      const isActive = isNavigationPathActive(item.href, currentPath);
-      return (
+    siteConfig.navigation.map(({ href, label }) => {
+      const active = isNavigationPathActive(href, currentPath);
+
+      const link = (
         <a
-          class:list={{ 'is-active': isActive }}
-          href={item.href}
-          aria-current={isActive ? 'page' : undefined}
+          class:list={{ active }}
+          href={href === '/' ? href : `${href}/`}
+          aria-current={active ? 'page' : undefined}
         >
-          {item.label}
+          {label}
         </a>
+      );
+      return href === '/about' ? (
+        <div class="about-pair">
+          {link}
+          <button
+            id="drop"
+            data-enhance
+            aria-label="展开关于子目录"
+            aria-expanded="false"
+            aria-controls="submenu"
+          >
+            <svg width="12" height="9" viewBox="0 0 12 9" aria-hidden="true">
+              <path d="m2 2.5 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" />
+            </svg>
+          </button>
+
+          <div id="submenu" hidden>
+            {siteConfig.aboutLinks.map((link) => (
+              <a href={link.href} aria-current={currentPath === link.href ? 'page' : undefined}>
+                {link.label}
+              </a>
+            ))}
+          </div>
+        </div>
+      ) : (
+        link
       );
     })
   }
-</nav>
+</div>

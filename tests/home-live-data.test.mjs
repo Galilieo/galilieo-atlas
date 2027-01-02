@@ -94,6 +94,23 @@ describe('Home Live Data rules', () => {
     assert.equal(githubModule.parseGitHubContributions({ contributions: [] }), undefined);
   });
 
+  test('month labels do not predict the next month or collide at the start', () => {
+    const wallEnding = (date, weeks) =>
+      githubModule.createGitHubContributionWall(
+        {
+          contributions: [{ date, count: 1, level: 1 }],
+        },
+        weeks,
+      );
+    const december = wallEnding('2026-12-30', 5);
+    assert.ok(!december.monthLabels.includes('1月'));
+    const january = wallEnding('2027-01-01', 5);
+    assert.equal(january.monthLabels.at(-1), '1月');
+    assert.equal(january.cells.filter((day) => day.empty).length, 1);
+    const boundary = wallEnding('2026-11-02', 2);
+    assert.deepEqual(boundary.monthLabels, ['', '11月']);
+  });
+
   test('applies the existing GitHub cache TTL', () => {
     assert.ok(githubModule, 'GitHub activity Module is missing');
     const now = 2_000_000;

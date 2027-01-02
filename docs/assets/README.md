@@ -6,8 +6,6 @@
 
 ## Galilieo 原型
 
-- `homepage-day-reference.png`
-- `homepage-night-reference.png`
 - `homepage-final-prototype-*.html`
 - `interior-reference/*-comparison.png`
 

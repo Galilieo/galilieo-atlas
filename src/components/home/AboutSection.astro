@@ -1,93 +1,82 @@
 ---
-// 用途：关于页个人档案与真实介绍；成长时间线统一由归档页维护。
 import { Image } from 'astro:assets';
 import avatar from '../../assets/images/profile/galilieo-avatar.webp';
 import { siteConfig } from '../../config/site';
-import { homeProfile } from '../../data/home';
-
-const { currentExperience } = homeProfile;
 ---
 
-<section class="about-dossier" aria-labelledby="about-title">
-  <header class="about-dossier__identity reveal">
-    <div class="about-dossier__identity-content">
-      <Image
-        class="about-dossier__avatar"
-        src={avatar}
-        alt={`${siteConfig.author.name} 的头像`}
-        width={156}
-        height={156}
-        densities={[1, 2]}
-        loading="eager"
-      />
+<div class="aboutintro">
+  <section>
+    <div class="pagetitle">
+      <h1>关于我 <i>About</i></h1>
+    </div>
+    <div class="profile">
+      <Image src={avatar} width={115} height={115} densities={[1, 2]} loading="eager" alt="" />
       <div>
-        <p class="about-dossier__eyebrow">关于我</p>
-        <h1 id="about-title">{siteConfig.author.name}</h1>
-        <p class="about-dossier__role">{siteConfig.author.role}</p>
-        <nav class="about-dossier__identity-links" aria-label="个人经历入口">
-          <a href="/archive/?view=personal#personal-timeline">查看个人轨迹 →</a>
-          <a href="/campus/">在校经历 →</a>
-        </nav>
+        <h2>{siteConfig.author.name}<em>.</em></h2>
+        <b>软件工程学生<span>AI 应用全栈实习生</span></b>
       </div>
     </div>
-  </header>
-
-  <div class="about-dossier__grid">
-    <article class="about-dossier__story reveal" id="recent">
-      <p class="about-dossier__section-label">近况</p>
-      <h2>现在在做什么</h2>
-      <p>
-        我是 Galilieo，软件工程大三在读。2026 年 12 月起在实习中承担 AI 应用全栈开发：
-        {currentExperience.summary}
-      </p>
-      <p>
-        2026 年 6 月至 9 月做过一段跨平台 AI 产品实习，参与 Web
-        端媒体功能迁移和移动端真机排查。任务中断怎么恢复、晚到的旧响应会不会覆盖新状态，都是那段时间常遇到的问题，后来也写进了几篇笔记。
-      </p>
-      <p>
-        课余维护<a href="/projects/heart-island/">心屿</a
-        >，保存情绪记录后由后台任务生成回复，页面不用一直等模型返回；另外写了一个本地求职助手<a
-          href="/projects/jobpilot/">JobPilot</a
-        >，用确认过的个人经历约束简历草稿，并在正式写入前暂停等待确认。
-      </p>
-      <p>
-        目前主要在补 AI 应用和后端工程基础，重点放在异步任务、Agent
-        工具调用与离线评测，模型推理和后训练是下一阶段想继续学的方向。
-      </p>
-    </article>
-
-    <aside class="about-dossier__facts reveal" aria-label="个人信息摘要">
-      <p class="about-dossier__section-label">基本信息</p>
-      <dl>
-        <div>
-          <dt>当前身份</dt>
-          <dd>软件工程专业学生 / AI 应用全栈实习生</dd>
-        </div>
-        <div>
-          <dt>主要方向</dt>
-          <dd>AI 应用开发 / 后端工程</dd>
-        </div>
-        <div>
-          <dt>当前项目</dt>
-          <dd>心屿 / JobPilot</dd>
-        </div>
-        <div>
-          <dt>近期关注</dt>
-          <dd>异步任务、Agent 工具调用与离线评测</dd>
-        </div>
-      </dl>
-    </aside>
-  </div>
-
-  <footer class="about-dossier__contact reveal">
-    <div>
-      <p class="about-dossier__section-label">联系</p>
-      <h2>如果想交流，可以在下面找到我。</h2>
+    <p id="recent">
+      你好，我是 {siteConfig.author.name}，软件工程大三在读。最近在实习里用 React 和 FastAPI
+      开发企业内部应用。
+    </p>
+    <p>
+      课余我在维护 <a href="/projects/heart-island/">心屿</a>，也做了一个求职助手
+      <a href="/projects/jobpilot/">JobPilot</a
+      >。写代码时遇到的问题，我喜欢拆成一个能复现的小例子，再整理成笔记。
+    </p>
+    <div class="social">
+      <a class="cv-link" href={siteConfig.aboutLinks[1].href}
+        ><svg
+          width="16"
+          height="18"
+          viewBox="0 0 18 20"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.4"
+          aria-hidden="true"
+        >
+          <path d="M2 1.5h9l5 5v12H2zM11 2v5h5M5 10h8M5 14h6"></path></svg
+        >我的简历 →</a
+      ><a href={siteConfig.github} target="_blank" rel="noopener">GitHub ↗</a><a
+        href={`mailto:${siteConfig.email}`}>Email ↗</a
+      ><a href={`mailto:${siteConfig.qqEmail}`} aria-label="QQ 邮箱" title={siteConfig.qqEmail}
+        >QQ 邮箱 ↗</a
+      >
     </div>
-    <div class="about-dossier__links">
-      <a href={siteConfig.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-      <a href={`mailto:${siteConfig.email}`}>Email</a>
-      <a href={siteConfig.heartIsland} target="_blank" rel="noopener noreferrer">心屿 ↗</a>
-    </div>
-  </footer>
-</section>
+  </section>
+  <div class="window" role="img" aria-label="临海窗边的书桌"></div>
+</div>
+<div class="notes-below">
+  <section>
+    <h2>最近在研究什么</h2>
+    <a href="/notes/mysql-skip-locked-worker/"
+      ><div>
+        <strong>两个 Worker 同时取任务</strong>
+        <p>心屿把回复放到后台生成后，我开始琢磨，行锁释放以后怎么防止旧结果写回来？</p>
+      </div>
+      <span>→</span></a
+    >
+    <a href="/projects/jobpilot/"
+      ><div>
+        <strong>怎么让简历里的每句话都有出处</strong>
+        <p>在 JobPilot 里，我试着让简历草稿引用已确认的经历，再用离线样本检查它有没有添油加醋。</p>
+      </div>
+      <span>→</span></a
+    >
+  </section>
+  <section>
+    <h2>代码之外</h2>
+    <p>
+      平时喜欢听音乐、看动画。这个网站里有海边的铁道、车窗和书桌，翻到夜间模式还能看到另一片海。
+    </p>
+    <a href="/notes/ai-native-builder/"
+      ><div><small>个人随笔</small><strong>当项目可以自己跑，我想把时间留给谁</strong></div>
+      <span>→</span></a
+    >
+    <a href="/archive/?view=personal"
+      ><div><small>个人轨迹</small><strong>看看这些年做过的事</strong></div>
+      <span>→</span></a
+    >
+  </section>
+</div>

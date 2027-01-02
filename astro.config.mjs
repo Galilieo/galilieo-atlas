@@ -6,6 +6,9 @@ import { siteConfig } from './src/config/site.ts';
 export default defineConfig({
   site: siteConfig.url,
   output: 'static',
+  markdown: {
+    shikiConfig: { themes: { light: 'github-light', dark: 'github-dark' }, defaultColor: false },
+  },
   build: {
     format: 'directory',
   },

@@ -1,8 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
 import BlogDirectory from '../../components/blog/BlogDirectory.astro';
-import KnowledgeLibraryLink from '../../components/blog/KnowledgeLibraryLink.astro';
-import SectionHeading from '../../components/common/SectionHeading.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getPublishedBlogArticles } from '../../lib/blog-directory';
 
@@ -14,15 +12,5 @@ const articles = getPublishedBlogArticles(await getCollection('blog'));
   description="记录踩过的坑、排障过程和阶段性思考。"
   canonicalPath="/blog/"
 >
-  <main class="page-main interior-page interior-page--blog" id="main-content">
-    <SectionHeading title="开发笔记" description="记录踩过的坑、排障过程和阶段性思考。" />
-    <KnowledgeLibraryLink />
-    {
-      articles.length > 0 ? (
-        <BlogDirectory articles={articles} />
-      ) : (
-        <div class="empty-state reveal">第一批文章正在整理中。</div>
-      )
-    }
-  </main>
+  <main id="main-content"><BlogDirectory {articles} /></main>
 </BaseLayout>

@@ -165,7 +165,10 @@ function applyTimeZone(status: HTMLElement, timeZone: string, label: string) {
 
 function renderEnvironment(status: HTMLElement, environment: EnvironmentCache) {
   const location = status.querySelector<HTMLElement>('[data-home-location]');
-  if (location) location.textContent = `${environment.city}, ${environment.countryCode}`;
+  if (location) {
+    location.textContent = environment.city;
+    location.title = environment.countryCode;
+  }
   applyTimeZone(status, environment.timeZone, '本地时间');
   status.dataset.state = 'loaded';
 }
@@ -176,8 +179,8 @@ function renderWeather(weather: HTMLElement, current: WeatherCurrent, cached = f
   if (!summary || !updated) return;
   const temperature = Math.round(current.temperature_2m);
   const apparent = Math.round(current.apparent_temperature);
-  summary.textContent = `${weatherDescription(current.weather_code)} · ${temperature}°C · 体感 ${apparent}°C${cached ? ' · 缓存' : ''}`;
-  summary.title = `天气数据更新时间 ${current.time}`;
+  summary.textContent = `${weatherDescription(current.weather_code)} ${temperature}°C${cached ? ' · 缓存' : ''}`;
+  summary.title = `体感 ${apparent}°C · 更新于 ${current.time}`;
   updated.dateTime = current.time;
   weather.dataset.state = 'loaded';
 }
@@ -202,19 +205,25 @@ export function initHomeEnvironment(status: HTMLElement): Cleanup {
 
   const startWeather = (latitude: number, longitude: number, timeZone: string) => {
     if (disposed) return;
+    weatherController?.abort();
     const cached = readWeatherCache(latitude, longitude);
     if (cached) renderWeather(weather, cached.current, true);
     if (cached && isWeatherCacheFresh(cached.savedAt)) return;
 
-    weatherController?.abort();
-    weatherController = new AbortController();
+    if (!cached) {
+      weather.dataset.state = 'loading';
+      weatherSummary.textContent = '天气加载中…';
+      weatherSummary.removeAttribute('title');
+    }
+    const request = new AbortController();
+    weatherController = request;
     const url = new URL('https://api.open-meteo.com/v1/forecast');
     url.searchParams.set('latitude', latitude.toFixed(2));
     url.searchParams.set('longitude', longitude.toFixed(2));
     url.searchParams.set('current', 'temperature_2m,apparent_temperature,weather_code');
     url.searchParams.set('timezone', timeZone);
 
-    fetch(url, { signal: weatherController.signal })
+    fetch(url, { signal: request.signal })
       .then(async (response) => {
         if (!response.ok) throw new Error(`Weather API ${response.status}`);
         const current = parseWeatherPayload(await response.json());
@@ -222,12 +231,12 @@ export function initHomeEnvironment(status: HTMLElement): Cleanup {
         return current;
       })
       .then((current) => {
-        if (disposed) return;
+        if (disposed || request.signal.aborted) return;
         writeWeatherCache(latitude, longitude, current);
         renderWeather(weather, current);
       })
       .catch((error: unknown) => {
-        if (disposed || weatherController?.signal.aborted || cached) return;
+        if (disposed || request.signal.aborted || cached) return;
         weather.dataset.state = 'error';
         weatherSummary.textContent = '天气暂不可用';
         console.warn('[home] Weather unavailable', error);

@@ -1,52 +1,104 @@
 ---
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
-import TagList from '../common/TagList.astro';
-
 interface Props {
   project: CollectionEntry<'projects'>;
+  compact?: boolean;
 }
-
-const { project } = Astro.props;
-const monograms: Record<string, string> = {
-  'heart-island': 'HI',
-  'ai-chat-app': 'AI',
-  'galilieo-portfolio': 'GA',
-};
-const monogram = monograms[project.id] ?? project.data.title.slice(0, 2).toUpperCase();
+const {
+  project: { id, data },
+  compact = false,
+} = Astro.props;
+const href = `/projects/${id}/`;
 ---
 
-<article class="project-matrix-card reveal">
-  <a class="project-matrix-card__link" href={`/projects/${project.id}/`}>
-    <div class="project-matrix-card__visual" aria-hidden="true">
-      {
-        project.data.cover ? (
-          <Image
-            class:list={['project-matrix-card__cover', `project-matrix-card__cover--${project.id}`]}
-            src={project.data.cover}
-            alt=""
-            widths={[320, 480, 720]}
-            sizes="(max-width: 760px) calc(100vw - 32px), (max-width: 1020px) 46vw, 360px"
-            loading="lazy"
-          />
-        ) : (
-          <span class="project-matrix-card__monogram">{monogram}</span>
-        )
-      }
-    </div>
-    <div class="project-matrix-card__body">
-      <div class="project-matrix-card__topline">
-        <span>{String(project.data.order).padStart(2, '0')}</span>
-        <span>{project.data.typeLabel}</span>
-      </div>
-      <h2>{project.data.title}</h2>
-      <p class="project-matrix-card__description">{project.data.description}</p>
-      <TagList items={project.data.stack.slice(0, 4)} label={`${project.data.title}技术栈`} />
-      <footer class="project-matrix-card__footer">
-        <span>{project.data.role}</span>
-        <span>{project.data.status}</span>
-        <span class="project-matrix-card__arrow" aria-hidden="true">→</span>
-      </footer>
-    </div>
-  </a>
-</article>
+{
+  id === 'heart-island' ? (
+    compact ? (
+      <a class="firstwork" href={href}>
+        <div class="pair" role="img" aria-label="心屿的心情记录界面，使用示例数据">
+          <>
+            <div class="dusk" />
+            <div class="tinyUI" />
+          </>
+        </div>
+        <div class="work-title">
+          <>
+            <h3>
+              心屿 <i>Heart Island</i>
+            </h3>
+            <small>{data.role}</small>
+            <em aria-hidden="true">→</em>
+          </>
+        </div>
+        <p>{data.homepageDescription[0]}</p>
+      </a>
+    ) : (
+      <section class="mainwork">
+        <div>
+          <small class="live">
+            {data.typeLabel}&emsp;·&emsp;{data.status}
+          </small>
+          <h2>
+            心屿 <i>Heart Island</i>
+          </h2>
+          <strong>{data.subtitle}</strong>
+          <p>{data.homepageDescription[0]}</p>
+          <small>
+            {data.stack
+              .filter((item) => ['Spring Boot', 'Vue 3', 'Redis'].includes(item))
+              .join('　')}
+          </small>
+          <div class="actions">
+            <a href={href}>项目详情 →</a>
+            {data.website && (
+              <a href={data.website} target="_blank" rel="noopener noreferrer">
+                在线体验 ↗
+              </a>
+            )}
+          </div>
+        </div>
+        <a class="bigUI" href={href} aria-label="心屿项目详情">
+          <>
+            <div class="tinyUI" />
+            <small>本地渲染 · 示例数据</small>
+          </>
+        </a>
+      </section>
+    )
+  ) : (
+    <a class:list={{ mini: compact }} href={href}>
+      {data.cover ? (
+        <Image
+          class:list={['tile', id]}
+          src={data.cover}
+          alt=""
+          widths={[180, 360, 720]}
+          sizes={compact ? '(max-width:800px) 24vw, 160px' : '(max-width:800px) 90vw, 400px'}
+        />
+      ) : (
+        <span class="tile" aria-hidden="true" />
+      )}
+      {compact ? (
+        <>
+          <div>
+            <b>{data.title}</b>
+            <p>{data.homepageDescription[0]}</p>
+          </div>
+          <em aria-hidden="true">→</em>
+        </>
+      ) : (
+        <>
+          <h2>
+            {data.title} <em aria-hidden="true">→</em>
+          </h2>
+          <p>
+            {data.subtitle}
+            {id === 'jobpilot' && ` · ${data.status}`}
+          </p>
+          <small>{data.stack.slice(0, 3).join('　')}</small>
+        </>
+      )}
+    </a>
+  )
+}

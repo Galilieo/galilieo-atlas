@@ -34,7 +34,9 @@ describe('Public Article selection', () => {
     const callers = [
       'src/pages/archive/index.astro',
       'src/pages/rss.xml.ts',
-      'src/components/home/HomeProfileCard.astro',
+      'src/components/home/LatestPosts.astro',
+      'src/pages/blog/index.astro',
+      'src/pages/notes/index.astro',
       'src/pages/notes/[...slug].astro',
     ];
 

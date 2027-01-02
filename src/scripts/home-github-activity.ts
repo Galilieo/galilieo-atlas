@@ -159,33 +159,12 @@ export function createGitHubContributionWall(
 
   const cells: GitHubWallCell[] = [];
   const monthLabels: string[] = [];
-  let prevMonth = -1;
   let windowActiveDays = 0;
 
   for (let weekIndex = 0; weekIndex < safeWeeks; weekIndex += 1) {
     const weekDate = new Date(windowStart);
     weekDate.setUTCDate(windowStart.getUTCDate() + weekIndex * 7);
-    const month = weekDate.getUTCMonth() + 1;
-    // Pick the first day of this week column, or switch label when the month starts inside this week
-    let label = '';
-    for (let dayOffset = 0; dayOffset < 7; dayOffset += 1) {
-      const current = new Date(weekDate);
-      current.setUTCDate(weekDate.getUTCDate() + dayOffset);
-      if (current.getUTCDate() === 1 || (weekIndex === 0 && dayOffset === 0)) {
-        const m = current.getUTCMonth() + 1;
-        if (m !== prevMonth) {
-          label = `${m}月`;
-          prevMonth = m;
-        }
-        break;
-      }
-    }
-    if (weekIndex === 0 && !label) {
-      label = `${month}月`;
-      prevMonth = month;
-    }
-    monthLabels.push(label);
-
+    let label = weekIndex === 0 ? `${weekDate.getUTCMonth() + 1}月` : '';
     for (let dow = 0; dow < 7; dow += 1) {
       const current = new Date(weekDate);
       current.setUTCDate(weekDate.getUTCDate() + dow);
@@ -194,12 +173,16 @@ export function createGitHubContributionWall(
         cells.push({ date: key, count: 0, level: 0, empty: true });
         continue;
       }
+      if (current.getUTCDate() === 1) label = `${current.getUTCMonth() + 1}月`;
       const entry = byDate.get(key);
       const count = entry?.count ?? 0;
       const level = count === 0 ? 0 : Math.min(4, Math.max(1, entry?.level ?? 1));
       if (count > 0) windowActiveDays += 1;
       cells.push({ date: key, count, level });
     }
+    // 避免首列不足一周的月份挤在次月标签旁。
+    if (weekIndex === 1 && label) monthLabels[0] = '';
+    monthLabels.push(label);
   }
 
   let longestStreak = 0;
@@ -364,16 +347,16 @@ function renderContributionWall(
   const activeLabel = card.querySelector<HTMLElement>('[data-github-active-label]');
   const streak = card.querySelector<HTMLElement>('[data-github-streak]');
   const streakLabel = card.querySelector<HTMLElement>('[data-github-streak-label]');
-  const rangeBadge = card.querySelector<HTMLElement>('[data-github-range]');
   const wallLabel = card.querySelector<HTMLElement>('[data-github-wall-label]');
   const status = card.querySelector<HTMLElement>('[data-github-status]');
   if (!grid || !summary || !total || !activeDays || !streak || !status) return;
 
   const wall = createGitHubContributionWall(data, DEFAULT_WALL_WEEKS);
+  delete card.dataset.source;
   renderWallCells(grid, monthsRow, wall.cells, wall.weeks, wall.monthLabels, '次贡献');
   grid.setAttribute(
     'aria-label',
-    `近 ${wall.weeks} 周 GitHub 贡献板砖墙，共 ${wall.windowActiveDays} 个活跃日`,
+    `近 ${wall.weeks} 周 GitHub 贡献，共 ${wall.windowActiveDays} 个活跃日`,
   );
 
   total.textContent = wall.totalCount.toLocaleString('zh-CN');
@@ -387,10 +370,9 @@ function renderContributionWall(
     streak.textContent = `${wall.longestStreak} 天`;
     if (streakLabel) streakLabel.textContent = '最长连续';
   }
-  if (rangeBadge) rangeBadge.textContent = '近一年贡献';
-  if (wallLabel) wallLabel.textContent = `近 ${wall.weeks} 周贡献板砖墙`;
+  if (wallLabel) wallLabel.textContent = `近 ${wall.weeks} 周贡献`;
   status.textContent = cached ? '缓存' : '已同步';
-  summary.textContent = `${wall.rangeStart} 至 ${wall.rangeEnd}${cached ? ' · 本地缓存' : ''}`;
+  summary.textContent = `贡献图 · ${wall.rangeStart} 至 ${wall.rangeEnd}`;
   card.dataset.state = 'loaded';
 }
 
@@ -404,7 +386,6 @@ function renderFallbackEvents(card: HTMLElement, events: GitHubEvent[]) {
   const activeLabel = card.querySelector<HTMLElement>('[data-github-active-label]');
   const streak = card.querySelector<HTMLElement>('[data-github-streak]');
   const streakLabel = card.querySelector<HTMLElement>('[data-github-streak-label]');
-  const rangeBadge = card.querySelector<HTMLElement>('[data-github-range]');
   const wallLabel = card.querySelector<HTMLElement>('[data-github-wall-label]');
   const status = card.querySelector<HTMLElement>('[data-github-status]');
   if (!grid || !summary || !total || !activeDays || !streak || !status) return;
@@ -414,7 +395,13 @@ function renderFallbackEvents(card: HTMLElement, events: GitHubEvent[]) {
     total: { lastYear: snapshot.eventCount },
     contributions: snapshot.cells.map(({ date, count, level }) => ({ date, count, level })),
   };
-  const wall = createGitHubContributionWall(contributionData, 5);
+  // 一个月可能跨六个自然周，首日为周六时仍须保留最早的一天。
+  const startDay = parseUtcDate(snapshot.cells[0].date).getUTCDay();
+  const wall = createGitHubContributionWall(
+    contributionData,
+    Math.ceil((startDay + snapshot.cells.length) / 7),
+  );
+  card.dataset.source = 'events';
   renderWallCells(grid, monthsRow, wall.cells, wall.weeks, wall.monthLabels, '条公开事件');
   grid.setAttribute('aria-label', `近 30 天 GitHub 公开事件，共 ${snapshot.eventCountLabel} 条`);
 
@@ -424,8 +411,7 @@ function renderFallbackEvents(card: HTMLElement, events: GitHubEvent[]) {
   if (activeLabel) activeLabel.textContent = '活跃天数';
   streak.textContent = snapshot.latestRepository ?? '—';
   if (streakLabel) streakLabel.textContent = '最近仓库';
-  if (rangeBadge) rangeBadge.textContent = '近 30 天公开事件';
-  if (wallLabel) wallLabel.textContent = '近 30 天公开事件（降级）';
+  if (wallLabel) wallLabel.textContent = '近 30 天公开事件';
   status.textContent = '已同步';
   summary.textContent = snapshot.eventCount
     ? `近 30 天 ${snapshot.eventSummary} 条公开事件`
@@ -443,8 +429,8 @@ export function initGitHubActivity(card: HTMLElement): Cleanup {
   if (cached) renderContributionWall(card, cached.data, true);
   if (cached && isGitHubCacheFresh(cached.savedAt)) return () => undefined;
 
-  card.dataset.state = 'loading';
   if (!cached) {
+    card.dataset.state = 'loading';
     summary.textContent = '正在同步近一年贡献记录…';
     status.textContent = '同步中';
   }
@@ -461,6 +447,7 @@ export function initGitHubActivity(card: HTMLElement): Cleanup {
       return data;
     })
     .then((data) => {
+      if (controller.signal.aborted) return;
       writeContributionsCache(data);
       renderContributionWall(card, data);
     })
@@ -477,7 +464,7 @@ export function initGitHubActivity(card: HTMLElement): Cleanup {
           return events;
         })
         .then((events) => {
-          renderFallbackEvents(card, events);
+          if (!controller.signal.aborted) renderFallbackEvents(card, events);
         })
         .catch((error: unknown) => {
           if (controller.signal.aborted || cached) return;

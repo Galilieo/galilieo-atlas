@@ -8,14 +8,14 @@ Galilieo 的个人作品、开发笔记与探索记录，用于展示个人方�
 - 部署形态：Astro 静态构建，Nginx 托管
 - License：[MIT](LICENSE)
 
-**作品集 V2 设计定稿** · [桌面与手机高保真图](docs/assets/portfolio-v2/README.md) · [交互原型与开发说明](sketches/portfolio-v2/README.md)
+**作品集 V2** · [桌面与手机高保真图](docs/assets/portfolio-v2/README.md) · [交互原型与开发说明](sketches/portfolio-v2/README.md)
 
 ## 主要内容
 
-- 个人介绍、技术方向与联系方式
+- 个人介绍、技术方向、联系方式与可打印简历
 - 个人项目、实习经历与工程实践
 - heart-island 心屿重点项目
-- 项目日志、实习复盘与技术笔记
+- 项目日志、实习复盘与技术笔记，支持分类、标签、关键词检索和按月归档
 
 ## 技术栈
 
@@ -147,7 +147,7 @@ sketches/           homepage、island-motion 与 research，不进入 Astro 构�
 ## 内容修改入口
 
 - 站点名称、域名、作者、导航、邮箱与外链：`src/config/site.ts`
-- 首页身份简介：`src/data/home.ts`；仪表盘组件：`src/components/home/`
+- 首页身份简介：`src/data/home.ts`；首页组件：`src/components/home/`
 - Content Collections schema：`src/content.config.ts`
 - 项目：`src/content/projects/`
 - 文章：`src/content/blog/`
@@ -161,7 +161,7 @@ sketches/           homepage、island-motion 与 research，不进入 Astro 构�
 - [项目词汇](CONTEXT.md)：统一公开内容、首页增强、音乐快照和生产检查的概念
 - [内容维护指南](docs/content-guide.md)：修改个人信息、新增项目和文章、发布前检查
 - [设计维护指南](docs/design-guide.md)：主题、响应式、可访问性和心屿视觉边界
-- [首页设计与阶段边界](docs/homepage-redesign.md)：两行仪表盘、双主题、交互分层与 P1/P2 边界
+- [首页设计与阶段边界](docs/homepage-redesign.md)：V2 入口与旧版阶段记录
 - [部署指南](docs/deployment.md)：构建、Nginx 发布、验证与回滚
 
 ## 部署

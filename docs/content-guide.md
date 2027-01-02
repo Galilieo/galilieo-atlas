@@ -15,13 +15,13 @@
 
 - `homeProfile`：首页身份与简介
 
-`HomeProfileCard.astro` 读取 `homeProfile`，并从 Content Collections 计算 Works / Notes 数量；`HeroUtilityRail.astro` 显示 GitHub Public Events 与全局网易云播放器的首页同步视图；`HomeStatusStrip.astro` 以上海作为无脚本/网络失败回退，并在浏览器端增强为访客粗略位置、当地时间与 Open-Meteo 天气。不要在组件中再写第二份同义个人文案；独立关于页的详细介绍仍由 `src/components/home/AboutSection.astro` 维护。
+`HomeProfileCard.astro` 读取 `homeProfile`。`HomeStatusStrip.astro` 负责日期、时间与当地天气，`HeroUtilityRail.astro` 负责精选区之后的 GitHub 贡献图。关于正文在 `src/components/home/AboutSection.astro`，打印简历在 `src/pages/about/resume.astro`。更新实习时间或职责时同步核对三处，只展示已确认的公开信息。
 
 个人成长节点集中在 `src/data/personal-timeline.ts`，由归档页“个人轨迹”视图读取；About 只保留头像、身份、详细介绍、事实和入口，不再维护第二份时间线。`/campus/` 是在校经历页，只展示已经确认的学习主线和真实项目；课程、比赛、社团、奖项或证书必须获得真实信息后才能补充。
 
 首页音乐清单位于 `src/data/music.ts`，不要手工维护歌曲元数据。更新网易云歌单后运行 `pnpm run sync:music`，CLI Adapter 会读取歌单 `18145116776`、检测站外播放可用性，并通过 `scripts/lib/music-snapshot.mjs` 生成稳定静态清单；无法提供站外音频的曲目仍保留在歌单中，但播放按钮禁用。构建与访客访问页面时不请求网易云元数据接口。
 
-博客列表与首页“精选文章”共用同一个封面选择器：优先使用文章 frontmatter 的 `cover`；没有独立封面时，根据文章 slug 从 `src/assets/images/covers/` 的已批准图库中稳定选择一张。同一文章在所有入口始终使用同一图库图片，不随刷新、分类顺序或构建顺序变化。新增公开素材前必须确认来源和公开使用范围。
+首页精选文章用文字列表。开发笔记的首篇精选使用定稿横幅，其他文章成为首篇时使用自己的封面。阅读页侧栏和分享图使用文章封面，未设置时由 `src/lib/blog-cover.ts` 按 slug 选图。
 
 修改姓名、身份或方向时同时检查 `siteConfig` 与 `src/data/home.ts`，避免首屏、关于区和 SEO 信息互相矛盾。
 
@@ -51,7 +51,7 @@ order: 4
 ---
 ```
 
-正文从 frontmatter 后开始。可选字段包括 `cover`、`website`、`repository`、`currentCapabilities`、`inDevelopment` 和 `statusLabel`。项目或文章配置 `cover` 后会用于首页视觉轮播；项目没有封面时使用 Heart Island / CSS 回退，文章没有封面时使用统一博客图库。`order` 必须是正整数且不要重复；首页和项目列表都按它升序排列。公开描述只写可验证的职责和能力，规划内容放进 `inDevelopment` 或正文的未来计划部分。
+正文从 frontmatter 后开始。可选字段包括 `cover`、`website`、`repository`、`currentCapabilities`、`inDevelopment` 和 `statusLabel`。项目卡使用 `subtitle` 与 `cover`，首页摘要取 `homepageDescription` 的首段。短文案应说明产品用途。用正整数 `order` 排序，避免重复。规划放进 `inDevelopment` 或正文的下一步。
 
 `private` 是必填元数据，但当前项目列表和 `getStaticPaths()` 都没有按它过滤；设置 `private: true` **不会**保护页面或阻止详情生成。非公开项目只能写允许公开的职责摘要，不能把敏感内容放进 Markdown。`repository` 目前也没有被组件渲染。
 
@@ -59,7 +59,7 @@ order: 4
 
 项目的 `featured` 字段当前不改变首页位置。首页 `FeaturedProjects.astro` 按 `order` 展示前三个真实项目，因此重点项目应使用更小的 `order`；不要依赖 `featured: true` 产生未实现的筛选或样式。
 
-Heart Island 当前通过 `FeaturedProjects.astro` 的第一张项目轮播卡承担重点视觉，不再拥有独立 Hero 卡。要保持它默认显示，应确保 `heart-island` 的 `order` 最小；修改相关视觉时必须保留 `IslandArtwork.astro` 的主体与水纹识别，不能只改 frontmatter 或替换 SVG。
+心屿在项目列表单独置顶，首页保持 `heart-island` 的 `order` 最小。界面截图带有示例数据，工程结果需保留本地测试条件，详情页完整记录来自项目 Markdown。
 
 ## 使用本地 Galilieo Studio
 
@@ -107,14 +107,14 @@ draft: false
 homepageState: 已发布
 ```
 
-`publishedAt`、`updatedAt` 支持 `YYYY`、`YYYY-MM` 或 `YYYY-MM-DD`，但公开文章必须有 `publishedAt`。`readingTime` 是可选正整数。首页“精选文章”优先展示 `featured: true` 的公开文章，再以近期文章补足三篇；不要给过多文章同时设置 `featured`。
+`publishedAt`、`updatedAt` 支持 `YYYY`、`YYYY-MM` 或 `YYYY-MM-DD`，但公开文章必须有 `publishedAt`。`readingTime` 是可选正整数。首页“精选文章”按发布日期展示最近三篇标记了 `featured: true` 的公开文章；不要给过多文章同时设置 `featured`。
 
 - `category` 是文章的唯一主分类，用于 `/blog/` 与 `/notes/` 的目录分组。Studio 允许新增，但应优先复用已有分类，避免为单篇文章创建含义相近的新分类。
-- 博客目录在宽桌面使用左侧吸顶面板，1024px 及以下转为内容上方的横向索引；Category 链接定位真实分组。
-- `tags` 是辅助主题词，公开文章保留 2–3 个主要 Tag；博客目录切到 Tags 时，右侧改为按发布日期排序的统一 Tag 结果流，标题显示选中的 Tag 与总数，文章卡内部继续显示真实 Category。切回 Category 时恢复分类分组。无 JavaScript 时只输出 Category 主内容流，所有文章仍完整可访问。
+- 开发笔记支持搜索标题、摘要、分类和标签。新文章由 Content Collections 自动加入，两个列表入口共用一份实现。
+- `tags` 用于跨分类探索，优先选 2–3 个主要标签。无脚本时按主分类展示完整列表。
 - 正文使用连续、清晰的 H2/H3 层级生成文章目录，不跳级，也不使用标题只做视觉加粗。
 
-公开文章由 `src/lib/blog-directory.ts` 的 `getPublishedBlogArticles()` 统一选择，会进入 `/notes/`、`/blog/`、文章详情、首页 Selected Writing 轮播、归档页“博客笔记”时间线、RSS 和 sitemap。归档页使用原生 Tabs 在博客笔记与个人轨迹之间切换；无 JavaScript 时两套时间线都完整显示。开发环境允许单独预览草稿，生产构建不会生成草稿详情，草稿也不会进入首页、归档、RSS 或 sitemap。
+公开文章通过 `getPublishedBlogArticles()` 选出，进入文章目录、详情、归档、RSS 和 sitemap。上线前检查首页精选与相关文章链接。无 JavaScript 时归档的个人轨迹与文章均显示。草稿仅可在本地开发预览，生产不生成草稿详情。
 
 ## Markdown 与 MDX
 
@@ -130,15 +130,15 @@ homepageState: 已发布
 cover: ../../assets/images/projects/my-project.jpg
 ```
 
-`cover` 已在项目和博客 schema 中定义。项目卡直接渲染 frontmatter 封面；博客目录与首页精选卡都调用 `src/lib/blog-cover.ts`，优先使用文章 `cover`，没有时按 slug 从已批准图库稳定选择。列表卡通过 Astro `Image` 生成响应式资源。详情 Layout 仍未使用封面；默认 SEO 分享图由 `siteConfig.defaultSeoImage` 指向 `public/images/galilieo-header.jpg`。
+项目的 `cover` 用于列表、详情和分享。心屿展示优先使用设备与主题匹配的界面。文章封面由 Astro Picture 输出 AVIF 和 WebP。全站默认分享图由 `siteConfig.defaultSeoImage` 指定。
 
 ## 修改导航
 
-导航项在 `src/config/site.ts` 的 `navigation`。当前主导航对应 `/`、`/projects`、`/blog`、`/archive` 和 `/about`；新增或修改链接前先确认真实路由存在。修改后检查桌面导航、移动菜单、当前区块状态与键盘操作。
+导航项在 `src/config/site.ts` 的 `navigation`，“关于”子菜单在 `aboutLinks`。当前主导航对应 `/`、`/projects`、`/blog`、`/archive` 和 `/about`；新增或修改链接前先确认真实路由存在。修改后检查桌面导航、移动菜单、当前区块状态与键盘操作。
 
 ## Obsidian 私人知识库
 
-博客与笔记索引页顶部默认展示「私人知识库」入口卡片，地址读取 `src/config/site.ts` 的 `knowledgeLibraryUrl`（当前指向 GitHub 私有仓库知识地图）。部署独立阅读器后，可在构建时设置 `ATLAS_KNOWLEDGE_URL=https://notes.galilieo.cn` 覆盖入口地址；若需隐藏入口，设置 `ATLAS_KNOWLEDGE_URL=off`（或 `none`）。该地址会写入公开 HTML，因此不能包含访问令牌或其他凭据，登录保护必须由目标站点负责。
+博客和笔记索引页在标题旁提供带锁的「私人知识库」入口。默认地址来自 `src/config/site.ts` 的 `knowledgeLibraryUrl`，指向已有独立阅读器。构建时可用 `ATLAS_KNOWLEDGE_URL` 指定经过未登录访问检查的 HTTPS 根地址，`off` 或 `none` 隐藏入口。只向读者提供登录入口，禁止加入凭据、文件路径、参数或片段。登录由阅读器处理，公开站的搜索、归档和 RSS 只使用公开文章。
 
 本机联调时，在 Knowledge 仓库按 `tools/reader/README.md` 首次设密，再运行 `python3 tools/reader/private_reader.py --root . --password-file ~/.config/galilieo-reader/verifier --port 8766`。在 Atlas 未跟踪的 `.env.development.local` 中写入 `ATLAS_KNOWLEDGE_URL=http://127.0.0.1:8766/`，启动 `pnpm run dev` 后从 `/blog/` 或 `/notes/` 打开阅读器。两处端口需一致。只有开发模式允许这个回环主机使用 HTTP，生产构建不读取该开发配置。Atlas 只提供跳转，不读取笔记、附件或搜索索引。
 

@@ -238,9 +238,9 @@ function createMusicController(root: HTMLElement): GlobalMusicController | undef
       if (open) panel.querySelector<HTMLButtonElement>('[data-global-music-close]')?.focus();
     } else if (target.closest('[data-global-music-close]')) {
       setOpen(false);
-      (opener.isConnected
+      (opener.isConnected && opener.getClientRects().length
         ? opener
-        : (document.querySelector<HTMLButtonElement>('.header-music-toggle') ?? orbToggle)
+        : (document.querySelector<HTMLButtonElement>('.footer-music-toggle') ?? orbToggle)
       ).focus();
     } else if (root.dataset.open === 'true' && !target.closest('[data-global-music]')) {
       setOpen(false);
@@ -262,9 +262,9 @@ function createMusicController(root: HTMLElement): GlobalMusicController | undef
   const handleKeydown = (event: KeyboardEvent) => {
     if (event.key === 'Escape' && root.dataset.open === 'true') {
       setOpen(false);
-      (opener.isConnected
+      (opener.isConnected && opener.getClientRects().length
         ? opener
-        : (document.querySelector<HTMLButtonElement>('.header-music-toggle') ?? orbToggle)
+        : (document.querySelector<HTMLButtonElement>('.footer-music-toggle') ?? orbToggle)
       ).focus();
     }
   };

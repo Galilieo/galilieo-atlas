@@ -1,6 +1,6 @@
 # Galilieo Atlas 内页视觉设计
 
-- 状态：生产实现已完成并验收；后续修改遵守本文不变量
+- 状态：旧版设计记录。当前实现见[设计指南](design-guide.md)和[作品集 V2](assets/portfolio-v2/README.md)
 - 更新日期：2026-07-18
 - 范围：项目、博客、归档、关于，以及项目/文章详情的一致性
 - 参考站点：[XingHuiSama の 宝藏之地](https://www.xinghuisama.top/)

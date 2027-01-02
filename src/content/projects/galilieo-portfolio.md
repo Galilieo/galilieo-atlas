@@ -9,7 +9,7 @@ date: '2026'
 status: 持续维护
 typeLabel: 个人网站
 role: 个人站点 / 前端工程
-cover: ../../assets/images/covers/scene-orbit.webp
+cover: ../../assets/images/atlas/galilieo-portfolio.webp
 stack:
   - Astro
   - TypeScript
